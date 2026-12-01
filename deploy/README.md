@@ -8,6 +8,7 @@ The public website uses `https://api.edmovinn.com/api/v1`; the owner portal is `
 - Owner portal **Site content > Website settings** controls branding, navigation, contact details, homepage copy, section visibility and university logos in English and Turkish. Blank Turkish values fall back to English; blank English values use the original website defaults.
 - **Site content > Pages** manages About, Contact, FAQ, terms, privacy and footer content. Only published versions appear publicly. An unpublished translation can fall back only to published English.
 - Student sessions, profiles, favorites and bookings use the API with HttpOnly cookies and CSRF validation. Private routes have `noindex`, `no-store` and a restrictive referrer policy.
+- Server-loaded public content and residence queries are hydrated into the browser cache before the first render. The serialized snapshot explicitly excludes student sessions, private queries and mutations; a regression test checks matching content and absence of private tokens.
 - Students provide check-in only. `end_date=''` denotes an open request and conservatively holds capacity until the residence sets an actual end or cancels. The owner must set the end and final total before confirmation. Contract prices are not prorated or used to invent an end date.
 - The API rechecks price, availability and current housing terms when submitting. An uncertain submission retries the same idempotency key and payload. The browser stores only validated selected room/price identifiers, never guest documents or payment data.
 - Supabase accounts were confirmed by the user on 2026-12-01 to be test data. Active routes now use the API. Old Supabase records and migrations remain untouched.
@@ -24,6 +25,8 @@ The public website uses `https://api.edmovinn.com/api/v1`; the owner portal is `
 `api.edmovinn.com/bin/restore-demo-pages.php` imports the archived public FAQ snapshot and the old site's exact terms placeholder. It validates all six FAQ/terms page versions, takes a SQLite backup, and refuses to overwrite an existing administrator-edited page. Run it first without `--apply`; the public source snapshot belongs in the API's protected `storage/legacy-import/` directory. This import changes only content tables, never student, booking or property data.
 
 Original About page images are retained under `public/legacy-assets/`. Old FAQ, legal, authentication, search, checkout and wishlist links redirect to their corresponding current pages. Published old room URLs resolve through the API to the current residence page; missing rooms remain 404s. Release checks cover every public page, private-page indexing headers, legacy redirects, missing residences and all referenced built assets, including the restored About images.
+
+The admin-managed About copy was corrected in EN/AR/TR to describe the implemented search and check-in-only booking process, removing unsupported AI recommendation, blanket verification and online-payment claims. Original public copy is archived with its replacement under `storage/legacy-import/about-update-20261201.json`, and a separate database backup was taken before the guarded update. Images and other page sections were preserved.
 
 ## Deployment
 
