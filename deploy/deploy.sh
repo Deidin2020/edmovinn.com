@@ -40,10 +40,12 @@ trap cleanup EXIT
 git archive "$SHA" | tar -x -C "$BUILD"
 (
   cd "$BUILD"
-  bun install --frozen-lockfile
+  # The host's global Bun predates text lockfiles. Use a pinned build tool
+  # without changing the runtime used by other applications.
+  npm exec --yes --package=bun@1.4.5 -- bun install --frozen-lockfile
   node node_modules/typescript/bin/tsc --noEmit
-  bun run test
-  NITRO_PRESET=node-server bun run build
+  npm run test
+  NITRO_PRESET=node-server npm run build
 )
 test -f "$BUILD/.output/server/index.mjs"
 HOST=127.0.0.1 PORT=8018 NITRO_HOST=127.0.0.1 NITRO_PORT=8018 node "$BUILD/.output/server/index.mjs" > "$BUILD/preview.log" 2>&1 &

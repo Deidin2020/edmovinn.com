@@ -25,7 +25,7 @@ The public website uses `https://api.edmovinn.com/api/v1`; the owner portal is `
 2. Run admin checks and deploy through its existing GitHub Actions workflow.
 3. Commit and push the tested website to `main`. On the `edmov` host, run `bash deploy/deploy.sh <full-tested-sha>` from `/var/www/edmovinn-new`, using the script from that exact commit.
 
-The website script requires a clean, fast-forwardable checkout and the current remote `main` SHA. It builds in a temporary directory using Node 22.23.1 and the frozen Bun lock, runs TypeScript and unit checks, and smoke-tests a private preview before activation. It then reloads only PM2 `edmovinn-website` on port 8000 and verifies public pages, private-page indexing headers and built assets over HTTPS.
+The website script requires a clean, fast-forwardable checkout and the current remote `main` SHA. It builds in a temporary directory using Node 22.23.1 and pinned Bun 1.4.5 through npm exec (without replacing the host's global Bun). The frozen text lockfile requires a modern Bun version; see [Bun lockfile documentation](https://bun.sh/docs/pm/lockfile). It runs TypeScript and unit checks, and smoke-tests a private preview before activation. It then reloads only PM2 `edmovinn-website` on port 8000 and verifies public pages, private-page indexing headers and built assets over HTTPS.
 
 Keep the existing nginx `/__l5e/assets-v1/` proxy for original brand assets. `/var/www/edmovinn.com` is a separate older site; do not overwrite it.
 
