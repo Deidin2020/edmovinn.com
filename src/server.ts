@@ -2,6 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { legacyPaths } from "./lib/legacy-paths";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -50,6 +51,22 @@ function isH3SwallowedErrorBody(body: string): boolean {
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      const incoming = new URL(request.url);
+      const legacy = legacyPaths[incoming.pathname.replace(/\/$/, "")];
+      if (legacy && (request.method === "GET" || request.method === "HEAD")) {
+        const target = new URL(legacy, incoming.origin);
+        for (const [key, value] of incoming.searchParams) {
+          if (!target.searchParams.has(key)) target.searchParams.append(key, value);
+        }
+        return new Response(null, {
+          status: 301,
+          headers: {
+            Location: target.pathname + target.search,
+            "Cache-Control": "private, no-store",
+            "Referrer-Policy": "no-referrer",
+          },
+        });
+      }
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       const normalized = await normalizeCatastrophicSsrResponse(response);

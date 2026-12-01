@@ -14,10 +14,16 @@ The public website uses `https://api.edmovinn.com/api/v1`; the owner portal is `
 
 ## External activation requirements
 
-- Google sign-in is hidden until the API has valid OAuth configuration and the provider callback is registered. Configure secrets on the API host; do not add them to Git or chat.
-- Password recovery is hidden until SMTP is configured. Validate delivery and single-use reset links before enabling it.
+- Google sign-in is hidden until the API has valid OAuth configuration and the provider callback is registered. The education site's Google client was securely staged in the API host's ignored `auth.local.php` on 2026-12-01, with sign-in disabled. Google recognizes that client but rejects the new callback with `redirect_uri_mismatch`. Register exactly `https://api.edmovinn.com/api/v1/tenant/google/callback` in that client's authorized redirect URIs, then verify the complete sign-in flow before enabling it. The older housing-specific client returned `invalid_client` and was not reused. Never add secrets to Git or chat.
+- Password recovery is hidden until SMTP is configured. The education site's effective Gmail SMTP configuration was tested over TLS without sending mail; authentication was rejected, including a whitespace-normalized retry. Its rejected credentials were not copied. Supply a working Gmail App Password (with two-step verification) or another valid SMTP configuration directly on the host, then validate delivery and single-use reset links before enabling recovery.
 - Kuveyt Türk payment remains disabled until merchant credentials and bank sandbox acceptance are complete. The integrated card form uses the server's confirmed TRY quote, verified callback workflow and payment reconciliation. Protocol tests do not count as bank acceptance. No live charge was made during development.
-- FAQ and legal drafts require the owner's actual content and publication. The release does not silently publish drafts or invent legal terms.
+- At the owner's explicit request, the follow-up release restores the previous site's 84 FAQs and exact placeholder terms as clearly labeled demo content editable in **Site content > Pages**. EN/AR FAQs preserve the originals; Turkish explicitly uses the old English text until translated. Website terms are separate from the housing agreement accepted during booking. Replace this demo copy through the admin when final content is available.
+
+## Legacy content and links
+
+`api.edmovinn.com/bin/restore-demo-pages.php` imports the archived public FAQ snapshot and the old site's exact terms placeholder. It validates all six FAQ/terms page versions, takes a SQLite backup, and refuses to overwrite an existing administrator-edited page. Run it first without `--apply`; the public source snapshot belongs in the API's protected `storage/legacy-import/` directory. This import changes only content tables, never student, booking or property data.
+
+Original About page images are retained under `public/legacy-assets/`. Old FAQ, legal, authentication, search, checkout and wishlist links redirect to their corresponding current pages. Published old room URLs resolve through the API to the current residence page; missing rooms remain 404s. Release checks cover every public page, private-page indexing headers, legacy redirects, missing residences and all referenced built assets, including the restored About images.
 
 ## Deployment
 

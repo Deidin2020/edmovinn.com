@@ -1,0 +1,20 @@
+// Keep links from the previous public website useful after the API migration.
+export const legacyPaths: Record<string, string> = {
+  "/faqs": "/faq",
+  "/terms-condition": "/terms",
+  "/privacy-policy": "/privacy",
+  "/contact-us": "/contact",
+  "/about": "/about-us",
+  "/about_us": "/about-us",
+  "/search": "/accommodations",
+  "/signin": "/auth?mode=login",
+  "/signup": "/auth?mode=signup",
+  "/register": "/auth?mode=signup",
+  "/shop/wishlist": "/favorites",
+  "/auth/forgot-password": "/reset-password",
+  "/auth/reset-password": "/auth?mode=reset",
+  "/auth/complete-profile": "/profile",
+  "/cart": "/booking",
+  "/checkout": "/booking",
+  "/checkout/payment-return": "/my-bookings",
+};
