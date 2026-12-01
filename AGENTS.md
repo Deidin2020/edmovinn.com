@@ -30,32 +30,23 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Application architecture
-- Keep Student Portal routes under the authenticated layout, use user-keyed Query data and narrow owner-scoped server reads; isolate portal styles and defer full booking details to preserve existing pages.
-- Keep booking forms public with explicit account-required states, but authenticate every private context, save and status read through server middleware; UI-only login never creates a booking identity.
-- Booking shows only the admin-entered deposit (paid now) and full contract price plus read-only contract type from booking_quotes; students never choose a plan and no end date or prorating is computed.
-- Persist bookings through the authenticated database RPC with server-owned financial snapshots and acceptance timestamps; clients have owner-read access only and cannot set payment, phone verification or progress states.
-- Keep booking fields in component memory during edits and verification; persist only authenticated validated submissions and display-only room IDs, never identity documents or credentials in browser storage.
-- Payment never depends on phone verification. Owner-requested demo: Pay Deposit opens a clearly labelled demo card form and success screen that charges nothing and saves only a labelled session-only demo booking (no identity or card data) shown in the dashboard; replace with a real gateway before launch.
-- Render platform-localized country names only after hydration, with stable country codes first; server and browser ICU data can differ and otherwise break auth hydration.
-- Use Cloud email/password auth with confirmation and scoped forms; preserve only validated room IDs in session storage, never credentials. Signup stores private contact phone unverified through the profile trigger.
-- Student profiles are private, and clients may update only their own name; phone verification is trusted server-owned state, not editable profile metadata.
-- Keep detail-page room galleries and popups limited to room-owned photos, and derive booking summaries from the validated selected room in the source record; selection must not alter the disconnected booking workflow.
-- Keep homepage presentation unchanged when extending the app; the approved accommodation detail route reuses its Header and Footer.
-- Centralize interface translations in locale JSON through the language provider; load browser language preferences after hydration to keep SSR consistent.
-- Keep the shared district selector and official district catalog separate from residence data; match district filters only against supplied district keys, preserving legacy Istanbul URLs.
-- Keep typed accommodation filter validation and URL preparation separate from presentation; explicitly labeled fictional preview cards are isolated from real inventory and cannot create bookings.
-- Disable unavailable destinations rather than creating additional routes or simulating authentication, booking, or other completed actions.
-- Keep residence records and booking-selection validation in a browser-safe data module; one dynamic detail route renders mock or supplied records without implying production verification or booking availability.
-- Scope detail-page styling to its own class names so the existing homepage remains visually unchanged.
-- Store supplied room-card terms separately from live availability and render optional fields without invented defaults; owner content and fictional demo records must not inherit each other's facts.
-- Use a separate display model for explicitly labeled sample details; never mutate owner records or claim actual verification from a model badge.
-- Share preview favorites through a typed session-only external store keyed by residence and room identifiers; account persistence and dashboard sync require a future authenticated integration.
-- Render all housing gender labels through the shared HousingLabel component to keep their meaning and color consistent.
-- Keep results filtering and URL validation in a browser-safe module; available room matches exclude unconfirmed owner references and sample detail coordinates, so counts and prices never imply live availability.
-- Use an index leaf for accommodation results alongside the existing dynamic detail route, with page-scoped styles, so existing detail URLs and page layouts stay unchanged.
-- Pre-optimize all page dependencies alongside React; notify stale-request tabs to reload the full document, never serve newer dependency entry bytes under old versions, to prevent mixed React dispatchers.
-- In development only, strip optimizer versions from exact existing content-hashed files registered as chunks in Vite metadata; identical bytes remain safe while dependency entries retain version protection.
-- University proximity uses campus-level coordinates from src/lib/universities.ts; residences match a university only when both verified campus and residence coordinates exist, so no nearby claim or distance is ever inferred.
-- About Us page lives at /about-us with copy only from owner-approved aboutPage locale keys; never add stats, partnerships or claims not in that copy.
-- Display currency defaults to TRY in the language provider and respects persisted USD/TRY preferences; a validated, expiring TCMB rate supports both directions, with explicit source-currency fallback. Informational booking displays convert, while payment controls use the shared contract-currency formatter without changing accounting.
-- Contact details and WhatsApp links live only in src/lib/contact.ts.
+- Production website uses the residence API at https://api.edmovinn.com/api/v1. A development-only origin override allows isolated fixtures; never deploy test data or credentials.
+- Student login, profiles, favorites and bookings use HttpOnly API sessions, CSRF headers and user-keyed queries. Private routes render in the browser; src/server.ts also sends noindex/no-store headers before hydration.
+- Students select check-in only. The residence sets end_date before confirming. An empty end_date means an open request; the API conservatively holds beds until the owner dates or cancels it. Do not infer end dates or prorate a contract price.
+- Only the server owns financial snapshots, accepted housing document versions, capacity, booking/payment status and final quotes. Retry uncertain submissions with the same idempotency key and payload.
+- Keep guest edits in memory. Session storage may retain only validated room/offer identifiers; never identity documents, credentials or payment data.
+- Card payment is offered only for a confirmed unpaid TRY booking, a final quote and an enabled gateway. Never enable live payments without bank sandbox acceptance. Do not persist or log card input.
+- Supabase data was confirmed by the user on 2026-12-01 to be test-only. Keep the old schema and records untouched; legacy demo and Supabase helper modules are retired from active routes, not migration sources.
+- Catalog cards and detail pages use published API inventory and actual prices/photos. Room galleries contain only room-owned media. Never invent availability, payment states or distances.
+- University search uses the API's explicit university association. Do not infer campus proximity when verified coordinates are absent.
+- Shared presentation retains the existing brand/layout. Homepage sections, navigation, contact, logos, translated copy and visibility come from admin website settings. About/contact/FAQ/legal/footer content must be published in admin; an unpublished legal draft must not be silently published.
+- Interface copy lives in EN/TR locale JSON; render locale-sensitive country names only after hydration. Display currency defaults to TRY, may use validated expiring TCMB conversion, and must not alter contract/payment currency.
+- Keep the district selector and official district catalog independent from residence data. URL filters are validated before building API requests.
+- Preserve Vite's dependency-version protections. Only exact metadata-registered content-hashed chunks can bypass stale optimizer versions.
+- Generated files and Lovable-managed migrations remain subject to the rules above.
+
+## Release
+- API and admin use their existing CI/deploy workflows. Release those compatible changes before the website.
+- Run TypeScript and relevant tests. Website deploy/deploy.sh builds the exact main commit on Node 22.23.1 with the frozen Bun lock, runs tests and smoke checks, then reloads edmovinn-website on port 8000.
+- Website production checkout is /var/www/edmovinn-new; /var/www/edmovinn.com is an older site and must not be overwritten. Existing nginx media proxy must remain in place.
+- Retain previous output under .releases. A failed health check restores it automatically. Never rewrite pushed history or restore a database backup over newer production records as routine rollback.

@@ -1,98 +1,142 @@
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { act } from 'react';
-import { renderToString } from 'react-dom/server';
-import { hydrateRoot } from 'react-dom/client';
-import { AUTH_UI_ONLY, AuthUIProvider, PHONE_VERIFIED_ON_REGISTRATION, ROOM_INTENT_KEY, normalizePhone, readRoomIntent, saveRoomIntent, signupFields, useAuthUI, validateRoomIntent } from '@/lib/auth-ui';
-import { AuthForm } from '@/components/edmovinn/authentication';
-
-const mocks = vi.hoisted(() => ({
-  signUp: vi.fn(), signInWithPassword: vi.fn(), getUser: vi.fn(), resetPasswordForEmail: vi.fn(),
-  navigate: vi.fn(), invalidateQueries: vi.fn(),
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { renderToString } from "react-dom/server";
+import { hydrateRoot } from "react-dom/client";
+import { act, type ReactNode } from "react";
+import { AuthForm } from "@/components/edmovinn/authentication";
+import {
+  normalizePhone,
+  readRoomIntent,
+  saveRoomIntent,
+  signupFields,
+  validateRoomIntent,
+} from "@/lib/auth-ui";
+const mocks = vi.hoisted(() => ({ navigate: vi.fn() }));
+vi.mock("@tanstack/react-router", async (original) => ({
+  ...(await original<typeof import("@tanstack/react-router")>()),
+  useNavigate: () => mocks.navigate,
 }));
-vi.mock('@/integrations/supabase/client', () => ({ supabase: { auth: mocks } }));
-vi.mock('@tanstack/react-query', async importOriginal => ({ ...await importOriginal<typeof import('@tanstack/react-query')>(), useQueryClient: () => ({ invalidateQueries: mocks.invalidateQueries }) }));
-vi.mock('@tanstack/react-router', async importOriginal => ({ ...await importOriginal<typeof import('@tanstack/react-router')>(), useNavigate: () => mocks.navigate }));
-
-afterEach(() => { cleanup(); sessionStorage.clear(); });
-describe('Student authentication UI', () => {
-  it('hydrates without errors when browser country names differ from the server', async () => {
-    const container = document.createElement('div');
-    container.innerHTML = renderToString(<AuthForm initialMode="signup" />);
+const session = {
+  user: { id: 7, name: "Test Student", email: "student@example.invalid", phone: "+905551234567" },
+  csrf: "local-test-token",
+};
+let calls: { url: string; body: unknown; credentials: unknown }[] = [];
+beforeEach(() => {
+  calls = [];
+  mocks.navigate.mockReset();
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (url: string, options: RequestInit = {}) => {
+      calls.push({
+        url: String(url),
+        body: options.body ? JSON.parse(String(options.body)) : null,
+        credentials: options.credentials,
+      });
+      return new Response(
+        JSON.stringify({
+          data: String(url).includes("auth-options")
+            ? { google: false, password_reset: false }
+            : session,
+        }),
+        { status: 200, headers: { "Content-Type": "application/json" } },
+      );
+    }),
+  );
+});
+afterEach(() => {
+  cleanup();
+  sessionStorage.clear();
+  vi.unstubAllGlobals();
+});
+function wrapper(
+  children: ReactNode,
+  client = new QueryClient({ defaultOptions: { queries: { retry: false } } }),
+) {
+  return <QueryClientProvider client={client}>{children}</QueryClientProvider>;
+}
+describe("API student authentication", () => {
+  it("requires the API password policy and matching confirmation", () => {
+    const student = {
+      fullName: "Test Student",
+      email: "student@example.invalid",
+      phone: "+905551234567",
+      password: "Test937!",
+      confirmPassword: "Test937!",
+    };
+    expect(signupFields.safeParse(student).success).toBe(true);
+    expect(signupFields.safeParse({ ...student, password: "too-long-password" }).success).toBe(
+      false,
+    );
+    expect(signupFields.safeParse({ ...student, confirmPassword: "Test938!" }).success).toBe(false);
+  });
+  it("validates country-specific phone numbers", () => {
+    expect(normalizePhone("5551234567", "TR")).toBe("+905551234567");
+    expect(normalizePhone("123", "TR")).toBeNull();
+  });
+  it("preserves only validated room identifiers and the selected offer", () => {
+    const intent = { residenceSlug: "published-residence", roomId: "17", priceId: 28 };
+    expect(validateRoomIntent({ ...intent, roomId: "../admin" })).toBeNull();
+    saveRoomIntent(intent);
+    expect(readRoomIntent()).toEqual(intent);
+    saveRoomIntent(null);
+    expect(readRoomIntent()).toBeNull();
+  });
+  it("creates an API session and never persists credentials in browser storage", async () => {
+    render(wrapper(<AuthForm initialMode="signup" />));
+    fireEvent.change(screen.getByLabelText("Email Address"), {
+      target: { value: "student@example.invalid" },
+    });
+    fireEvent.change(screen.getByLabelText("Full Name"), { target: { value: "Test Student" } });
+    fireEvent.change(screen.getByLabelText("Phone Number"), { target: { value: "5551234567" } });
+    fireEvent.change(screen.getByLabelText("Password", { exact: true }), {
+      target: { value: "Test937!" },
+    });
+    fireEvent.change(screen.getByLabelText("Confirm Password"), { target: { value: "Test937!" } });
+    fireEvent.click(screen.getByRole("button", { name: "Create Account" }));
+    await waitFor(() => expect(mocks.navigate).toHaveBeenCalledWith({ to: "/dashboard" }));
+    const signup = calls.find((call) => call.url.endsWith("/tenant/register"));
+    expect(signup?.body).toEqual({
+      name: "Test Student",
+      email: "student@example.invalid",
+      phone: "+905551234567",
+      password: "Test937!",
+      password_confirmation: "Test937!",
+    });
+    expect(signup?.credentials).toBe("include");
+    expect(sessionStorage.length).toBe(0);
+    expect(calls.every((call) => !call.url.includes("supabase"))).toBe(true);
+  });
+  it("does not offer unconfigured password recovery or Google sign-in", async () => {
+    render(wrapper(<AuthForm initialMode="login" />));
+    await waitFor(() => expect(calls.some((call) => call.url.includes("auth-options"))).toBe(true));
+    expect(screen.queryByRole("button", { name: /forgot password/i })).not.toBeInTheDocument();
+    expect(screen.queryByText("Continue with Google")).not.toBeInTheDocument();
+  });
+  it("hydrates with stable country labels when server and browser ICU differ", async () => {
+    const client = new QueryClient();
+    const ui = wrapper(<AuthForm initialMode="signup" />, client);
+    const container = document.createElement("div");
+    container.innerHTML = renderToString(ui);
     document.body.appendChild(container);
-    const realDisplayNames = Intl.DisplayNames;
-    const differentNames = vi.spyOn(Intl, 'DisplayNames').mockImplementation(function (locales, options) {
-      const names = new realDisplayNames(locales, options);
+    const Real = Intl.DisplayNames;
+    const spy = vi.spyOn(Intl, "DisplayNames").mockImplementation(function (locales, options) {
+      const names = new Real(locales, options);
       const original = names.of.bind(names);
-      names.of = code => `Browser region: ${original(code) ?? code}`;
+      names.of = (code) => "Browser: " + original(code);
       return names;
     });
     const onRecoverableError = vi.fn();
     try {
       let root: ReturnType<typeof hydrateRoot> | undefined;
-      await act(async () => { root = hydrateRoot(container, <AuthForm initialMode="signup" />, { onRecoverableError }); });
-      await act(async () => { root?.unmount(); });
+      await act(async () => {
+        root = hydrateRoot(container, ui, { onRecoverableError });
+      });
+      await act(async () => root?.unmount());
       expect(onRecoverableError).not.toHaveBeenCalled();
-    } finally { differentNames.mockRestore(); container.remove(); }
-  });
-  it('requires email for signup alongside private name and phone', () => {
-    expect(signupFields.safeParse({ fullName: 'Test Student', phone: '+905551234567', email: 'student@example.com', password: 'Student123', confirmPassword: 'Student123' }).success).toBe(true);
-  });
-  it('rejects signup without email', () => {
-    expect(signupFields.safeParse({ fullName: 'Test Student', phone: '+905551234567', password: 'Student123', confirmPassword: 'Student123' }).success).toBe(false);
-  });
-  it('rejects different confirmation passwords', () => {
-    expect(signupFields.safeParse({ fullName: 'Test Student', phone: '+905551234567', email: 'student@example.com', password: 'Student123', confirmPassword: 'Student456' }).success).toBe(false);
-  });
-  it('validates country-specific phone numbers', () => {
-    expect(normalizePhone('5551234567', 'TR')).toBe('+905551234567');
-    expect(normalizePhone('123', 'TR')).toBeNull();
-  });
-  it('activates accounts while keeping phone unverified', () => {
-    expect(AUTH_UI_ONLY).toBe(false);
-    expect(PHONE_VERIFIED_ON_REGISTRATION).toBe(false);
-  });
-  it('preserves only validated room IDs, then clears them on cancellation', () => {
-    const intent = { residenceSlug: 'moveinn', roomId: 'quadruple-70' };
-    expect(validateRoomIntent({ ...intent, roomId: 'not-a-room' })).toBeNull();
-    saveRoomIntent(intent);
-    expect(readRoomIntent()).toEqual(intent);
-    expect(Object.keys(JSON.parse(sessionStorage.getItem(ROOM_INTENT_KEY) ?? '{}'))).toEqual(['residenceSlug', 'roomId']);
-    saveRoomIntent(null);
-    expect(readRoomIntent()).toBeNull();
-  });
-  it('does not discard the selected room when authentication closes', () => {
-    function Control() { const { openAuth, closeAuth } = useAuthUI(); return <><button onClick={() => openAuth('signup', { residenceSlug: 'moveinn', roomId: 'quadruple-70' })}>Open</button><button onClick={closeAuth}>Close</button></>; }
-    render(<AuthUIProvider><Control /></AuthUIProvider>);
-    fireEvent.click(screen.getByText('Open')); fireEvent.click(screen.getByText('Close'));
-    expect(readRoomIntent()?.roomId).toBe('quadruple-70');
-  });
-  it('sends real signup but does not simulate a session before email confirmation', async () => {
-    mocks.signUp.mockResolvedValue({ data: { session: null }, error: null });
-    mocks.navigate.mockClear();
-    render(<AuthForm initialMode="signup" />);
-    fireEvent.change(screen.getByLabelText('Email Address'), { target: { value: 'student@example.com' } });
-    fireEvent.change(screen.getByLabelText('Full Name'), { target: { value: 'Test Student' } });
-    fireEvent.change(screen.getByLabelText('Phone Number'), { target: { value: '5551234567' } });
-    fireEvent.change(screen.getByLabelText('Password', { exact: true }), { target: { value: 'Student123' } });
-    fireEvent.change(screen.getByLabelText('Confirm Password'), { target: { value: 'Student123' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Create Account' }));
-    await waitFor(() => expect(mocks.signUp).toHaveBeenCalled());
-    expect(mocks.signUp).toHaveBeenCalledWith({ email: 'student@example.com', password: 'Student123', options: { emailRedirectTo: `${window.location.origin}/auth?mode=login`, data: { full_name: 'Test Student', contact_phone: '+905551234567' } } });
-    expect(mocks.navigate).not.toHaveBeenCalled();
-    expect(sessionStorage.length).toBe(0);
-    expect(screen.getByLabelText('Phone Number')).toHaveAttribute('aria-invalid', 'false');
-  });
-  it('signs in with email and continues to the preserved room', async () => {
-    mocks.signInWithPassword.mockResolvedValue({ error: null });
-    mocks.getUser.mockResolvedValue({ data: { user: { id: 'student-id' } }, error: null });
-    mocks.navigate.mockClear();
-    saveRoomIntent({ residenceSlug: 'moveinn', roomId: 'quadruple-70' });
-    render(<AuthForm initialMode="login" />);
-    fireEvent.change(screen.getByLabelText('Email Address'), { target: { value: 'student@example.com' } });
-    fireEvent.change(screen.getByLabelText('Password', { exact: true }), { target: { value: 'Student123' } });
-    fireEvent.click(screen.getByRole('button', { name: /^Log In$/ }));
-    await waitFor(() => expect(mocks.navigate).toHaveBeenCalledWith({ to: '/booking', search: { residenceSlug: 'moveinn', roomId: 'quadruple-70' } }));
-    expect(mocks.signInWithPassword).toHaveBeenCalledWith({ email: 'student@example.com', password: 'Student123' });
+    } finally {
+      spy.mockRestore();
+      container.remove();
+    }
   });
 });

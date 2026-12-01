@@ -52,7 +52,25 @@ export default {
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      const normalized = await normalizeCatastrophicSsrResponse(response);
+      // Authenticated routes render only in the browser, so their route meta
+      // does not exist in the initial HTML. Protect them at the HTTP boundary.
+      if (
+        /^\/(auth|reset-password|booking|dashboard|my-bookings|profile|favorites)(\/|$)/.test(
+          new URL(request.url).pathname,
+        )
+      ) {
+        const headers = new Headers(normalized.headers);
+        headers.set("X-Robots-Tag", "noindex, nofollow");
+        headers.set("Cache-Control", "private, no-store");
+        headers.set("Referrer-Policy", "no-referrer");
+        return new Response(normalized.body, {
+          status: normalized.status,
+          statusText: normalized.statusText,
+          headers,
+        });
+      }
+      return normalized;
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {

@@ -10,13 +10,16 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PageRouteImport } from './routes/$page'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutUsRouteImport } from './routes/about-us'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BookingRouteImport } from './routes/booking'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedFavoritesRouteImport } from './routes/_authenticated/favorites'
 import { Route as AuthenticatedMyBookingsRouteImport } from './routes/_authenticated/my-bookings'
+import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 import { Route as AccommodationsIndexRouteImport } from './routes/accommodations.index'
 import { Route as AccommodationsSlugRouteImport } from './routes/accommodations.$slug'
 import { Route as AuthenticatedMyBookingsBookingIdRouteImport } from './routes/_authenticated/my-bookings_.$bookingId'
@@ -24,6 +27,11 @@ import { Route as AuthenticatedMyBookingsBookingIdRouteImport } from './routes/_
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PageRoute = PageRouteImport.update({
+  id: '/$page',
+  path: '/$page',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
@@ -55,9 +63,19 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedFavoritesRoute = AuthenticatedFavoritesRouteImport.update({
+  id: '/favorites',
+  path: '/favorites',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedMyBookingsRoute = AuthenticatedMyBookingsRouteImport.update({
   id: '/my-bookings',
   path: '/my-bookings',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AccommodationsIndexRoute = AccommodationsIndexRouteImport.update({
@@ -79,24 +97,30 @@ const AuthenticatedMyBookingsBookingIdRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$page': typeof PageRoute
   '/about-us': typeof AboutUsRoute
   '/auth': typeof AuthRoute
   '/booking': typeof BookingRoute
   '/reset-password': typeof ResetPasswordRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/favorites': typeof AuthenticatedFavoritesRoute
   '/my-bookings': typeof AuthenticatedMyBookingsRoute
+  '/profile': typeof AuthenticatedProfileRoute
   '/accommodations/$slug': typeof AccommodationsSlugRoute
   '/accommodations/': typeof AccommodationsIndexRoute
   '/my-bookings/$bookingId': typeof AuthenticatedMyBookingsBookingIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$page': typeof PageRoute
   '/about-us': typeof AboutUsRoute
   '/auth': typeof AuthRoute
   '/booking': typeof BookingRoute
   '/reset-password': typeof ResetPasswordRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/favorites': typeof AuthenticatedFavoritesRoute
   '/my-bookings': typeof AuthenticatedMyBookingsRoute
+  '/profile': typeof AuthenticatedProfileRoute
   '/accommodations/$slug': typeof AccommodationsSlugRoute
   '/accommodations': typeof AccommodationsIndexRoute
   '/my-bookings/$bookingId': typeof AuthenticatedMyBookingsBookingIdRoute
@@ -105,12 +129,15 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/$page': typeof PageRoute
   '/about-us': typeof AboutUsRoute
   '/auth': typeof AuthRoute
   '/booking': typeof BookingRoute
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/favorites': typeof AuthenticatedFavoritesRoute
   '/_authenticated/my-bookings': typeof AuthenticatedMyBookingsRoute
+  '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/accommodations/$slug': typeof AccommodationsSlugRoute
   '/accommodations/': typeof AccommodationsIndexRoute
   '/_authenticated/my-bookings_/$bookingId': typeof AuthenticatedMyBookingsBookingIdRoute
@@ -119,24 +146,30 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/$page'
     | '/about-us'
     | '/auth'
     | '/booking'
     | '/reset-password'
     | '/dashboard'
+    | '/favorites'
     | '/my-bookings'
+    | '/profile'
     | '/accommodations/$slug'
     | '/accommodations/'
     | '/my-bookings/$bookingId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/$page'
     | '/about-us'
     | '/auth'
     | '/booking'
     | '/reset-password'
     | '/dashboard'
+    | '/favorites'
     | '/my-bookings'
+    | '/profile'
     | '/accommodations/$slug'
     | '/accommodations'
     | '/my-bookings/$bookingId'
@@ -144,12 +177,15 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/_authenticated'
+    | '/$page'
     | '/about-us'
     | '/auth'
     | '/booking'
     | '/reset-password'
     | '/_authenticated/dashboard'
+    | '/_authenticated/favorites'
     | '/_authenticated/my-bookings'
+    | '/_authenticated/profile'
     | '/accommodations/$slug'
     | '/accommodations/'
     | '/_authenticated/my-bookings_/$bookingId'
@@ -158,6 +194,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  PageRoute: typeof PageRoute
   AboutUsRoute: typeof AboutUsRoute
   AuthRoute: typeof AuthRoute
   BookingRoute: typeof BookingRoute
@@ -173,6 +210,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$page': {
+      id: '/$page'
+      path: '/$page'
+      fullPath: '/$page'
+      preLoaderRoute: typeof PageRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated': {
@@ -217,11 +261,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/favorites': {
+      id: '/_authenticated/favorites'
+      path: '/favorites'
+      fullPath: '/favorites'
+      preLoaderRoute: typeof AuthenticatedFavoritesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/my-bookings': {
       id: '/_authenticated/my-bookings'
       path: '/my-bookings'
       fullPath: '/my-bookings'
       preLoaderRoute: typeof AuthenticatedMyBookingsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/profile': {
+      id: '/_authenticated/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof AuthenticatedProfileRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/accommodations/': {
@@ -250,13 +308,17 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedFavoritesRoute: typeof AuthenticatedFavoritesRoute
   AuthenticatedMyBookingsRoute: typeof AuthenticatedMyBookingsRoute
+  AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
   AuthenticatedMyBookingsBookingIdRoute: typeof AuthenticatedMyBookingsBookingIdRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedFavoritesRoute: AuthenticatedFavoritesRoute,
   AuthenticatedMyBookingsRoute: AuthenticatedMyBookingsRoute,
+  AuthenticatedProfileRoute: AuthenticatedProfileRoute,
   AuthenticatedMyBookingsBookingIdRoute: AuthenticatedMyBookingsBookingIdRoute,
 }
 
@@ -266,6 +328,7 @@ const AuthenticatedRouteRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  PageRoute: PageRoute,
   AboutUsRoute: AboutUsRoute,
   AuthRoute: AuthRoute,
   BookingRoute: BookingRoute,

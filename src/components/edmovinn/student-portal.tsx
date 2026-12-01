@@ -1,120 +1,374 @@
-import { useState, type ReactNode } from 'react';
-import { Link, useNavigate, useRouter } from '@tanstack/react-router';
-import { useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
-import { ArrowRight, BedDouble, Check, Circle, Clock3, LayoutDashboard, LogOut, RefreshCw, ShieldCheck, Wallet } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { supabase } from '@/integrations/supabase/client';
-import { LanguageProvider, useLanguage } from '@/lib/localization';
-import { WHATSAPP_URL } from '@/lib/contact';
-import { getResidence } from '@/lib/residences';
-import { bookingProgress, filterStudentBookings, portalOverview, type BookingFilter, type PortalBooking } from '@/lib/student-portal';
-import { studentPortalQuery } from '@/lib/student-portal-query';
-import { isDemoBooking, useDemoBookings, type DemoExtras } from '@/lib/demo-bookings';
-import { Header, Footer } from './homepage';
-import { WhatsAppIcon } from './favorite-button';
-import { HousingLabel } from './housing-label';
-
-function SupportLink() {
-  const { t } = useLanguage();
-  return <Button variant="brandOutline" asChild><a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"><WhatsAppIcon />{t('portal.support')}</a></Button>;
-}
+import { useState, type ReactNode, type FormEvent } from "react";
+import { Link, useNavigate, useRouter } from "@tanstack/react-router";
+import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
+import { BedDouble, LayoutDashboard, LogOut, UserRound, Heart } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { LanguageProvider, useLanguage } from "@/lib/localization";
+import { logoutTenant, useTenantSession, websiteRequest } from "@/lib/student-api";
+import { studentPortalQuery } from "@/lib/student-portal-query";
+import { tenantBookingQuery, type TenantBooking } from "@/lib/tenant-bookings";
+import type { BookingFilter } from "@/lib/student-portal";
+import { WEBSITE_API_ORIGIN } from "@/lib/website-api";
+import { Header, Footer } from "./homepage";
+import { RemoteState } from "./live-accommodations";
+import { TenantFavorite, useTenantFavorites } from "./tenant-favorite";
+import { BankPayment } from "./booking/bank-payment";
 function PortalNavigation() {
   const { t } = useLanguage();
-  const queryClient = useQueryClient();
+  const client = useQueryClient();
   const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
   async function signOut() {
-    setBusy(true); setError(false);
-    await queryClient.cancelQueries();
-    queryClient.clear();
-    const result = await supabase.auth.signOut();
-    if (result.error) { setBusy(false); setError(true); return; }
-    await navigate({ to: '/auth', search: { mode: 'login' }, replace: true });
+    setBusy(true);
+    setError(false);
+    try {
+      await logoutTenant(client);
+      await navigate({ to: "/auth", search: { mode: "login" }, replace: true });
+    } catch {
+      setError(true);
+    } finally {
+      setBusy(false);
+    }
   }
-  return <div className="portal-nav-band"><div className="page-container portal-nav"><nav aria-label={t('portal.navigation')}>
-    <Button variant="ghost" asChild><Link to="/dashboard" activeOptions={{ exact: true }}><LayoutDashboard />{t('portal.dashboard')}</Link></Button>
-    <Button variant="ghost" asChild><Link to="/my-bookings" search={{ filter: 'all' }}><BedDouble />{t('booking.myBookings')}</Link></Button>
-  </nav><Button variant="ghost" onClick={() => void signOut()} disabled={busy}><LogOut />{t('portal.signOut')}</Button></div>{error && <p role="alert" className="page-container booking-error">{t('common.error')}</p>}</div>;
+  return (
+    <div className="portal-nav-band">
+      <div className="page-container portal-nav">
+        <nav aria-label={t("portal.navigation")}>
+          <Button variant="ghost" asChild>
+            <Link to="/dashboard">
+              <LayoutDashboard />
+              {t("portal.dashboard")}
+            </Link>
+          </Button>
+          <Button variant="ghost" asChild>
+            <Link to="/my-bookings" search={{ filter: "all" }}>
+              <BedDouble />
+              {t("live.bookings")}
+            </Link>
+          </Button>
+          <Button variant="ghost" asChild>
+            <Link to="/favorites">
+              <Heart />
+              {t("live.favorites")}
+            </Link>
+          </Button>
+          <Button variant="ghost" asChild>
+            <Link to="/profile">
+              <UserRound />
+              {t("live.profile")}
+            </Link>
+          </Button>
+        </nav>
+        <Button variant="ghost" disabled={busy} onClick={() => void signOut()}>
+          <LogOut />
+          {t("live.logout")}
+        </Button>
+      </div>
+      {error && <p role="alert">{t("live.requestError")}</p>}
+    </div>
+  );
 }
 export function StudentPortalShell({ children }: { children: ReactNode }) {
-  return <LanguageProvider><Header studentPortal /><PortalNavigation />{children}<Footer /></LanguageProvider>;
-}
-function PortalHeading({ title, subtitle }: { title: string; subtitle: string }) {
-  const { t } = useLanguage();
-  return <div className="portal-heading"><div><p className="booking-eyebrow">{t('portal.studentPortal')}</p><h1>{title}</h1><p>{subtitle}</p></div><SupportLink /></div>;
+  return (
+    <LanguageProvider>
+      <Header studentPortal />
+      <PortalNavigation />
+      {children}
+      <Footer />
+    </LanguageProvider>
+  );
 }
 export function PortalLoading() {
-  const { t } = useLanguage();
-  return <main className="page-container portal-page"><p role="status">{t('common.loading')}</p><div className="portal-skeleton" aria-hidden="true" /><div className="portal-skeleton" aria-hidden="true" /></main>;
+  return (
+    <main className="page-container portal-page">
+      <RemoteState pending />
+    </main>
+  );
 }
 export function PortalError() {
-  const { t } = useLanguage(); const router = useRouter();
-  return <main className="page-container portal-page portal-empty"><ShieldCheck size={36} /><h1>{t('portal.loadError')}</h1><p role="alert">{t('common.error')}</p><Button onClick={() => void router.invalidate()}><RefreshCw />{t('portal.retry')}</Button></main>;
+  const router = useRouter();
+  return (
+    <main className="page-container portal-page">
+      <RemoteState error retry={() => void router.invalidate()} />
+    </main>
+  );
 }
-export function PortalEmpty({ filtered = false }: { filtered?: boolean }) {
+export function PortalEmpty() {
   const { t } = useLanguage();
-  return <div className="portal-empty"><BedDouble size={42} strokeWidth={1.5} /><h2>{t(filtered ? 'portal.noMatches' : 'portal.noBookings')}</h2><p>{t(filtered ? 'portal.filterEmpty' : 'portal.emptyText')}</p><Button asChild>{filtered ? <Link to="/my-bookings" search={{ filter: 'all' }}>{t('portal.viewAll')}</Link> : <Link to="/accommodations">{t('portal.explore')}<ArrowRight /></Link>}</Button></div>;
-}
-function statusText(t: (key: string) => string, group: string, value: string) {
-  const key = `booking.${group}.${value}`; const text = t(key);
-  return text === key ? value.replaceAll('_', ' ') : text;
-}
-function BookingCard({ booking, progress = false, hideDetailsLink = false }: { booking: PortalBooking; progress?: boolean; hideDetailsLink?: boolean }) {
-  const { t } = useLanguage();
-  const residence = getResidence(booking.residence_slug);
-  const room = residence?.rooms.find(r => r.id === booking.room_id);
-  const name = residence?.nameKey ? t(residence.nameKey) : residence?.name ?? booking.residence_slug;
-  const roomName = room?.nameKey ? t(room.nameKey) : room ? t(`search.${room.type}`) : booking.room_id;
-  const image = residence?.photos[0] ?? room?.image;
-  const received = booking.payment_status === 'received';
-  const done = bookingProgress(booking);
-  return <article className="portal-booking-card">
-    <div className="portal-booking-content">{image ? <img src={image} alt={name} className="portal-booking-image" /> : <div className="portal-booking-image portal-image-fallback"><BedDouble size={36} /></div>}
-      <div className="portal-booking-info"><div className="portal-card-top"><p className="portal-reference">{t('booking.reference')} · {booking.reference}</p><span className={`portal-status ${booking.status === 'cancelled' ? 'is-cancelled' : ''}`}>{statusText(t, 'statuses', booking.status)}</span></div>{isDemoBooking(booking) && <p className="booking-demo-badge">{t('booking.demoOnly')}</p>}
-        <h3>{name}</h3><p className="portal-room"><BedDouble size={16} />{roomName}</p>{residence && <HousingLabel genderKey={residence.genderKey} />}
-        <div className="portal-card-bottom"><p className="portal-deposit"><Wallet size={17} /><span>{t('booking.paymentStatus')}<strong>{statusText(t, 'payments', booking.payment_status)}</strong></span></p>{!hideDetailsLink && <Button variant="brandOutline" asChild><Link to="/my-bookings/$bookingId" params={{ bookingId: booking.id }}>{t('portal.viewDetails')}<ArrowRight /></Link></Button>}</div>
-      </div>
+  return (
+    <div className="portal-empty">
+      <BedDouble size={36} />
+      <h2>{t("live.noBookings")}</h2>
+      <Button asChild>
+        <Link to="/accommodations">{t("header.accommodations")}</Link>
+      </Button>
     </div>
-    {progress && <div className="portal-progress-section"><h4>{t('portal.progress')}</h4><ol className="portal-progress">{['depositReceived', 'roomConfirmation', 'contract', 'checkIn'].map((key, i) => <li key={key} className={done[i] ? 'is-complete' : ''}><span className="portal-step-icon">{done[i] ? <Check size={16} /> : <Circle size={15} />}</span><span>{t(`portal.${key}`)}<small>{t(done[i] ? 'portal.complete' : 'portal.notComplete')}</small></span></li>)}</ol>{received && booking.status === 'pending_confirmation' && <p className="portal-confirmation-note"><Clock3 size={15} />{t('portal.pendingNote')}</p>}</div>}
-  </article>;
+  );
+}
+function status(t: (key: string) => string, value: string) {
+  const key = "live." + value;
+  const text = t(key);
+  return text === key ? value.replaceAll("_", " ") : text;
+}
+function BookingCard({ booking, detail = false }: { booking: TenantBooking; detail?: boolean }) {
+  const { t, contractMoney } = useLanguage();
+  return (
+    <article className="portal-booking-card">
+      <div className="portal-booking-content">
+        <div className="portal-booking-image portal-image-fallback">
+          <BedDouble size={36} />
+        </div>
+        <div className="portal-booking-info">
+          <div className="portal-card-top">
+            <p className="portal-reference">
+              {t("live.bookingReference")} #{booking.id}
+            </p>
+            <span className="portal-status">{status(t, booking.status)}</span>
+          </div>
+          <h3>{booking.property_name ?? "#" + booking.property_id}</h3>
+          <p>
+            {booking.room_number} · {booking.contract_type} · {booking.quantity}{" "}
+            {t("live.quantity")}
+          </p>
+          <dl className="booking-definition">
+            <div>
+              <dt>{t("live.arrival")}</dt>
+              <dd>{booking.start_date}</dd>
+            </div>
+            <div>
+              <dt>{t("live.departure")}</dt>
+              <dd>{booking.end_date || t("live.endByResidence")}</dd>
+            </div>
+            <div>
+              <dt>{t("live.total")}</dt>
+              <dd>{contractMoney(booking.amount_cents / 100, booking.currency)}</dd>
+            </div>
+            <div>
+              <dt>{t("live.deposit")}</dt>
+              <dd>{contractMoney(booking.deposit_cents / 100, booking.currency)}</dd>
+            </div>
+            <div>
+              <dt>{t("live.paymentStatus")}</dt>
+              <dd>{status(t, booking.payment_status)}</dd>
+            </div>
+          </dl>
+          {!detail && (
+            <Button variant="brandOutline" asChild>
+              <Link to="/my-bookings/$bookingId" params={{ bookingId: String(booking.id) }}>
+                {t("live.view")}
+              </Link>
+            </Button>
+          )}
+        </div>
+      </div>
+    </article>
+  );
 }
 export function StudentDashboard({ studentId }: { studentId: string }) {
   const { t } = useLanguage();
-  const { data: loaded } = useSuspenseQuery(studentPortalQuery(studentId));
-  const data = { ...loaded, bookings: useDemoBookings(studentId, loaded.bookings) };
-  const overview = portalOverview(data.bookings);
-  const welcome = data.name.trim() ? t('portal.welcomeName').replace('{name}', data.name.trim()) : t('portal.welcome');
-  return <main className="page-container portal-page"><PortalHeading title={welcome} subtitle={t('portal.overviewSubtitle')} />
-    <div className="portal-overview"><Link to="/my-bookings" search={{ filter: 'all' }} className="portal-stat"><div><p>{t('booking.myBookings')}</p><strong>{overview.total}</strong></div><BedDouble size={27} /></Link><Link to="/my-bookings" search={{ filter: 'pending' }} className="portal-stat portal-stat-pending"><div><p>{t('booking.statuses.pending_confirmation')}</p><strong>{overview.pending}</strong></div><Clock3 size={27} /></Link></div>
-    <section className="portal-recent"><div className="portal-section-heading"><h2>{t('portal.recent')}</h2><Button variant="link" asChild><Link to="/my-bookings" search={{ filter: 'all' }}>{t('portal.viewAll')}<ArrowRight /></Link></Button></div>{overview.recent ? <BookingCard booking={overview.recent} progress /> : <PortalEmpty />}</section>
-  </main>;
+  const { data } = useSuspenseQuery(studentPortalQuery(studentId));
+  const recent = data.bookings[0];
+  return (
+    <main className="page-container portal-page">
+      <div className="portal-heading">
+        <h1>{t("portal.welcomeName").replace("{name}", data.name)}</h1>
+      </div>
+      <div className="portal-overview">
+        <Link className="portal-stat" to="/my-bookings" search={{ filter: "all" }}>
+          <div>
+            <p>{t("live.bookings")}</p>
+            <strong>{data.bookings.length}</strong>
+          </div>
+          <BedDouble />
+        </Link>
+        <Link className="portal-stat" to="/my-bookings" search={{ filter: "pending" }}>
+          <div>
+            <p>{t("live.pending")}</p>
+            <strong>{data.bookings.filter((b) => b.status === "pending").length}</strong>
+          </div>
+        </Link>
+      </div>
+      <section className="portal-recent">
+        <h2>{t("portal.recent")}</h2>
+        {recent ? <BookingCard booking={recent} /> : <PortalEmpty />}
+      </section>
+    </main>
+  );
 }
-export function StudentBookings({ studentId, filter }: { studentId: string; filter: BookingFilter }) {
-  const { t } = useLanguage(); const { data: loaded } = useSuspenseQuery(studentPortalQuery(studentId)); const data = { ...loaded, bookings: useDemoBookings(studentId, loaded.bookings) };
-  const bookings = filterStudentBookings(data.bookings, filter);
-  return <main className="page-container portal-page"><PortalHeading title={t('booking.myBookings')} subtitle={t('portal.bookingsSubtitle')} />
-    <nav className="portal-filter-tabs" aria-label={t('portal.filterBookings')}>{(['all', 'pending', 'confirmed'] as const).map(key => <Button key={key} variant="ghost" asChild><Link to="/my-bookings" search={{ filter: key }} aria-current={filter === key ? 'page' : undefined} className={filter === key ? 'is-active' : ''}>{t(`portal.${key}`)}<span>{filterStudentBookings(data.bookings, key).length}</span></Link></Button>)}</nav>
-    {!data.bookings.length ? <PortalEmpty /> : !bookings.length ? <PortalEmpty filtered /> : <div className="portal-booking-list">{bookings.map(b => <BookingCard key={b.id} booking={b} />)}</div>}
-  </main>;
+export function StudentBookings({
+  studentId,
+  filter,
+}: {
+  studentId: string;
+  filter: BookingFilter;
+}) {
+  const { t } = useLanguage();
+  const { data } = useSuspenseQuery(studentPortalQuery(studentId));
+  const bookings = data.bookings.filter((b) => filter === "all" || b.status === filter);
+  return (
+    <main className="page-container portal-page">
+      <h1>{t("live.bookings")}</h1>
+      <nav className="portal-filter-tabs" aria-label={t("portal.filterBookings")}>
+        {(["all", "pending", "confirmed"] as const).map((key) => (
+          <Button variant="ghost" asChild key={key}>
+            <Link
+              to="/my-bookings"
+              search={{ filter: key }}
+              aria-current={filter === key ? "page" : undefined}
+            >
+              {key === "all" ? t("portal.all") : t("live." + key)}
+            </Link>
+          </Button>
+        ))}
+      </nav>
+      {bookings.length ? (
+        <div className="portal-booking-list">
+          {bookings.map((b) => (
+            <BookingCard key={b.id} booking={b} />
+          ))}
+        </div>
+      ) : (
+        <PortalEmpty />
+      )}
+    </main>
+  );
 }
-export function BookingDetailsDestination({ studentId, bookingId }: { studentId: string; bookingId: string }) {
-  const { t, language, money: displayMoney } = useLanguage(); const { data: loaded } = useSuspenseQuery(studentPortalQuery(studentId)); const bookings = useDemoBookings(studentId, loaded.bookings);
-  const booking = bookings.find(b => b.id === bookingId) as (PortalBooking & DemoExtras) | undefined;
-  if (!booking) return <main className="page-container portal-page"><PortalHeading title={t('portal.viewDetails')} subtitle={t('portal.bookingNotFound')} /><div className="portal-empty"><p>{t('portal.bookingNotFoundText')}</p><Button asChild><Link to="/my-bookings" search={{ filter: 'all' }}>{t('portal.viewAll')}</Link></Button></div></main>;
-  const locale = language === 'tr' ? 'tr-TR' : 'en-US';
-  const money = (v?: number) => v == null ? '—' : displayMoney(v, booking.currency ?? 'USD');
-  const date = (v?: string) => v ? new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(v.length === 10 ? `${v}T00:00:00Z` : v)) : '—';
-  const rows: [string, string][] = [
-    ['common.contractCurrency', booking.currency ?? 'USD'], ['booking.reference', booking.reference], ['booking.moveIn', date(booking.move_in)],
-    ['booking.contractType', booking.payment_plan ? t(`booking.${booking.payment_plan}`) : '—'],
-    ['booking.depositToday', money(booking.deposit)], ['booking.fullContract', money(booking.total_rent)],
-    ['booking.paymentStatus', statusText(t, 'payments', booking.payment_status)], ['booking.contractStatus', statusText(t, 'progress', booking.contract_status)],
-    ['booking.checkInStatus', statusText(t, 'progress', booking.check_in_status)],
-  ];
-  return <main className="page-container portal-page"><PortalHeading title={t('portal.viewDetails')} subtitle={`${date(booking.created_at)} · ${booking.reference}`} />
-    <BookingCard booking={booking} progress hideDetailsLink />
-    <section className="portal-recent"><dl className="booking-definition">{rows.map(([label, value]) => <div key={label}><dt>{t(label)}</dt><dd>{value}</dd></div>)}</dl></section>
-    <Button variant="brandOutline" asChild><Link to="/my-bookings" search={{ filter: 'all' }}>{t('portal.viewAll')}</Link></Button>
-  </main>;
+export function BookingDetailsDestination({
+  studentId,
+  bookingId,
+}: {
+  studentId: string;
+  bookingId: string;
+}) {
+  const { t } = useLanguage();
+  const { data: booking } = useSuspenseQuery(tenantBookingQuery(studentId, bookingId));
+  return (
+    <main className="page-container portal-page">
+      <h1>
+        {t("live.bookingReference")} #{booking.id}
+      </h1>
+      <BookingCard booking={booking} detail />
+      {booking.receipt && (
+        <section className="live-receipt">
+          <h2>{t("live.receipt")}</h2>
+          <p>
+            {t(
+              booking.receipt.status === "accepted"
+                ? "live.receiptAccepted"
+                : booking.receipt.status === "rejected"
+                  ? "live.receiptRejected"
+                  : "live.receiptPending",
+            )}
+          </p>
+          <p>{booking.receipt.review_note}</p>
+          <a href={WEBSITE_API_ORIGIN + "/api/v1/tenant/bookings/" + booking.id + "/receipt"}>
+            {t("live.openReceipt")}
+          </a>
+        </section>
+      )}
+      <BankPayment booking={booking} />
+    </main>
+  );
+}
+export function StudentFavorites() {
+  const { t } = useLanguage();
+  const query = useTenantFavorites();
+  return (
+    <main className="page-container portal-page">
+      <h1>{t("live.favorites")}</h1>
+      {query.isPending || query.error ? (
+        <RemoteState
+          pending={query.isPending}
+          error={query.error}
+          retry={() => void query.refetch()}
+        />
+      ) : (
+        <>
+          {!query.data?.properties.length && !query.data?.rooms.length && (
+            <p>{t("live.noFavorites")}</p>
+          )}
+          <div className="live-favorites-list">
+            {query.data?.properties.map((p) => (
+              <article key={"p" + p.id}>
+                <Link to="/accommodations/$slug" params={{ slug: p.slug }}>
+                  {p.slug.replaceAll("-", " ")}
+                </Link>
+                <TenantFavorite kind="property" id={p.id} />
+              </article>
+            ))}
+            {query.data?.rooms.map((r) => (
+              <article key={"r" + r.id}>
+                <Link to="/accommodations/$slug" params={{ slug: r.property_slug }}>
+                  {r.property_slug.replaceAll("-", " ")} · {t("details.rooms")} #{r.id}
+                </Link>
+                <TenantFavorite kind="room" id={r.id} />
+              </article>
+            ))}
+          </div>
+        </>
+      )}
+    </main>
+  );
+}
+export function StudentProfile() {
+  const { t } = useLanguage();
+  const session = useTenantSession();
+  const client = useQueryClient();
+  const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState("");
+  const [error, setError] = useState("");
+  async function save(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!session.data || busy) return;
+    const values = Object.fromEntries(new FormData(event.currentTarget));
+    setBusy(true);
+    setNotice("");
+    setError("");
+    try {
+      await websiteRequest("/tenant/profile", {
+        method: "PUT",
+        body: values,
+        csrf: session.data.csrf,
+      });
+      await client.invalidateQueries({ queryKey: ["tenant-session"] });
+      await client.invalidateQueries({ queryKey: ["tenant", String(session.data.user.id)] });
+      setNotice(t("live.profileUpdated"));
+    } catch (e) {
+      setError(e instanceof Error ? e.message : t("live.requestError"));
+    } finally {
+      setBusy(false);
+    }
+  }
+  if (!session.data) return <RemoteState pending={session.isPending} error={session.error} />;
+  const user = session.data.user;
+  return (
+    <main className="page-container portal-page">
+      <h1>{t("live.profile")}</h1>
+      <p>{user.email}</p>
+      <form className="live-form live-profile-form" onSubmit={(event) => void save(event)}>
+        <div className="live-form-grid">
+          {(
+            ["name", "phone", "university", "nationality", "address", "date_of_birth"] as const
+          ).map((key) => (
+            <label key={key} className="live-field">
+              {t("live." + (key === "date_of_birth" ? "birthDate" : key))}
+              <input
+                name={key}
+                defaultValue={user[key] ?? ""}
+                type={key === "date_of_birth" ? "date" : key === "phone" ? "tel" : "text"}
+                required={key === "name"}
+                maxLength={key === "address" ? 1000 : 150}
+              />
+            </label>
+          ))}
+        </div>
+        {notice && <p role="status">{notice}</p>}
+        {error && <p role="alert">{error}</p>}
+        <Button type="submit" disabled={busy}>
+          {t(busy ? "common.loading" : "live.save")}
+        </Button>
+      </form>
+    </main>
+  );
 }

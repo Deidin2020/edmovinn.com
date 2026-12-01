@@ -1,56 +1,498 @@
-import { useEffect,useRef,useState } from 'react';
-import { Link } from '@tanstack/react-router';
-import { useQuery } from '@tanstack/react-query';
-import { useServerFn } from '@tanstack/react-start';
-import { ArrowLeft,ArrowRight,Check,LockKeyhole,MapPin,Pencil } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Checkbox } from '@/components/ui/checkbox';
-import { useLanguage } from '@/lib/localization';
-import { useBookingAccount } from '@/lib/booking-account';
-import { initialStudent,studentSchema,TERMS_VERSION,termsReachedBottom,type StudentInfo } from '@/lib/booking';
-import { getBookingContext,submitBooking } from '@/lib/booking.functions';
-import { detailPreview,getResidence } from '@/lib/residences';
-import { readRoomIntent,saveRoomIntent,validateRoomIntent } from '@/lib/auth-ui';
-import { WHATSAPP_URL } from '@/lib/contact';
-import { HousingLabel } from '../housing-label';
-import { WhatsAppIcon } from '../favorite-button';
-import { BookingDateField } from './date-field';
-import { getCountries } from 'libphonenumber-js';
-import { addDemoBooking } from '@/lib/demo-bookings';
-import { ISTANBUL_UNIVERSITIES } from '@/lib/istanbul-universities';
-export function BookingFlow({residenceSlug,roomId}: {residenceSlug:string;roomId:string}) {
- const {t,language,money:displayMoney,contractMoney}=useLanguage();const account=useBookingAccount();const fetchContext=useServerFn(getBookingContext);const save=useServerFn(submitBooking);
- const [intent,setIntent]=useState(()=>validateRoomIntent({residenceSlug,roomId}));
- const [step,setStep]=useState(1);const [moveIn,setMoveIn]=useState('');const [student,setStudent]=useState<StudentInfo>(initialStudent);const [errors,setErrors]=useState<Record<string,string>>({});const [read,setRead]=useState(false);const [agreed,setAgreed]=useState(false);const [notice,setNotice]=useState('');const [busy,setBusy]=useState(false);const [bookingId,setBookingId]=useState<string|null>(null);const [demoPay,setDemoPay]=useState<'idle'|'card'|'processing'|'done'>('idle');
- const prefilling=useRef(false);const heading=useRef<HTMLHeadingElement>(null);
- useEffect(()=>{setRead(false);setAgreed(false);},[language]);
- useEffect(()=>{const value=validateRoomIntent({residenceSlug,roomId})??readRoomIntent();setIntent(value);if(value)saveRoomIntent(value);},[residenceSlug,roomId]);
- const context=useQuery({queryKey:['booking-context',account.data?.id,intent],queryFn:()=>fetchContext({data:intent??{residenceSlug:'',roomId:''}}),enabled:Boolean(account.data && intent),retry:false});
- useEffect(()=>{if(context.data?.profile && !prefilling.current){prefilling.current=true;setStudent(old=>({...old,fullName:context.data?.profile?.full_name??'',phone:context.data?.profile?.phone??''}));}},[context.data]);
- const source=intent?getResidence(intent.residenceSlug):null;const residence=source?detailPreview(source):null;const room=residence?.rooms.find(r=>r.id===intent?.roomId);
- const money=(amount:number,currency=residence?.currency??'USD')=>displayMoney(amount,currency);
- const paymentMoney=(amount:number,currency=residence?.currency??'USD')=>contractMoney(amount,currency);
- const quotes=context.data?.quotes??[];const fmtDate=(v?:string)=>v?new Intl.DateTimeFormat(language==='tr'?'tr-TR':'en-US',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(`${v}T00:00:00Z`)):'—';const quote=quotes.find(q=>q.move_in===moveIn)??quotes[0];const deposit=quote?Number(quote.deposit):null;const fullPrice=quote?Number(quote.total_rent):null;const planText=quote?t(`booking.${quote.payment_plan}`):'—';
- const prices=<div className="booking-totals"><div className="booking-deposit"><span>{t('booking.depositToday')}</span><strong>{deposit!=null?money(deposit,quote?.currency):'—'}</strong></div><div><span>{t('booking.fullContract')}</span><strong>{fullPrice!=null?money(fullPrice,quote?.currency):'—'}</strong></div><p className="booking-note"><LockKeyhole size={15}/>{t('booking.payOnlyDeposit')} {t('common.contractCurrency')}: {quote?.currency ?? residence?.currency ?? 'USD'}</p></div>;
- function go(next:number){setStep(next);setNotice('');setTimeout(()=>heading.current?.focus(),0);}
- function update<K extends keyof StudentInfo>(key:K,value:StudentInfo[K]){setStudent(old=>({...old,[key]:value}));setErrors(old=>({...old,[key]:''}));setAgreed(false);setBookingId(null);}
- function next(){if(step===1){if(!moveIn || moveIn<new Date().toISOString().slice(0,10)){setNotice(t('booking.dateError'));return;}go(2);}else{const parsed=studentSchema.safeParse(student);if(!parsed.success){const nextErrors:Record<string,string>={};for(const issue of parsed.error.issues){const field=issue.path[0];if(typeof field==='string')nextErrors[field]=t('booking.fieldError');}setErrors(nextErrors);setNotice(t('booking.checkFields'));return;}setStudent(parsed.data);go(3);}}
- function pay(){setNotice('');setDemoPay('card');}
- const countries=(()=>{try{const dn=new Intl.DisplayNames([language==='tr'?'tr':'en'],{type:'region'});return getCountries().map(c=>dn.of(c)??c).sort((a,b)=>a.localeCompare(b,language));}catch{return [] as string[];}})();
- function select(key:'nationality'|'university',label:string,options:string[]){return <label className="booking-field" key={key}>{label}<select value={student[key]} aria-invalid={Boolean(errors[key])} onChange={e=>update(key,e.target.value)}><option value="">{t('booking.choose')}</option>{options.map(o=><option key={o} value={o}>{o}</option>)}{key==='university' && <option value="Other">{t('booking.otherUniversity')}</option>}</select>{errors[key] && <span className="booking-error">{errors[key]}</span>}</label>;}
- function field(key:'fullName'|'phone'|'email'|'turkishId'|'nationality'|'identity'|'university',label:string,required=true){return <label className="booking-field" key={key}>{label}{!required && <small>{t('booking.optional')}</small>}<input value={student[key]} maxLength={key==='turkishId'?11:key==='identity'?50:key==='phone'?30:key==='university'?200:key==='email'?255:100} type={key==='email'?'email':key==='phone'?'tel':'text'} {...(key==='university'?{list:'booking-universities'}:{})} readOnly={key==='phone' && Boolean(account.data)} aria-invalid={Boolean(errors[key])} onChange={e=>update(key,e.target.value)} />{errors[key] && <span className="booking-error">{errors[key]}</span>}</label>;}
- if(!residence || !room)return <main className="booking-page page-container"><h1>{t('booking.noRoom')}</h1><Button asChild><Link to="/accommodations">{t('header.accommodations')}</Link></Button></main>;
- const title=room.nameKey?t(room.nameKey):t(`search.${room.type}`);const residenceName=residence.nameKey?t(residence.nameKey):residence.name;
- return <main className="booking-page page-container"><div className="booking-row booking-heading"><div><p className="booking-eyebrow">EDMOVINN</p><h1>{t('booking.title')}</h1></div><Button variant="brandOutline" asChild><Link to="/dashboard">{t('booking.myBookings')}</Link></Button></div>
- <ol className="booking-steps">{['details','student','review'].map((key,i)=><li key={key} className={step===i+1?'is-current':step>i+1?'is-complete':''} aria-current={step===i+1?'step':undefined}><span>{step>i+1?<Check size={17}/>:i+1}</span><strong>{t(`booking.${key}`)}</strong></li>)}</ol>
- {!account.data && !account.isPending && <div className="booking-notice"><LockKeyhole size={20}/><div><strong>{t('booking.authRequired')}</strong><p>{t('booking.previewOnly')}</p></div><Button variant="outline" asChild><Link to="/auth" search={{mode:'login'}}>{t('auth.login')}</Link></Button></div>}
- {context.isError && <p className="booking-error" role="alert">{t('common.error')}</p>}
- <div className="booking-layout"><section className="booking-main"><h2 ref={heading} tabIndex={-1}>{t(`booking.${step===1?'details':step===2?'student':'review'}`)}<small>{t('booking.step').replace('{step}',String(step))}</small></h2>
- {step===1 && <><BookingDateField label={t('booking.moveIn')} value={moveIn} onChange={value=>{setMoveIn(value);setAgreed(false);setBookingId(null);}}/><dl className="booking-definition booking-stay"><div><dt>{t('booking.contractType')}</dt><dd>{planText}</dd></div></dl>{prices}</>}
-{step===2 && <><div className="booking-form-grid">{field('fullName',t('auth.fullName'))}<BookingDateField label={t('booking.birthDate')} value={student.birthDate} birth onChange={value=>update('birthDate',value)}/>{errors['birthDate'] && <span className="booking-error">{errors['birthDate']}</span>}<label className="booking-field booking-full">{t('booking.citizenship')}<select value={student.citizenship} onChange={e=>{update('citizenship',e.target.value==='turkish'?'turkish':'international');update('turkishId','');update('identity','');update('nationality','');}}><option value="turkish">{t('booking.turkish')}</option><option value="international">{t('booking.international')}</option></select></label>{student.citizenship==='turkish'?field('turkishId',t('booking.turkishId')):<>{select('nationality',t('booking.nationality'),countries)}{field('identity',t('booking.identity'))}</>}{field('phone',t('auth.phone'))}{field('email',t('booking.email'),false)}{select('university',t('booking.university'),ISTANBUL_UNIVERSITIES)}<datalist id="booking-universities">{residence.universities.map(u=><option key={u} value={u}/>)}</datalist><label className="booking-field">{t('booking.enrollment')}<select value={student.enrollment} onChange={e=>update('enrollment',e.target.value==='accepted'?'accepted':e.target.value==='pending'?'pending':'enrolled')}>{['enrolled','accepted','pending'].map(v=><option key={v} value={v}>{t(`booking.${v}`)}</option>)}</select></label><label className="booking-field booking-full">{t('booking.requests')}<small>{t('booking.optional')}</small><textarea value={student.requests} maxLength={1000} rows={3} onChange={e=>update('requests',e.target.value)}/></label></div></>}
- {step===3 && <><div className="booking-review-heading"><h3>{t('booking.details')}</h3><Button variant="ghost" size="icon" title={t('booking.edit')} aria-label={`${t('booking.edit')} ${t('booking.details')}`} onClick={()=>go(1)}><Pencil size={17}/></Button></div><dl className="booking-definition"><div><dt>{t('booking.moveIn')}</dt><dd>{fmtDate(moveIn)}</dd></div><div><dt>{t('booking.contractType')}</dt><dd>{planText}</dd></div></dl>{prices}<div className="booking-review-heading"><h3>{t('booking.student')}</h3><Button variant="ghost" size="icon" title={t('booking.edit')} aria-label={`${t('booking.edit')} ${t('booking.student')}`} onClick={()=>go(2)}><Pencil size={17}/></Button></div><dl className="booking-definition">{(['fullName','birthDate','citizenship',...(student.citizenship==='turkish'?['turkishId']:['nationality','identity']),'phone','email','university','enrollment','requests'] as (keyof StudentInfo)[]).map(key=>student[key]?<div key={key}><dt>{t(key==='fullName'?'auth.fullName':key==='phone'?'auth.phone':`booking.${key}`)}</dt><dd>{key==='citizenship'?t(`booking.${student.citizenship}`):key==='enrollment'?t(`booking.${student.enrollment}`):student[key]}</dd></div>:null)}</dl><div className="booking-review-heading"><h3>{t('booking.terms')}</h3><small>{TERMS_VERSION}</small></div><div className="booking-terms" tabIndex={0} role="region" aria-label={t('booking.terms')} onScroll={e=>{if(termsReachedBottom(e.currentTarget.scrollTop,e.currentTarget.clientHeight,e.currentTarget.scrollHeight))setRead(true);}}>{[1,2,3,4,5,6].map(i=><p key={i}><strong>{i}. </strong>{t(`booking.term${i}`)}</p>)}</div><p className="booking-note">{t(read?'booking.termsRead':'booking.scrollTerms')}</p><label className="booking-agreement"><Checkbox checked={agreed} disabled={!read} onCheckedChange={v=>setAgreed(v===true)}/><span>{t('booking.agree')}</span></label><p className="booking-note"><LockKeyhole size={15}/>{t('booking.depositNote')}</p></>}
- {notice && <p role="alert" className="booking-error">{notice}</p>}
- <div className="booking-actions">{step===1?<Button variant="outline" asChild><Link to="/accommodations/$slug" params={{slug:residence.slug}}><ArrowLeft/>{t('booking.backRoom')}</Link></Button>:<Button variant="outline" onClick={()=>go(step-1)}><ArrowLeft/>{t('common.back')}</Button>}{step<3?<Button onClick={next}>{t('booking.continue')}<ArrowRight/></Button>:<Button variant="search" disabled={!agreed || busy} onClick={()=>void pay()}><LockKeyhole/>{busy?t('common.loading'):`${t('booking.payDeposit')}${deposit!=null?` · ${paymentMoney(deposit,quote?.currency)}`:''}`}</Button>}</div>
- {bookingId && <p className="booking-note">{t('booking.savedUnpaid')} <Button variant="link" asChild><Link to="/dashboard">{t('booking.viewBooking')}</Link></Button></p>}
- </section><aside className="booking-summary" aria-label={t('booking.summary')}><h2>{t('booking.summary')}</h2><img src={room.image} alt={title}/><p className="booking-eyebrow">{residenceName}</p><h3>{title}</h3><HousingLabel genderKey={residence.genderKey}/><p className="booking-location"><MapPin size={16}/>{t(residence.locationKey)}</p><dl className="booking-definition"><div><dt>{t('details.monthlyPrice')}</dt><dd>{money(room.price)}</dd></div><div><dt>{t('booking.moveIn')}</dt><dd>{fmtDate(moveIn)}</dd></div><div><dt>{t('booking.contractType')}</dt><dd>{planText}</dd></div></dl>{prices}<Button variant="brandOutline" asChild><a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"><WhatsAppIcon/>{t('details.getInTouch')}</a></Button></aside></div>{demoPay!=='idle' && <div className="booking-demo-overlay" role="dialog" aria-modal="true"><div className="booking-demo-card">{demoPay==='done'?<><div className="booking-demo-check"><Check size={30}/></div><h2>{t('booking.paidTitle')}</h2><p>{t('booking.paidText')}</p><p className="booking-demo-badge">{t('booking.demoOnly')}</p><Button asChild><Link to="/dashboard">{t('booking.goMyBookings')}</Link></Button><Button variant="ghost" onClick={()=>setDemoPay('idle')}>{t('common.close')}</Button></>:<><h2><LockKeyhole size={18}/> {t('booking.payDeposit')}</h2><p className="booking-demo-amount">{deposit!=null?paymentMoney(deposit,quote?.currency):paymentMoney(room.price)}</p><label className="booking-field">{t('booking.cardName')}<input placeholder="Ahmet Yılmaz"/></label><label className="booking-field">{t('booking.cardNumber')}<input inputMode="numeric" placeholder="4242 4242 4242 4242"/></label><div className="booking-form-grid"><label className="booking-field">{t('booking.cardExpiry')}<input placeholder="12/28"/></label><label className="booking-field">CVC<input placeholder="123"/></label></div><p className="booking-demo-badge">{t('booking.demoOnly')}</p><Button variant="search" disabled={demoPay==='processing'} onClick={()=>{setDemoPay('processing');setTimeout(()=>{if(account.data && intent)addDemoBooking(account.data.id,intent.residenceSlug,intent.roomId,{move_in:moveIn,deposit:deposit??room.price,currency:quote?.currency??residence.currency??'USD',...(fullPrice!=null?{total_rent:fullPrice}:{}),...(quote?{payment_plan:quote.payment_plan}:{})});setDemoPay('done');},1200);}}>{demoPay==='processing'?t('common.loading'):`${t('booking.payDeposit')} · ${deposit!=null?paymentMoney(deposit,quote?.currency):paymentMoney(room.price)}`}</Button><Button variant="ghost" onClick={()=>setDemoPay('idle')}>{t('common.back')}</Button></>}</div></div>}</main>;
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { Link } from "@tanstack/react-router";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { z } from "zod";
+import { ArrowLeft, ArrowRight, Check, LockKeyhole } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useLanguage } from "@/lib/localization";
+import { readRoomIntent, saveRoomIntent, validateRoomIntent, type RoomIntent } from "@/lib/auth-ui";
+import { publicAsset, roomQuery } from "@/lib/public-catalog";
+import { useTenantSession, websiteRequest, WebsiteApiError } from "@/lib/student-api";
+import { tenantBookingSchema, type TenantBooking } from "@/lib/tenant-bookings";
+import { RemoteState, SiteImage } from "../live-accommodations";
+
+const guestFields = [
+  "first_name",
+  "last_name",
+  "email",
+  "mobile",
+  "date_of_birth",
+  "nationality",
+  "university_name",
+  "address",
+] as const;
+type GuestField = (typeof guestFields)[number];
+const emptyGuest = Object.fromEntries(guestFields.map((key) => [key, ""])) as Record<
+  GuestField,
+  string
+>;
+const guestLabels: Record<GuestField, string> = {
+  first_name: "firstName",
+  last_name: "lastName",
+  email: "email",
+  mobile: "phone",
+  date_of_birth: "birthDate",
+  nationality: "nationality",
+  university_name: "university",
+  address: "address",
+};
+
+export function BookingFlow(props: RoomIntent) {
+  const { t, language, contractMoney } = useLanguage();
+  const client = useQueryClient();
+  const session = useTenantSession();
+  const [intent, setIntent] = useState(() => validateRoomIntent(props));
+  const [step, setStep] = useState(1);
+  const [start, setStart] = useState("");
+  const [quantity, setQuantity] = useState(1);
+  const [guest, setGuest] = useState(emptyGuest);
+  const [notes, setNotes] = useState("");
+  const [agreed, setAgreed] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState("");
+  const [uncertain, setUncertain] = useState(false);
+  const [saved, setSaved] = useState<TenantBooking | null>(null);
+  const request = useRef<Record<string, unknown> | null>(null);
+  const prefilled = useRef<number | null>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    const selected = validateRoomIntent(props) ?? readRoomIntent();
+    setIntent(selected);
+    if (selected) saveRoomIntent(selected);
+  }, [props.residenceSlug, props.roomId, props.priceId]);
+  const numericId = Number(intent?.roomId);
+  const room = useQuery({
+    ...roomQuery(numericId, intent?.priceId, language),
+    enabled: Number.isSafeInteger(numericId) && numericId > 0,
+  });
+  const dates = useQuery({
+    queryKey: ["booking-date-window"],
+    queryFn: async ({ signal }) =>
+      z
+        .object({ today: z.string().date(), latest_checkout: z.string().date() })
+        .parse(await websiteRequest("/public/booking-dates", { signal })),
+    retry: 1,
+  });
+  useEffect(() => {
+    const user = session.data?.user;
+    if (user && prefilled.current !== user.id) {
+      prefilled.current = user.id;
+      const names = user.name.trim().split(/\s+/);
+      setGuest({
+        ...emptyGuest,
+        first_name: names.shift() ?? "",
+        last_name: names.join(" "),
+        email: user.email,
+        mobile: user.phone,
+        date_of_birth: user.date_of_birth ?? "",
+        nationality: user.nationality ?? "",
+        university_name: user.university ?? "",
+        address: user.address ?? "",
+      });
+    }
+  }, [session.data]);
+  useEffect(
+    () => setAgreed(false),
+    [
+      room.data?.housing_terms?.id,
+      room.data?.price_id,
+      room.data?.price,
+      room.data?.deposit,
+      language,
+    ],
+  );
+  function next(value: number) {
+    setStep(value);
+    setNotice("");
+    setTimeout(() => heading.current?.focus(), 0);
+  }
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (busy) return;
+    if (step === 1) {
+      if (!dates.data || start < dates.data.today || start > dates.data.latest_checkout) {
+        setNotice(t("live.arrivalRequired"));
+        return;
+      }
+      next(2);
+      return;
+    }
+    if (step === 2) {
+      next(3);
+      return;
+    }
+    const offer = room.data;
+    const auth = session.data;
+    if (!auth) {
+      setNotice(t("live.loginRequired"));
+      return;
+    }
+    if (!offer?.bookable || !offer.price_id || offer.price === null || offer.deposit === null) {
+      setNotice(t("live.invalidSelection"));
+      return;
+    }
+    if (offer.housing_terms && !agreed) {
+      setNotice(t("live.termsRequired"));
+      return;
+    }
+    request.current ??= {
+      request_key: crypto.randomUUID(),
+      start_date: start,
+      notes,
+      payment_method: "property",
+      checkout_details: guest,
+      items: [
+        {
+          room_id: offer.id,
+          price_id: offer.price_id,
+          payment_type: offer.reservation_type,
+          quantity,
+          expected_price: offer.price,
+          expected_deposit: offer.deposit,
+          expected_currency: offer.currency,
+        },
+      ],
+      housing_terms_acceptances: offer.housing_terms
+        ? [{ property_id: offer.property_id, document_id: offer.housing_terms.id, accepted: true }]
+        : [],
+    };
+    setBusy(true);
+    setNotice("");
+    try {
+      const bookings = z
+        .array(tenantBookingSchema)
+        .min(1)
+        .parse(
+          await websiteRequest("/tenant/bookings", {
+            method: "POST",
+            csrf: auth.csrf,
+            body: request.current,
+          }),
+        );
+      setSaved(bookings[0] ?? null);
+      setUncertain(false);
+      saveRoomIntent(null);
+      await client.invalidateQueries({ queryKey: ["tenant"] });
+    } catch (error) {
+      const ambiguous =
+        !(error instanceof WebsiteApiError) || error.status === 0 || error.status >= 500;
+      setUncertain(ambiguous);
+      if (!ambiguous) {
+        request.current = null;
+        if (error.status === 409) {
+          setAgreed(false);
+          await room.refetch();
+        }
+        if (error.status === 401) await client.invalidateQueries({ queryKey: ["tenant-session"] });
+      }
+      setNotice(
+        ambiguous
+          ? t("live.requestUncertain")
+          : error instanceof WebsiteApiError
+            ? error.message
+            : t("live.requestError"),
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
+  if (saved)
+    return (
+      <main className="booking-page page-container">
+        <section className="booking-main live-success">
+          <Check size={40} />
+          <h1>{t("live.bookingSent")}</h1>
+          <p>{t("live.bookingPending")}</p>
+          <p>
+            {t("live.bookingReference")}: {saved.id}
+          </p>
+          <Button asChild>
+            <Link to="/my-bookings/$bookingId" params={{ bookingId: String(saved.id) }}>
+              {t("live.view")}
+            </Link>
+          </Button>
+        </section>
+      </main>
+    );
+  if (!intent || !Number.isSafeInteger(numericId) || numericId < 1)
+    return (
+      <main className="booking-page page-container">
+        <h1>{t("live.invalidSelection")}</h1>
+        <Link to="/accommodations">{t("header.accommodations")}</Link>
+      </main>
+    );
+  if (!room.data)
+    return (
+      <main className="booking-page page-container">
+        <RemoteState
+          pending={room.isPending}
+          error={room.error}
+          retry={() => void room.refetch()}
+        />
+      </main>
+    );
+  const offer = room.data;
+  if (offer.property_slug !== intent.residenceSlug)
+    return (
+      <main className="booking-page page-container">
+        <h1>{t("live.invalidSelection")}</h1>
+        <Link to="/accommodations">{t("header.accommodations")}</Link>
+      </main>
+    );
+  const terms = publicAsset(offer.housing_terms?.url);
+  const locked = busy || uncertain;
+  const totals = (
+    <dl className="booking-definition">
+      <div>
+        <dt>{t("booking.contractType")}</dt>
+        <dd>{offer.reservation_type}</dd>
+      </div>
+      <div>
+        <dt>{t("live.total")}</dt>
+        <dd>
+          {offer.price === null ? "—" : contractMoney(offer.price * quantity, offer.currency)}
+        </dd>
+      </div>
+      <div>
+        <dt>{t("live.deposit")}</dt>
+        <dd>
+          {offer.deposit === null ? "—" : contractMoney(offer.deposit * quantity, offer.currency)}
+        </dd>
+      </div>
+    </dl>
+  );
+  return (
+    <main className="booking-page page-container">
+      <h1>{t("booking.title")}</h1>
+      <ol className="booking-steps">
+        {["details", "student", "review"].map((key, index) => (
+          <li
+            key={key}
+            className={step === index + 1 ? "is-current" : step > index + 1 ? "is-complete" : ""}
+            aria-current={step === index + 1 ? "step" : undefined}
+          >
+            <span>{step > index + 1 ? <Check size={17} /> : index + 1}</span>
+            <strong>{t("booking." + key)}</strong>
+          </li>
+        ))}
+      </ol>
+      {!session.data && (
+        <div className="booking-notice">
+          <LockKeyhole />
+          <p>{t("live.loginRequired")}</p>
+          <Button asChild>
+            <Link to="/auth" search={{ mode: "login" }}>
+              {t("auth.login")}
+            </Link>
+          </Button>
+        </div>
+      )}
+      <div className="booking-layout">
+        <section className="booking-main">
+          <h2 ref={heading} tabIndex={-1}>
+            {t("booking." + (["details", "student", "review"][step - 1] ?? "review"))}
+          </h2>
+          <form onSubmit={(event) => void submit(event)}>
+            {step === 1 && (
+              <>
+                <fieldset disabled={locked} className="live-form-grid">
+                  <label className="live-field">
+                    {t("live.arrival")}
+                    <input
+                      type="date"
+                      value={start}
+                      min={dates.data?.today}
+                      max={dates.data?.latest_checkout}
+                      required
+                      onChange={(e) => setStart(e.target.value)}
+                    />
+                  </label>
+                  <label className="live-field">
+                    {t("live.quantity")}
+                    <input
+                      type="number"
+                      min="1"
+                      max={Math.min(offer.capacity, 20)}
+                      step="1"
+                      required
+                      value={quantity}
+                      onChange={(e) => setQuantity(Number(e.target.value))}
+                    />
+                  </label>
+                </fieldset>
+                {dates.isError && (
+                  <RemoteState error={dates.error} retry={() => void dates.refetch()} />
+                )}
+                <p className="booking-note">{t("live.contractNote")}</p>
+                {totals}
+              </>
+            )}
+            {step === 2 && (
+              <fieldset disabled={locked} className="live-form-grid">
+                {guestFields.map((field) => (
+                  <label key={field} className="live-field">
+                    {t("live." + guestLabels[field])}
+                    {!["first_name", "last_name", "email", "mobile"].includes(field) && (
+                      <small>{t("booking.optional")}</small>
+                    )}
+                    <input
+                      type={
+                        field === "email"
+                          ? "email"
+                          : field === "mobile"
+                            ? "tel"
+                            : field === "date_of_birth"
+                              ? "date"
+                              : "text"
+                      }
+                      value={guest[field]}
+                      maxLength={
+                        field === "email"
+                          ? 254
+                          : field === "mobile"
+                            ? 50
+                            : field === "address"
+                              ? 400
+                              : 150
+                      }
+                      max={field === "date_of_birth" ? dates.data?.today : undefined}
+                      required={["first_name", "last_name", "email", "mobile"].includes(field)}
+                      autoComplete={
+                        field === "first_name"
+                          ? "given-name"
+                          : field === "last_name"
+                            ? "family-name"
+                            : field === "mobile"
+                              ? "tel"
+                              : field === "email"
+                                ? "email"
+                                : field === "date_of_birth"
+                                  ? "bday"
+                                  : undefined
+                      }
+                      onChange={(e) => setGuest((old) => ({ ...old, [field]: e.target.value }))}
+                    />
+                  </label>
+                ))}
+                <label className="live-field">
+                  {t("live.notes")}
+                  <textarea
+                    value={notes}
+                    maxLength={2000}
+                    rows={3}
+                    onChange={(e) => setNotes(e.target.value)}
+                  />
+                </label>
+              </fieldset>
+            )}
+            {step === 3 && (
+              <>
+                <dl className="booking-definition">
+                  <div>
+                    <dt>{t("live.arrival")}</dt>
+                    <dd>{start}</dd>
+                  </div>
+                  <div>
+                    <dt>{t("live.departure")}</dt>
+                    <dd>{t("live.endByResidence")}</dd>
+                  </div>
+                  <div>
+                    <dt>{t("live.quantity")}</dt>
+                    <dd>{quantity}</dd>
+                  </div>
+                  {guestFields
+                    .filter((field) => guest[field])
+                    .map((field) => (
+                      <div key={field}>
+                        <dt>{t("live." + guestLabels[field])}</dt>
+                        <dd>{guest[field]}</dd>
+                      </div>
+                    ))}
+                </dl>
+                {totals}
+                {terms && (
+                  <div className="live-terms">
+                    <a href={terms} target="_blank" rel="noopener noreferrer">
+                      {t("live.readTerms")}
+                    </a>
+                    <label className="booking-agreement">
+                      <input
+                        type="checkbox"
+                        checked={agreed}
+                        disabled={locked}
+                        onChange={(e) => setAgreed(e.target.checked)}
+                      />
+                      {t("live.agreeTerms")}
+                    </label>
+                  </div>
+                )}
+                <p className="booking-note">
+                  {t("live.paymentInfo")} {t("live.bookingPending")}
+                </p>
+              </>
+            )}
+            {!offer.bookable && (
+              <p role="alert" className="booking-error">
+                {offer.booking_unavailable_reason || t("live.unavailable")}
+              </p>
+            )}
+            {notice && (
+              <p className="booking-error" role="alert">
+                {notice}
+              </p>
+            )}
+            <div className="booking-actions">
+              {step === 1 ? (
+                <Button variant="outline" asChild>
+                  <Link to="/accommodations/$slug" params={{ slug: intent.residenceSlug }}>
+                    <ArrowLeft />
+                    {t("booking.backRoom")}
+                  </Link>
+                </Button>
+              ) : (
+                <Button
+                  type="button"
+                  variant="outline"
+                  disabled={locked}
+                  onClick={() => next(step - 1)}
+                >
+                  <ArrowLeft />
+                  {t("common.back")}
+                </Button>
+              )}
+              <Button
+                type="submit"
+                variant="search"
+                disabled={
+                  busy ||
+                  !offer.bookable ||
+                  (step === 1 && !dates.data) ||
+                  (step === 3 && (!session.data || Boolean(terms && !agreed)))
+                }
+              >
+                {t(
+                  busy
+                    ? "common.loading"
+                    : step < 3
+                      ? "booking.continue"
+                      : uncertain
+                        ? "live.retry"
+                        : "live.requestBooking",
+                )}
+                <ArrowRight />
+              </Button>
+            </div>
+          </form>
+        </section>
+        <aside className="booking-summary">
+          <h2>{t("booking.summary")}</h2>
+          <SiteImage src={publicAsset(offer.image)} alt={offer.name} />
+          <p>{offer.property_name}</p>
+          <h3>{offer.name}</h3>
+          {totals}
+          <p className="booking-note">{t("live.contractNote")}</p>
+        </aside>
+      </div>
+    </main>
+  );
 }

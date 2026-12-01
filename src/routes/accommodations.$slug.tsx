@@ -1,26 +1,50 @@
-import { createFileRoute, Link } from '@tanstack/react-router';
-import { Header, Footer } from '@/components/edmovinn/homepage';
-import { ResidenceDetails } from '@/components/edmovinn/residence-details';
-import { Button } from '@/components/ui/button';
-import { getResidence } from '@/lib/residences';
-import { LanguageProvider, useLanguage } from '@/lib/localization';
-
-export const Route = createFileRoute('/accommodations/$slug')({
-  head: ({ params }) => {
-    const residence = getResidence(params.slug);
-    const title = residence ? `${residence.name} — ${residence.isMock ? 'Residence Preview' : 'Male Student Residence in Istanbul'} | Edmovinn` : 'Residence Unavailable | Edmovinn';
-    const description = residence && !residence.isMock ? 'Explore Moveinn male student housing in Küçükçekmece, opposite Mall of Istanbul, with twelve facilities and monthly room information. Booking is not yet available.' : 'Explore student residence photos, facilities and room options with Edmovinn. Temporary illustrative content; booking is not available.';
-    const cover = residence?.photos[0];
-    return { meta: [{ title }, { name: 'description', content: description }, { property: 'og:title', content: title }, { property: 'og:description', content: description }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }, { name: 'robots', content: 'noindex, nofollow' }, ...(cover?.startsWith('https://') ? [{ property: 'og:image', content: cover }, { name: 'twitter:image', content: cover }] : [])] };
+import { createFileRoute, notFound } from "@tanstack/react-router";
+import { Header, Footer } from "@/components/edmovinn/homepage";
+import { LiveResidence, RemoteState } from "@/components/edmovinn/live-accommodations";
+import { propertyQuery, publicAsset } from "@/lib/public-catalog";
+import { WebsiteApiError } from "@/lib/student-api";
+import { LanguageProvider } from "@/lib/localization";
+export const Route = createFileRoute("/accommodations/$slug")({
+  loader: async ({ params, context }) => {
+    try {
+      return await context.queryClient.ensureQueryData(propertyQuery(params.slug, "en"));
+    } catch (error) {
+      if (error instanceof WebsiteApiError && error.status === 404) throw notFound();
+      throw error;
+    }
   },
+  head: ({ loaderData }) => {
+    const title = loaderData?.seo_title || (loaderData?.name ?? "Accommodation") + " | Edmovinn";
+    const description = loaderData?.seo_description || loaderData?.description.slice(0, 180) || "";
+    const image = publicAsset(loaderData?.image);
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        ...(image ? [{ property: "og:image", content: image }] : []),
+      ],
+    };
+  },
+  errorComponent: ({ error, reset }) => (
+    <LanguageProvider>
+      <Header />
+      <main className="page-container">
+        <RemoteState error={error} retry={reset} />
+      </main>
+      <Footer />
+    </LanguageProvider>
+  ),
   component: AccommodationRoute,
 });
-function MissingResidence() {
-  const { t } = useLanguage();
-  return <main className="residence-missing page-container"><h1>{t('details.missing')}</h1><p>{t('details.missingText')}</p><Button asChild><Link to="/">{t('header.home')}</Link></Button></main>;
-}
 function AccommodationRoute() {
   const { slug } = Route.useParams();
-  const residence = getResidence(slug);
-  return <LanguageProvider><Header />{residence ? <ResidenceDetails key={residence.slug} residence={residence} /> : <MissingResidence />}<Footer /></LanguageProvider>;
+  return (
+    <LanguageProvider>
+      <Header />
+      <LiveResidence key={slug} slug={slug} />
+      <Footer />
+    </LanguageProvider>
+  );
 }

@@ -8,46 +8,55 @@
 // hosting already compresses at the edge.
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
-import { existsSync } from 'node:fs';
-import { resolve } from 'node:path';
-import { needsDependencyReload, recoverRuntimeChunkUrl } from './src/lib/vite-dependency-url';
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
+import { needsDependencyReload, recoverRuntimeChunkUrl } from "./src/lib/vite-dependency-url";
 
 export default defineConfig({
   vite: {
-    plugins: [{
-      name: 'recover-content-addressed-runtime',
-      apply: 'serve',
-      configureServer(server) {
-        let reloadScheduled = false;
-        server.middlewares.use((req, _res, next) => {
-          if (req.method === 'GET' && req.url) {
-            const pathname = new URL(req.url, 'http://localhost').pathname;
-            const file = resolve(server.config.root, `.${pathname}`);
-            const client = server.environments['client'];
-            const metadata = client?.depsOptimizer?.metadata;
-            const recovered = recoverRuntimeChunkUrl(req.url);
-            // Only metadata-registered, exact existing chunks may bypass a stale
-            // optimizer-wide version. Never redirect dependency entries to new bytes.
-            const chunk = metadata && Object.values(metadata.chunks).find(info => info.file === file);
-            if (recovered && chunk && existsSync(file)) req.url = recovered;
-            else {
-              const info = metadata?.depInfoList.find(dep => dep.file === file);
-              // Vite rejects stale entries with 504 but does not notify a tab
-              // that missed the optimizer's earlier reload. Recover that tab via
-              // a full document reload, preserving React's version protection.
-              if (needsDependencyReload(req.url, info?.browserHash ?? metadata?.browserHash) && !reloadScheduled) {
-                reloadScheduled = true;
-                setTimeout(() => {
-                  client?.hot.send({ type: 'full-reload', path: '*' });
-                  reloadScheduled = false;
-                }, 150);
+    server: {
+      proxy: { "/__l5e/assets-v1/": { target: "https://edmovinn.com", changeOrigin: true } },
+    },
+    plugins: [
+      {
+        name: "recover-content-addressed-runtime",
+        apply: "serve",
+        configureServer(server) {
+          let reloadScheduled = false;
+          server.middlewares.use((req, _res, next) => {
+            if (req.method === "GET" && req.url) {
+              const pathname = new URL(req.url, "http://localhost").pathname;
+              const file = resolve(server.config.root, `.${pathname}`);
+              const client = server.environments["client"];
+              const metadata = client?.depsOptimizer?.metadata;
+              const recovered = recoverRuntimeChunkUrl(req.url);
+              // Only metadata-registered, exact existing chunks may bypass a stale
+              // optimizer-wide version. Never redirect dependency entries to new bytes.
+              const chunk =
+                metadata && Object.values(metadata.chunks).find((info) => info.file === file);
+              if (recovered && chunk && existsSync(file)) req.url = recovered;
+              else {
+                const info = metadata?.depInfoList.find((dep) => dep.file === file);
+                // Vite rejects stale entries with 504 but does not notify a tab
+                // that missed the optimizer's earlier reload. Recover that tab via
+                // a full document reload, preserving React's version protection.
+                if (
+                  needsDependencyReload(req.url, info?.browserHash ?? metadata?.browserHash) &&
+                  !reloadScheduled
+                ) {
+                  reloadScheduled = true;
+                  setTimeout(() => {
+                    client?.hot.send({ type: "full-reload", path: "*" });
+                    reloadScheduled = false;
+                  }, 150);
+                }
               }
             }
-          }
-          next();
-        });
+            next();
+          });
+        },
       },
-    }],
+    ],
     optimizeDeps: {
       // Discover all current page dependencies with React in the initial pass.
       // Late optimization otherwise leaves open tabs with mixed React module URLs.
