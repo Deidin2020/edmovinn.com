@@ -2132,7 +2132,7 @@ h2 {
   height: 100%;
   object-fit: cover;
 }
-.room-option-photo > span {
+.room-option-photo > span:not(.live-favorite) {
   position: absolute;
   left: 8px;
   top: 8px;
