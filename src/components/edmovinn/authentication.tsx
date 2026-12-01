@@ -31,7 +31,7 @@ import {
 import { WEBSITE_API_ORIGIN } from "@/lib/website-api";
 
 function SelectedRoom({ intent }: { intent: RoomIntent }) {
-  const { t, language, money: formatMoney } = useLanguage();
+  const { t, language, contractMoney: formatMoney } = useLanguage();
   const validated = validateRoomIntent(intent);
   const roomId = Number(validated?.roomId);
   const { data: room } = useQuery({

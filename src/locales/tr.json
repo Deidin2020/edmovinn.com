@@ -73,8 +73,8 @@
       "description": "Öğrencilerin ihtiyaçlarına uygun seçenekler."
     },
     "verified": {
-      "title": "Doğrulanmış İlanlar",
-      "description": "Onaylı ve güvenilir seçenekleri keşfedin."
+      "title": "Yayımlanan İlanlar",
+      "description": "Yurdun paylaştığı oda bilgilerini inceleyin."
     },
     "easy": {
       "title": "Kolay ve Hızlı",
@@ -120,24 +120,24 @@
       "description": "Oda tipi, bütçe, konum ve sunulan hizmetlere göre kişiselleştirilmiş filtrelerle size uygun seçenekleri hızla keşfedin."
     },
     "verified": {
-      "title": "Doğrulanmış Seçenekler",
-      "description": "Platformda listelenen tüm yurtlar Gençlik ve Spor Bakanlığı tarafından onaylanmış ve ruhsatlandırılmıştır; böylece güvenilir ve emniyetli bir deneyim sunulur."
+      "title": "Yurt Bilgileri",
+      "description": "Yurtların yayımladığı oda fotoğraflarını, olanakları, sözleşme fiyatlarını ve müsaitlik bilgilerini inceleyin."
     },
     "tracking": {
       "title": "Kolay Takip",
-      "description": "Kullanımı kolay panelinizden rezervasyon, ödeme ve yurda giriş sürecinizin her adımını takip edin. Konaklamanız boyunca yurt hizmetlerini de doğrudan sistem üzerinden yönetebilirsiniz."
+      "description": "Öğrenci hesabınızda rezervasyon taleplerinizi, onaylanan konaklama tarihlerini ve ödeme kayıtlarını görüntüleyin."
     },
     "payments": {
-      "title": "Güvenli Ödeme Yöntemleri",
-      "description": "Banka havalesi, platform üzerinden doğrudan ödeme veya tesiste ödeme gibi güvenli ve esnek seçeneklerle rezervasyonunuzu tamamlayın."
+      "title": "Açık Rezervasyon Tutarları",
+      "description": "Oda talebinden önce sözleşme fiyatını ve depozitoyu inceleyin. Yurt, nihai toplamı ve kullanılabilir ödeme seçeneklerini onaylar."
     },
     "support": {
-      "title": "7/24 Destek",
-      "description": "Özel destek ekibimiz, sorunsuz ve konforlu bir öğrencilik deneyimi yaşamanız için her zaman yanınızda."
+      "title": "Ekibimizle İletişime Geçin",
+      "description": "Yurtlar ve rezervasyon talepleri hakkında yardım için ekibimize WhatsApp veya e-posta ile ulaşın."
     },
     "ai": {
-      "title": "Yapay Zekâ Destekli Öneriler",
-      "description": "Sistemimiz, üniversitenizin konumu, bütçeniz ve yaşam tarzınız gibi tercihlerinizi yapay zekâ ile analiz ederek size en uygun yurtları önerir. Edmovinn ile ideal konaklama seçeneğinizi daha hızlı ve akıllıca bulun."
+      "title": "Favorilerinizi Kaydedin",
+      "description": "Yurtları ve odaları öğrenci hesabınıza kaydedin, ardından tercih ettiğiniz seçenekleri karşılaştırmak için geri dönün."
     }
   },
   "how": {

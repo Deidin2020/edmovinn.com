@@ -75,7 +75,7 @@ function LiveGender({ value }: { value: string }) {
   );
 }
 function PropertyCard({ property }: { property: PublicProperty }) {
-  const { t, money } = useLanguage();
+  const { t, money, contractMoney } = useLanguage();
   return (
     <article className="accommodation-card">
       <div className="accommodation-image">
@@ -103,6 +103,9 @@ function PropertyCard({ property }: { property: PublicProperty }) {
               <p key={`${p.currency}-${p.contract}`} className="accommodation-price">
                 {t("featured.from")} <strong>{money(p.price, p.currency)}</strong>{" "}
                 <span>/ {p.contract}</span>
+                <small className="live-source-price">
+                  {t("common.contractCurrency")}: {contractMoney(p.price, p.currency)}
+                </small>
               </p>
             ))
           ) : (
@@ -393,6 +396,11 @@ function RoomOffer({
             <p>
               <strong>{room.price === null ? "—" : money(room.price, room.currency)}</strong>
             </p>
+            {room.price !== null && (
+              <small className="live-source-price">
+                {t("common.contractCurrency")}: {contractMoney(room.price, room.currency)}
+              </small>
+            )}
           </div>
           <div>
             <span>{t("details.deposit")}</span>

@@ -73,8 +73,8 @@
       "description": "Designed around student needs."
     },
     "verified": {
-      "title": "Verified Listings",
-      "description": "Discover approved and reliable options."
+      "title": "Published Listings",
+      "description": "Explore room details provided by the residence."
     },
     "easy": {
       "title": "Easy & Fast",
@@ -120,24 +120,24 @@
       "description": "Use personalized filters to instantly explore options based on room type, budget, location, and available services."
     },
     "verified": {
-      "title": "Verified Options",
-      "description": "All dorms listed on the platform are approved and licensed by the Ministry of Youth and Sports, ensuring a reliable and safe experience."
+      "title": "Residence Details",
+      "description": "Review published room photos, facilities, contract prices and availability information supplied by each residence."
     },
     "tracking": {
       "title": "Easy Tracking",
-      "description": "Follow every step of your booking, payment, and check-in process through a simple, user-friendly dashboard. You can also manage housing services during your stay directly through the system."
+      "description": "View your booking requests, confirmed stay dates and payment records in your student account."
     },
     "payments": {
-      "title": "Secure Payment Methods",
-      "description": "Complete your booking through the platform with safe and flexible payment options—Bank transfer, direct payment via the platform, or on-site payment."
+      "title": "Clear Booking Totals",
+      "description": "Review the contract price and deposit before requesting a room. The residence confirms the final total and available payment options."
     },
     "support": {
-      "title": "24/7 Support",
-      "description": "Our dedicated team is available at all times to provide full assistance and ensure a smooth, comfortable student living experience."
+      "title": "Contact Our Team",
+      "description": "Contact the team by WhatsApp or email for help with residences and booking requests."
     },
     "ai": {
-      "title": "AI-Powered Recommendations",
-      "description": "Our system uses artificial intelligence to analyze your preferences—such as university location, budget, and lifestyle—to recommend the most suitable dorms for your needs. Find your ideal housing faster and smarter with Edmovinn."
+      "title": "Save Your Favorites",
+      "description": "Save residences and rooms to your student account, then return to compare your preferred options."
     }
   },
   "how": {
