@@ -1,3 +1,4 @@
+import { recordStep } from "@/lib/booking-metrics";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -169,6 +170,7 @@ export function BookingFlow(props: RoomIntent) {
             body: request.current,
           }),
         );
+      recordStep("booking_request_sent");
       setSaved(bookings[0] ?? null);
       setUncertain(false);
       saveRoomIntent(null);

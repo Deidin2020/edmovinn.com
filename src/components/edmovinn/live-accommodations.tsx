@@ -1,3 +1,4 @@
+import { recordStep } from "@/lib/booking-metrics";
 import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
@@ -485,6 +486,7 @@ export function LiveResidence({ slug }: { slug: string }) {
       roomId: String(room.id),
       priceId: room.price_id ?? undefined,
     };
+    recordStep("begin_booking");
     saveRoomIntent(intent);
     void navigate({ to: "/booking", search: intent });
   }
@@ -566,7 +568,10 @@ export function LiveResidence({ slug }: { slug: string }) {
                   key={item.offer_id}
                   room={item}
                   selected={selected === item.offer_id}
-                  onSelect={() => setSelected(selected === item.offer_id ? null : item.offer_id)}
+                  onSelect={() => {
+                    if (selected !== item.offer_id) recordStep("select_room");
+                    setSelected(selected === item.offer_id ? null : item.offer_id);
+                  }}
                 />
               ))}
             </div>

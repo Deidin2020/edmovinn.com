@@ -25,13 +25,14 @@ export function publicHead({
   const url = origin + path;
   const tr = path.startsWith("/tr/");
   const enPath = tr ? path.slice(3) : path;
-  const alternate = ["/about-us", "/faq"].includes(enPath)
-    ? ["en", "tr", "x-default"].map((hrefLang) => ({
-        rel: "alternate",
-        hrefLang,
-        href: origin + (hrefLang === "tr" ? "/tr" : "") + enPath,
-      }))
-    : [];
+  const alternate =
+    ["/about-us", "/faq"].includes(enPath) || enPath.startsWith("/guides/")
+      ? ["en", "tr", "x-default"].map((hrefLang) => ({
+          rel: "alternate",
+          hrefLang,
+          href: origin + (hrefLang === "tr" ? "/tr" : "") + enPath,
+        }))
+      : [];
   const photo = image || origin + hero.url;
   const graph: Record<string, unknown>[] = [
     {

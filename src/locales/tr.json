@@ -1,4 +1,38 @@
 {
+  "guides": {
+    "label": "Yurt rehberleri",
+    "campus": "Altınbaş Üniversitesi yerleşke adresleri",
+    "kucukcekmece-student-housing": [
+      "Küçükçekmece’de erkek öğrenci yurdu",
+      "Mehmet Akif Mahallesi’ndeki erkek öğrenci yurdunun konumunu, oda kapasitesini ve girişte ödenecek tutarları başvurmadan önce inceleyin.",
+      "Yolculuğu açık adresten hesaplayın",
+      "Edmovinn erkek öğrenci yurdu Mehmet Akif Mahallesi, 4. Can Sokak, No. 36–38, Küçükçekmece adresinde bulunuyor. Haritada ilçe ve kapı numarasını kontrol edin. Yurt girişi ile fakülte binanızı kaydedip hem ilk ders saatinde hem de son ders çıkışında güzergâhı karşılaştırın.",
+      "Oda paylaşımını netleştirin",
+      "Fotoğraflarda yatak ve çalışma masası sayısına bakın. Ücretin kişi başı mı yoksa oda için mi olduğunu, banyonun kaç kişiyle paylaşıldığını ve valizlerin nerede saklanabileceğini sorun. Geç saatlerde çalışıyorsanız etüt odasının kullanım saatlerini öğrenin.",
+      "İlk ödemeyi planlayın",
+      "Depozito, ilk taksit ve ek giderleri sözleşmenin para birimiyle ayrı ayrı yazın. Hangi bedellerin iade edildiğini ve varış gününüzde odaya girebileceğinizi yazılı olarak teyit edin. Yanıtı seçtiğiniz teklifle birlikte saklayın."
+    ],
+    "altinbas-university-housing": [
+      "Altınbaş Üniversitesi öğrencileri için yurt seçimi",
+      "Mahmutbey veya Bakırköy’de derse girecek Altınbaş öğrencileri için kampüs adresi, haftalık ulaşım ve yurt seçeneklerini karşılaştırma rehberi.",
+      "Dersleriniz hangi yerleşkede?",
+      "Mahmutbey Teknoloji Yerleşkesi Bağcılar’da, Dilmenler Caddesi üzerinde. Bakırköy Sağlık Yerleşkesi ise farklı bir adreste. Oda aramadan önce bölümünüzün ders programını aşağıdaki resmî yerleşke listesiyle karşılaştırın. Uygulama dersiniz başka bir binadaysa o adresi de ekleyin.",
+      "Haftalık yol süresini karşılaştırın",
+      "Her adres için ilk durağa yürüyüşü, aktarmaları ve son duraktan dersliğe gidişi hesaba katın. En geç biten dersinizden sonra dönüş yoluna bakın. Gidiş dönüş süresini o yerleşkede dersiniz olan gün sayısıyla çarpın. Haftada üç sabah kullandığınız güzergâh seçiminizi değiştirebilir.",
+      "Üniversite filtresi neyi gösteriyor?",
+      "Filtre, katalogda Altınbaş Üniversitesi ile ilişkilendirilmiş yurtları gösterir. Servis, yürüme mesafesi veya üniversite onayı garantisi vermez. Yurda en yakın durağı sorun ve oda seçmeden önce açık adresten yol tarifi alın."
+    ],
+    "monthly-or-semester": [
+      "İstanbul’da aylık mı dönemlik mi yurt ücreti?",
+      "Aylık ve dönemlik yurt tekliflerini aynı tarihler için karşılaştırın. Toplam gideri, depozitoyu ve ilk gün gereken tutarı ayrı hesaplayın.",
+      "Aynı tarihleri esas alın",
+      "Geliş tarihinizi ve son sınav gününüzü yazın. İki teklifin de kesin çıkış tarihini sorun. Dönemlik sözleşme ihtiyacınız olan tüm geceleri kapsamayabilir. Ek geceleri hesaba katın ve eksik ay için tam ücret alınıp alınmadığını öğrenin.",
+      "Toplam gider ile ilk ödemeyi ayırın",
+      "Dört aylık konaklamada sabit aylık ücreti dörtle çarpıp zorunlu ve iadesiz giderleri ekleyin. Aynı tarihler için dönem ücretini ve ek masrafları toplayarak karşılaştırın. İade edilebilir depozitoyu ayrı yazın. Daha sonra geri alsanız bile giriş gününde bu tutara ihtiyacınız olabilir.",
+      "Teklifin ayrıntılarını saklayın",
+      "Oda adı, kişi sayısı, sözleşmenin para birimi, ödeme tarihleri ve iptal şartlarını kaydedin. Aynı odanın iki teklifinde farklı ödeme dönemleri olabilir. Para göndermeden önce seçtiğiniz dönemi yurt yönetimiyle teyit edin."
+    ]
+  },
   "housing": {
     "directory": "İstanbul’da öğrenci konaklaması",
     "residence": "Öğrenci yurdu",

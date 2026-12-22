@@ -1,0 +1,75 @@
+import { notFound } from "@tanstack/react-router";
+import { Header, Footer } from "./homepage";
+import { LanguageProvider, translate, type Language } from "@/lib/localization";
+import { publicHead } from "@/lib/public-head";
+import { guides, filters } from "@/lib/guides";
+export function guideSlug(slug: string) {
+  const found = guides.find((x) => x === slug);
+  if (!found) throw notFound();
+  return found;
+}
+export function guideHead(slug: string, lang: Language) {
+  const key = "guides." + slug + ".";
+  return publicHead({
+    path: (lang === "tr" ? "/tr" : "") + "/guides/" + slug,
+    title: translate(lang, key + "0") + " | Edmovinn",
+    description: translate(lang, key + "1"),
+    type: "Article",
+  });
+}
+export function Guide({ slug, lang }: { slug: (typeof guides)[number]; lang: Language }) {
+  const t = (key: string) => translate(lang, "guides." + key);
+  const copy = (i: number) => t(slug + "." + i);
+  const prefix = lang === "tr" ? "/tr" : "";
+  return (
+    <LanguageProvider pageLanguage={lang}>
+      <Header />
+      <main className="page-container live-content">
+        <header>
+          <h1>{copy(0)}</h1>
+          <p className="live-copy">{copy(1)}</p>
+        </header>
+        {[2, 4, 6].map((i) => (
+          <section key={i} className="live-content-section">
+            <h2>{copy(i)}</h2>
+            <p className="live-copy">{copy(i + 1)}</p>
+            {i === 2 && slug === guides[1] && (
+              <a
+                className="underline"
+                href={
+                  lang === "tr"
+                    ? "https://www.altinbas.edu.tr/iletisim/"
+                    : "https://www.altinbas.edu.tr/en/communication/"
+                }
+              >
+                {t("campus")}
+              </a>
+            )}
+          </section>
+        ))}
+        <a
+          className="underline font-semibold"
+          href={"/accommodations" + filters[guides.indexOf(slug)]}
+        >
+          {translate(lang, "housing.explore")}
+        </a>
+        <section className="live-content-section">
+          <h2>{t("label")}</h2>
+          {guides
+            .filter((x) => x !== slug)
+            .map((x) => (
+              <p key={x}>
+                <a className="underline" href={prefix + "/guides/" + x}>
+                  {t(x + ".0")}
+                </a>
+              </p>
+            ))}
+          <a className="underline" href={prefix + "/faq"}>
+            {translate(lang, "footer.help")}
+          </a>
+        </section>
+      </main>
+      <Footer />
+    </LanguageProvider>
+  );
+}

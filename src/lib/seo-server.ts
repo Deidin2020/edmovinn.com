@@ -1,3 +1,4 @@
+import { guides } from "./guides";
 import { z } from "zod";
 import { origin, indexableContent } from "./seo";
 import { WebsiteApiError, websiteRequest } from "./student-api";
@@ -23,6 +24,10 @@ const content = z
 
 export async function sitemap(signal: AbortSignal) {
   const paths = new Set(["/"]);
+  for (const slug of guides) {
+    paths.add("/guides/" + slug);
+    paths.add("/tr/guides/" + slug);
+  }
   const names = ["about", "contact", "privacy", "faq", "terms"];
   const pages = await Promise.all(
     names.map((name) => websiteRequest("/public/pages/" + name + "/en", { signal })),
@@ -131,7 +136,7 @@ export async function seoResponse(request: Request) {
   if (
     www ||
     (path !== u.pathname &&
-      /^\/(accommodations(\/[a-z0-9-]+)?|tr\/(faq|about-us)|contact|faq|privacy|terms|about-us|sitemap\.xml)$/.test(
+      /^\/(accommodations(\/[a-z0-9-]+)?|tr\/(faq|about-us)|(tr\/)?guides\/[a-z0-9-]+|contact|faq|privacy|terms|about-us|sitemap\.xml)$/.test(
         path,
       ))
   )

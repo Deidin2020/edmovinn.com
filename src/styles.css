@@ -632,7 +632,7 @@ h2 {
 }
 .footer-top {
   display: grid;
-  grid-template-columns: 1.7fr 1.1fr 1.1fr 1fr 1.1fr 1.3fr;
+  grid-template-columns: 1.8fr 1fr 0.9fr 1fr 1.55fr 0.85fr 1fr;
   gap: 29px;
   padding-block: 32px 30px;
 }

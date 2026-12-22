@@ -1,4 +1,38 @@
 {
+  "guides": {
+    "label": "Student housing guides",
+    "campus": "Official Altınbaş campus addresses",
+    "kucukcekmece-student-housing": [
+      "Student housing in Küçükçekmece, Istanbul",
+      "Compare men’s student housing in Mehmet Akif, Küçükçekmece. Check the address, room occupancy and move-in costs before requesting a stay.",
+      "Start with the street address",
+      "Edmovinn’s men’s residence is on 4. Can Sokak, No. 36–38, in Mehmet Akif Mahallesi. Use Küçükçekmece and the street number when searching a map. Save the entrance and your faculty building, then compare the trip at the time of your first class and after your last lecture.",
+      "Compare the room you would actually share",
+      "Open the room photos and check how many beds and desks you can see. Ask whether the price covers one bed or the whole room, whether the bathroom is shared and where you can store a suitcase. If you study late, ask about quiet hours and access to a study room.",
+      "Plan your first payment",
+      "Write down the deposit, first instalment and any separate charges in the contract currency. Ask which charges are refundable and whether the room can be occupied on your arrival date. Keep the written reply with the offer you selected."
+    ],
+    "altinbas-university-housing": [
+      "Housing for Altınbaş University students",
+      "Compare student housing for Altınbaş University by campus. Check the journey from the residence to Mahmutbey, Bakırköy or the address on your timetable.",
+      "Which campus will you attend?",
+      "The Mahmutbey Technology Campus is on Dilmenler Caddesi in Bağcılar. The Bakırköy Health Campus is a different destination. Check your department’s timetable against the official campus list below before searching for a room. If you have labs elsewhere, add the second address to your shortlist.",
+      "Test a typical week",
+      "For each address, note the walk to the first stop, changes and the walk to class. Check the return journey after your latest lab. Multiply each round trip by the number of days you attend that campus. A short journey twice a week may matter less than a longer one on three mornings.",
+      "Read the university filter carefully",
+      "The filter shows listings associated with Altınbaş in the housing catalogue. It does not guarantee a shuttle, walking distance or university endorsement. Ask the residence for the nearest stop and check the route from the listed street address before choosing your room."
+    ],
+    "monthly-or-semester": [
+      "Monthly or semester room rates in Istanbul?",
+      "Work out the cost of a student room for your actual stay. Compare contract dates, deposits and payment schedules across monthly and semester offers.",
+      "Use the same dates",
+      "Start with your arrival date and last exam. Ask for the exact end date on both offers. A semester price may cover fewer nights than you need. Include any extra nights and check whether a partial month is charged in full.",
+      "Compare cost and cash due separately",
+      "For a four-month stay, multiply a fixed monthly rent by four and add required non-refundable charges. Compare that with the full semester charge plus its fees for the same dates. Record a refundable deposit separately. It affects the money you need at check-in even if it is returned later.",
+      "Keep a record of the offer",
+      "Save the room name, occupancy, contract currency, payment dates and cancellation terms. Two offers for the same room can have different payment periods. Confirm the selected period with the residence before sending funds."
+    ]
+  },
   "housing": {
     "directory": "Student accommodation in Istanbul",
     "residence": "Student residence",
