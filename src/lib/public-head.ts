@@ -54,6 +54,13 @@ export function publicHead({
       description,
       inLanguage: lang,
       isPartOf: { "@id": origin + "/#website" },
+      ...(type === "Article"
+        ? {
+            headline: title.replace(/ \| Edmovinn$/, ""),
+            mainEntityOfPage: url,
+            publisher: { "@id": origin + "/#organization" },
+          }
+        : {}),
       ...(entity ? { mainEntity: entity } : {}),
     },
     {
@@ -85,7 +92,7 @@ export function publicHead({
     meta: [
       { title },
       { name: "description", content: description },
-      { property: "og:type", content: "website" },
+      { property: "og:type", content: type === "Article" ? "article" : "website" },
       { property: "og:site_name", content: "Edmovinn" },
       { property: "og:url", content: url },
       { property: "og:title", content: title },
