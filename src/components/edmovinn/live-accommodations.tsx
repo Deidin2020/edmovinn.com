@@ -55,15 +55,39 @@ export function SiteImage({
   src,
   alt,
   className = "",
+  sizes = "(max-width: 640px) 95vw, 420px",
+  priority = false,
 }: {
   src?: string | null;
   alt: string;
   className?: string;
+  sizes?: string;
+  priority?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
   useEffect(() => setFailed(false), [src]);
+  const responsive = src?.match(/\/api\/v1\/public\/media\/\d+$/);
   return src && !failed ? (
-    <img src={src} alt={alt} className={className} loading="lazy" onError={() => setFailed(true)} />
+    <img
+      src={src}
+      alt={alt}
+      className={className}
+      loading={priority ? "eager" : "lazy"}
+      fetchPriority={priority ? "high" : "auto"}
+      decoding="async"
+      sizes={responsive ? sizes : undefined}
+      srcSet={
+        responsive
+          ? [480, 960, 1600].map((w) => src + "?width=" + w + " " + w + "w").join(", ")
+          : undefined
+      }
+      onError={(e) => {
+        if (e.currentTarget.hasAttribute("srcset")) {
+          e.currentTarget.removeAttribute("srcset");
+          e.currentTarget.src = src;
+        } else setFailed(true);
+      }}
+    />
   ) : (
     <div className={`live-photo-empty ${className}`} role="img" aria-label={alt}>
       <Building2 size={36} />
@@ -282,8 +306,21 @@ export function LiveAccommodationResults({
     </main>
   );
 }
-function Gallery({ photos, title }: { photos: PublicProperty["media"]; title: string }) {
-  const { t } = useLanguage();
+function Gallery({
+  photos,
+  title,
+  featured = false,
+}: {
+  photos: PublicProperty["media"];
+  title: string;
+  featured?: boolean;
+}) {
+  const { t, language } = useLanguage();
+  const caption = (source?: string | null) => {
+    if (!source || source === "MovInn") return "";
+    const text = inventoryText(language, source);
+    return title.startsWith(text) ? "" : text;
+  };
   const dialog = useRef<HTMLDialogElement>(null);
   const [active, setActive] = useState(0);
   if (!photos.length) return <SiteImage alt={t("live.noPhoto")} />;
@@ -305,7 +342,9 @@ function Gallery({ photos, title }: { photos: PublicProperty["media"]; title: st
           >
             <SiteImage
               src={publicAsset(photo.url)}
-              alt={[title, photo.caption, t("housing.photo") + " " + (index + 1)]
+              priority={featured && index === 0}
+              sizes={featured ? "(max-width: 720px) 95vw, 600px" : "(max-width: 640px) 95vw, 360px"}
+              alt={[title, caption(photo.caption), t("housing.photo") + " " + (index + 1)]
                 .filter(Boolean)
                 .join(" · ")}
             />
@@ -347,7 +386,12 @@ function Gallery({ photos, title }: { photos: PublicProperty["media"]; title: st
           <div className="residence-lightbox-image">
             <SiteImage
               src={publicAsset(photos[active]?.url)}
-              alt={[title, photos[active]?.caption, t("housing.photo") + " " + (active + 1)]
+              sizes="95vw"
+              alt={[
+                title,
+                caption(photos[active]?.caption),
+                t("housing.photo") + " " + (active + 1),
+              ]
                 .filter(Boolean)
                 .join(" · ")}
             />
@@ -545,7 +589,7 @@ export function LiveResidence({ slug }: { slug: string }) {
             {t("housing.compare")}
           </a>
         </div>
-        <Gallery photos={property.media} title={inventoryText(language, property.name)} />
+        <Gallery featured photos={property.media} title={inventoryText(language, property.name)} />
       </div>
       <div className="residence-columns">
         <div className="residence-main">
