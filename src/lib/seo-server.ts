@@ -31,6 +31,18 @@ export async function sitemap(signal: AbortSignal) {
     if (indexableContent(content.parse(page)))
       paths.add(names[i] === "about" ? "/about-us" : "/" + names[i]);
   });
+  await Promise.all(
+    ["faq", "about"].map(async (name) => {
+      const path = name === "faq" ? "/faq" : "/about-us";
+      if (!paths.has(path)) return;
+      const page = await websiteRequest("/public/pages/" + name + "/tr", { signal });
+      if (
+        z.object({ language: z.literal("tr") }).safeParse(page).success &&
+        indexableContent(content.parse(page))
+      )
+        paths.add("/tr" + path);
+    }),
+  );
   const properties = new Set<string>();
   for (let n = 1; ; n++) {
     const data = batch.parse(
@@ -119,7 +131,7 @@ export async function seoResponse(request: Request) {
   if (
     www ||
     (path !== u.pathname &&
-      /^\/(accommodations(\/[a-z0-9-]+)?|contact|faq|privacy|terms|about-us|sitemap\.xml)$/.test(
+      /^\/(accommodations(\/[a-z0-9-]+)?|tr\/(faq|about-us)|contact|faq|privacy|terms|about-us|sitemap\.xml)$/.test(
         path,
       ))
   )

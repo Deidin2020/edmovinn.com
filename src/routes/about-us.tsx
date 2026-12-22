@@ -8,7 +8,7 @@ export const Route = createFileRoute("/about-us")({
   loader: ({ context }) => context.queryClient.ensureQueryData(contentQuery("about", "en")),
   head: ({ loaderData }) => contentHead("/about-us", loaderData),
   component: () => (
-    <LanguageProvider>
+    <LanguageProvider pageLanguage="en">
       <Header />
       <ManagedContent slug="about" />
       <Footer />

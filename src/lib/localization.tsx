@@ -66,8 +66,14 @@ const LanguageContext = createContext<Ctx>({
   money: (a, s) => formatMoney(a, "en", DEFAULT_DISPLAY_CURRENCY, null, s),
   contractMoney: (a, s = "USD") => formatMoney(a, "en", s === "TRY" ? "TRY" : "USD", null, s),
 });
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<Language>("en");
+export function LanguageProvider({
+  children,
+  pageLanguage,
+}: {
+  children: ReactNode;
+  pageLanguage?: Language | undefined;
+}) {
+  const [language, setLanguageState] = useState<Language>(pageLanguage ?? "en");
   const [settings, setSettings] = useState<Record<string, string>>({});
   useEffect(() => {
     const controller = new AbortController();
@@ -100,11 +106,12 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, [language]);
   useEffect(() => {
     try {
-      if (localStorage.getItem(LANGUAGE_STORAGE_KEY) === "tr") setLanguageState("tr");
+      if (!pageLanguage && localStorage.getItem(LANGUAGE_STORAGE_KEY) === "tr")
+        setLanguageState("tr");
     } catch {
       /* Storage can be blocked. */
     }
-  }, []);
+  }, [pageLanguage]);
   const [currency, setCurrencyState] = useState<DisplayCurrency>(DEFAULT_DISPLAY_CURRENCY);
   const [rate, setRate] = useState<number | null>(null);
   const [rateStatus, setRateStatus] = useState<Ctx["rateStatus"]>("loading");
@@ -179,7 +186,12 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     document.documentElement.lang = language;
   }, [language]);
   function setLanguage(next: Language) {
-    setLanguageState(next);
+    if (pageLanguage && pageLanguage !== next) {
+      const path = window.location.pathname.replace(/^\/tr\//, "/");
+      window.location.assign(
+        (next === "tr" ? "/tr" : "") + path + window.location.search + window.location.hash,
+      );
+    } else setLanguageState(next);
     try {
       localStorage.setItem(LANGUAGE_STORAGE_KEY, next);
     } catch {

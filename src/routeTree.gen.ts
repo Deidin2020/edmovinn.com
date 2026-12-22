@@ -23,6 +23,7 @@ import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticate
 import { Route as AccommodationsIndexRouteImport } from './routes/accommodations.index'
 import { Route as AccommodationsSlugRouteImport } from './routes/accommodations.$slug'
 import { Route as RoomsSlugRouteImport } from './routes/rooms.$slug'
+import { Route as TrPageRouteImport } from './routes/tr.$page'
 import { Route as AuthenticatedMyBookingsBookingIdRouteImport } from './routes/_authenticated/my-bookings_.$bookingId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -94,6 +95,11 @@ const RoomsSlugRoute = RoomsSlugRouteImport.update({
   path: '/rooms/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TrPageRoute = TrPageRouteImport.update({
+  id: '/tr/$page',
+  path: '/tr/$page',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedMyBookingsBookingIdRoute =
   AuthenticatedMyBookingsBookingIdRouteImport.update({
     id: '/my-bookings_/$bookingId',
@@ -114,6 +120,7 @@ export interface FileRoutesByFullPath {
   '/profile': typeof AuthenticatedProfileRoute
   '/accommodations/$slug': typeof AccommodationsSlugRoute
   '/rooms/$slug': typeof RoomsSlugRoute
+  '/tr/$page': typeof TrPageRoute
   '/accommodations/': typeof AccommodationsIndexRoute
   '/my-bookings/$bookingId': typeof AuthenticatedMyBookingsBookingIdRoute
 }
@@ -130,6 +137,7 @@ export interface FileRoutesByTo {
   '/profile': typeof AuthenticatedProfileRoute
   '/accommodations/$slug': typeof AccommodationsSlugRoute
   '/rooms/$slug': typeof RoomsSlugRoute
+  '/tr/$page': typeof TrPageRoute
   '/accommodations': typeof AccommodationsIndexRoute
   '/my-bookings/$bookingId': typeof AuthenticatedMyBookingsBookingIdRoute
 }
@@ -148,6 +156,7 @@ export interface FileRoutesById {
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/accommodations/$slug': typeof AccommodationsSlugRoute
   '/rooms/$slug': typeof RoomsSlugRoute
+  '/tr/$page': typeof TrPageRoute
   '/accommodations/': typeof AccommodationsIndexRoute
   '/_authenticated/my-bookings_/$bookingId': typeof AuthenticatedMyBookingsBookingIdRoute
 }
@@ -166,6 +175,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/accommodations/$slug'
     | '/rooms/$slug'
+    | '/tr/$page'
     | '/accommodations/'
     | '/my-bookings/$bookingId'
   fileRoutesByTo: FileRoutesByTo
@@ -182,6 +192,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/accommodations/$slug'
     | '/rooms/$slug'
+    | '/tr/$page'
     | '/accommodations'
     | '/my-bookings/$bookingId'
   id:
@@ -199,6 +210,7 @@ export interface FileRouteTypes {
     | '/_authenticated/profile'
     | '/accommodations/$slug'
     | '/rooms/$slug'
+    | '/tr/$page'
     | '/accommodations/'
     | '/_authenticated/my-bookings_/$bookingId'
   fileRoutesById: FileRoutesById
@@ -213,6 +225,7 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   AccommodationsSlugRoute: typeof AccommodationsSlugRoute
   RoomsSlugRoute: typeof RoomsSlugRoute
+  TrPageRoute: typeof TrPageRoute
   AccommodationsIndexRoute: typeof AccommodationsIndexRoute
 }
 
@@ -316,6 +329,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RoomsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tr/$page': {
+      id: '/tr/$page'
+      path: '/tr/$page'
+      fullPath: '/tr/$page'
+      preLoaderRoute: typeof TrPageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/my-bookings_/$bookingId': {
       id: '/_authenticated/my-bookings_/$bookingId'
       path: '/my-bookings/$bookingId'
@@ -355,6 +375,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   AccommodationsSlugRoute: AccommodationsSlugRoute,
   RoomsSlugRoute: RoomsSlugRoute,
+  TrPageRoute: TrPageRoute,
   AccommodationsIndexRoute: AccommodationsIndexRoute,
 }
 export const routeTree = rootRouteImport

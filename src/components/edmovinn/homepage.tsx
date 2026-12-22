@@ -129,13 +129,13 @@ function CurrencySwitcher() {
   );
 }
 function Navigation({ onNavigate }: { onNavigate?: () => void }) {
-  const { t, settings } = useLanguage();
+  const { t, settings, language } = useLanguage();
   const links = [
     { key: "home", label: "header.home", path: "/#home" },
     { key: "accommodations", label: "header.accommodations", path: "/accommodations" },
     { key: "universities", label: "header.universities", path: "/#universities" },
     { key: "how_it_works", label: "header.howItWorks", path: "/#how-it-works" },
-    { key: "about", label: "header.about", path: "/about-us" },
+    { key: "about", label: "header.about", path: language === "tr" ? "/tr/about-us" : "/about-us" },
   ];
   return (
     <nav aria-label={t("header.menu")} className="main-navigation">
@@ -296,12 +296,21 @@ export function Hero() {
     <section className="hero" aria-labelledby="hero-title">
       <img
         className="hero-photo"
-        src={settings["hero_image"] || hero.url}
+        src={settings["hero_image"] || "/images/istanbul-student-housing-1024.webp"}
+        width={2060}
+        height={763}
+        sizes="(max-width: 960px) 960px, 100vw"
+        srcSet={
+          settings["hero_image"]
+            ? undefined
+            : "/images/istanbul-student-housing-1024.webp 1024w, /images/istanbul-student-housing-2060.webp 2060w"
+        }
         alt={settings["hero_image_alt"] || ""}
         fetchPriority="high"
         onError={(event) => {
           event.currentTarget.onerror = null;
-          event.currentTarget.src = hero.url;
+          event.currentTarget.removeAttribute("srcset");
+          if (!event.currentTarget.src.endsWith(hero.url)) event.currentTarget.src = hero.url;
         }}
       />
       <div className="page-container hero-inner">
@@ -512,7 +521,7 @@ export function HowItWorks() {
   );
 }
 export function Footer() {
-  const { t, settings } = useLanguage();
+  const { t, settings, language } = useLanguage();
   const {
     CONTACT_EMAIL,
     CONTACT_PHONE,
@@ -544,7 +553,7 @@ export function Footer() {
       title: "footer.contact",
       links: [
         { key: "footer.whatsappChat", external: WHATSAPP_URL },
-        { key: "footer.help", page: "/faq" },
+        { key: "footer.help", page: language === "tr" ? "/tr/faq" : "/faq" },
       ],
     },
     { title: "footer.company", links: [{ key: "footer.about", to: "/about-us" }] },
@@ -627,7 +636,14 @@ export function Footer() {
                   </Button>
                 ) : "to" in link && link.to === "/about-us" ? (
                   <Button key={link.key} variant="link" asChild>
-                    <a href={settings["nav_about_href"] || "/about-us"}>{t(link.key)}</a>
+                    <a
+                      href={
+                        settings["nav_about_href"] ||
+                        (language === "tr" ? "/tr/about-us" : "/about-us")
+                      }
+                    >
+                      {t(link.key)}
+                    </a>
                   </Button>
                 ) : "href" in link && typeof link.href === "string" ? (
                   <Button key={link.key} variant="link" asChild>

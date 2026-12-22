@@ -16,7 +16,7 @@ export const Route = createFileRoute("/$page")({
 function Page() {
   const { page } = Route.useParams();
   return (
-    <LanguageProvider>
+    <LanguageProvider pageLanguage={page === "faq" ? "en" : undefined}>
       <Header />
       <ManagedContent slug={page as ContentPageName} />
       <Footer />

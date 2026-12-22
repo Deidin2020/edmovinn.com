@@ -23,6 +23,15 @@ export function publicHead({
   crumbs,
 }: Page) {
   const url = origin + path;
+  const tr = path.startsWith("/tr/");
+  const enPath = tr ? path.slice(3) : path;
+  const alternate = ["/about-us", "/faq"].includes(enPath)
+    ? ["en", "tr", "x-default"].map((hrefLang) => ({
+        rel: "alternate",
+        hrefLang,
+        href: origin + (hrefLang === "tr" ? "/tr" : "") + enPath,
+      }))
+    : [];
   const photo = image || origin + hero.url;
   const graph: Record<string, unknown>[] = [
     {
@@ -31,7 +40,7 @@ export function publicHead({
       url,
       name: title,
       description,
-      inLanguage: "en",
+      inLanguage: tr ? "tr" : "en",
       isPartOf: { "@id": origin + "/#website" },
       ...(entity ? { mainEntity: entity } : {}),
     },
@@ -60,7 +69,7 @@ export function publicHead({
       })),
     });
   return {
-    links: index ? canonical(path) : [],
+    links: index ? [...canonical(path), ...alternate] : [],
     meta: [
       { title },
       { name: "description", content: description },
@@ -85,8 +94,14 @@ export function contentHead(path: string, data: Parameters<typeof indexableConte
   return publicHead({
     path,
     index: indexableContent(data),
-    type: path === "/about-us" ? "AboutPage" : path === "/contact" ? "ContactPage" : "WebPage",
-    title: /edmovinn/i.test(title) ? title : title + " | Edmovinn Student Housing",
+    type: path.endsWith("/about-us")
+      ? "AboutPage"
+      : path === "/contact"
+        ? "ContactPage"
+        : "WebPage",
+    title: /edmovinn/i.test(title)
+      ? title
+      : title + (path.startsWith("/tr/") ? " | Edmovinn" : " | Edmovinn Student Housing"),
     description:
       data?.seo_description ||
       "Learn about Edmovinn student housing in Istanbul and how to request a room.",
