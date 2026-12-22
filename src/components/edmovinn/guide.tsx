@@ -12,7 +12,10 @@ export function guideHead(slug: string, lang: Language) {
   const key = "guides." + slug + ".";
   return publicHead({
     path: (lang === "tr" ? "/tr" : "") + "/guides/" + slug,
-    title: translate(lang, key + "0") + " | Edmovinn",
+    title:
+      (lang === "tr" && slug === guides[1]
+        ? translate(lang, "guides.campusTitle")
+        : translate(lang, key + "0")) + " | Edmovinn",
     description: translate(lang, key + "1"),
     type: "Article",
   });

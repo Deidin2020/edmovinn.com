@@ -91,6 +91,17 @@ export function publicHead({
   };
 }
 export function contentHead(path: string, data: Parameters<typeof indexableContent>[0]) {
+  if ((path === "/terms" || path === "/privacy") && !indexableContent(data)) {
+    return publicHead({
+      path,
+      index: false,
+      title: path === "/terms" ? "Terms | Edmovinn" : "Privacy | Edmovinn",
+      description:
+        path === "/terms"
+          ? "Contact Edmovinn for current housing terms and confirm the conditions of your selected room before booking."
+          : "Contact Edmovinn with questions about your personal information or the privacy of your housing request.",
+    });
+  }
   const title = data?.seo_title || data?.title || "Edmovinn";
   return publicHead({
     path,
