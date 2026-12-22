@@ -12,9 +12,22 @@ import {
   WhyChooseEdmovinn,
 } from "@/components/edmovinn/homepage";
 import { getWebsiteSeo } from "@/lib/website-seo.functions";
+import { canonical } from "@/lib/seo";
+import { catalogQuery } from "@/lib/public-catalog";
+import { DEFAULT_DISPLAY_CURRENCY } from "@/lib/display-money";
 export const Route = createFileRoute("/")({
-  loader: () => getWebsiteSeo(),
+  loader: async ({ context }) => {
+    const [seo] = await Promise.all([
+      getWebsiteSeo(),
+      context.queryClient.prefetchQuery({
+        ...catalogQuery({}, "en", DEFAULT_DISPLAY_CURRENCY, true),
+        retry: false,
+      }),
+    ]);
+    return seo;
+  },
   head: ({ loaderData }) => ({
+    links: canonical("/"),
     meta: [
       { title: loaderData?.title || "Edmovinn — Find Your Student Home in Turkey" },
       {

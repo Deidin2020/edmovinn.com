@@ -4,9 +4,22 @@ import { LiveAccommodationResults } from "@/components/edmovinn/live-accommodati
 import { LanguageProvider } from "@/lib/localization";
 import { validateResultsSearch, type ResultsPatch } from "@/lib/accommodation-results";
 
+import { canonical } from "@/lib/seo";
+import { catalogQuery } from "@/lib/public-catalog";
+import { DEFAULT_DISPLAY_CURRENCY } from "@/lib/display-money";
 export const Route = createFileRoute("/accommodations/")({
   validateSearch: validateResultsSearch,
-  head: () => ({
+  loaderDeps: ({ search }) => ({ search }),
+  loader: async ({ context, deps }) => {
+    if (Object.keys(deps.search).length) return false;
+    const data = await context.queryClient.fetchQuery({
+      ...catalogQuery({}, "en", DEFAULT_DISPLAY_CURRENCY),
+      retry: false,
+    });
+    return data.accommodations.length > 0;
+  },
+  head: ({ loaderData, match }) => ({
+    links: loaderData && !Object.keys(match.search).length ? canonical("/accommodations") : [],
     meta: [
       { title: "Student Accommodation Search in Istanbul | Edmovinn" },
       {
@@ -22,7 +35,9 @@ export const Route = createFileRoute("/accommodations/")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "robots", content: "noindex, follow" },
+      ...(!loaderData || Object.keys(match.search).length
+        ? [{ name: "robots", content: "noindex, follow" }]
+        : []),
     ],
   }),
   component: ResultsRoute,

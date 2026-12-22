@@ -9,7 +9,12 @@ export const Route = createFileRoute("/auth")({
   validateSearch: (
     raw: Record<string, unknown>,
   ): { mode: "signup" | "login" | "reset"; token?: string } => ({
-    mode: raw["mode"] === "reset" ? "reset" : raw["mode"] === "signup" ? "signup" : "login",
+    mode:
+      raw["mode"] === "reset"
+        ? "reset"
+        : raw["mode"] === "signup" || (!raw["mode"] && raw["tab"] === "signup")
+          ? "signup"
+          : "login",
     ...(typeof raw["token"] === "string" && /^[a-f0-9]{64}$/.test(raw["token"])
       ? { token: raw["token"] }
       : {}),

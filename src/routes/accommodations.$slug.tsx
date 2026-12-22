@@ -4,6 +4,7 @@ import { LiveResidence, RemoteState } from "@/components/edmovinn/live-accommoda
 import { propertyQuery, publicAsset } from "@/lib/public-catalog";
 import { WebsiteApiError } from "@/lib/student-api";
 import { LanguageProvider } from "@/lib/localization";
+import { canonical } from "@/lib/seo";
 export const Route = createFileRoute("/accommodations/$slug")({
   loader: async ({ params, context }) => {
     try {
@@ -18,6 +19,7 @@ export const Route = createFileRoute("/accommodations/$slug")({
     const description = loaderData?.seo_description || loaderData?.description.slice(0, 180) || "";
     const image = publicAsset(loaderData?.image);
     return {
+      links: loaderData ? canonical("/accommodations/" + loaderData.slug) : [],
       meta: [
         { title },
         { name: "description", content: description },

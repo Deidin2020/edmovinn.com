@@ -1,9 +1,10 @@
 User-agent: *
 Allow: /
-Disallow: /auth
 Disallow: /reset-password
 Disallow: /booking
 Disallow: /dashboard
 Disallow: /my-bookings
 Disallow: /profile
 Disallow: /favorites
+
+Sitemap: https://edmovinn.com/sitemap.xml
