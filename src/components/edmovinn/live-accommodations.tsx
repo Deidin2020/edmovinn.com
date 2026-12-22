@@ -1,3 +1,4 @@
+import { inventoryText } from "@/lib/localization";
 import { recordStep } from "@/lib/booking-metrics";
 import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -77,11 +78,14 @@ function LiveGender({ value }: { value: string }) {
   );
 }
 function PropertyCard({ property }: { property: PublicProperty }) {
-  const { t, money, contractMoney } = useLanguage();
+  const { t, money, contractMoney, language } = useLanguage();
   return (
     <article className="accommodation-card">
       <div className="accommodation-image">
-        <Link to="/accommodations/$slug" params={{ slug: property.slug }}>
+        <Link
+          to={language === "ar" ? "/ar/accommodations/$slug" : "/accommodations/$slug"}
+          params={{ slug: property.slug }}
+        >
           <SiteImage
             src={publicAsset(property.image)}
             alt={[property.name, t("housing.residence"), area(property)].join(" · ")}
@@ -94,20 +98,26 @@ function PropertyCard({ property }: { property: PublicProperty }) {
       </div>
       <div className="accommodation-content">
         <h3>
-          <Link to="/accommodations/$slug" params={{ slug: property.slug }}>
-            {property.name}
+          <Link
+            to={language === "ar" ? "/ar/accommodations/$slug" : "/accommodations/$slug"}
+            params={{ slug: property.slug }}
+          >
+            {inventoryText(language, property.name)}
           </Link>
         </h3>
         <p className="accommodation-location">
           <MapPin size={14} />
-          {area(property)}
+          {inventoryText(language, area(property))}
         </p>
         <div className="live-card-prices">
           {property.price_summaries?.length ? (
             property.price_summaries.map((p) => (
-              <p key={`${p.currency}-${p.contract}`} className="accommodation-price">
+              <p
+                key={`${p.currency}-${inventoryText(language, p.contract)}`}
+                className="accommodation-price"
+              >
                 {t("featured.from")} <strong>{money(p.price, p.currency)}</strong>{" "}
-                <span>/ {p.contract}</span>
+                <span>/ {inventoryText(language, p.contract)}</span>
                 <small className="live-source-price">
                   {t("common.contractCurrency")}: {contractMoney(p.price, p.currency)}
                 </small>
@@ -117,9 +127,17 @@ function PropertyCard({ property }: { property: PublicProperty }) {
             <p>{t("live.priceOnRequest")}</p>
           )}
         </div>
-        <p className="live-facility-summary">{property.facilities.slice(0, 4).join(" · ")}</p>
+        <p className="live-facility-summary">
+          {property.facilities
+            .slice(0, 4)
+            .map((f) => inventoryText(language, f))
+            .join(" · ")}
+        </p>
         <Button variant="brandOutline" className="details-button" asChild>
-          <Link to="/accommodations/$slug" params={{ slug: property.slug }}>
+          <Link
+            to={language === "ar" ? "/ar/accommodations/$slug" : "/accommodations/$slug"}
+            params={{ slug: property.slug }}
+          >
             {t("featured.viewDetails")}
           </Link>
         </Button>
@@ -193,7 +211,7 @@ export function LiveAccommodationResults({
           </summary>
           <div className="live-filter-options">
             {query.data?.facets["facilities"]?.map((facility) => (
-              <label key={facility}>
+              <label key={inventoryText(language, facility)}>
                 <input
                   type="checkbox"
                   checked={selected.includes(facility)}
@@ -207,7 +225,7 @@ export function LiveAccommodationResults({
                     })
                   }
                 />
-                {facility}
+                {inventoryText(language, facility)}
               </label>
             ))}
           </div>
@@ -369,17 +387,19 @@ function RoomOffer({
   selected: boolean;
   onSelect: () => void;
 }) {
-  const { t, money, contractMoney } = useLanguage();
+  const { t, money, contractMoney, language } = useLanguage();
   const [expanded, setExpanded] = useState(false);
   return (
     <article className={`room-option-card ${selected ? "is-selected" : ""}`}>
       <div className="room-option-photo">
-        <Gallery photos={room.media} title={room.name} />
+        <Gallery photos={room.media} title={inventoryText(language, room.name)} />
         <TenantFavorite kind="room" id={room.id} />
       </div>
       <div className="room-option-body">
-        <span className="room-contract-badge">{room.reservation_type}</span>
-        <h3>{room.name}</h3>
+        <span className="room-contract-badge">
+          {inventoryText(language, room.reservation_type)}
+        </span>
+        <h3>{inventoryText(language, room.name)}</h3>
         <dl className="room-option-facts">
           <div>
             <dt>
@@ -387,7 +407,7 @@ function RoomOffer({
               {t("live.capacity")}
             </dt>
             <dd>
-              {room.capacity} · {room.room_type}
+              {room.capacity} · {inventoryText(language, room.room_type)}
             </dd>
           </div>
           {room.area && (
@@ -421,7 +441,7 @@ function RoomOffer({
           </div>
           <div>
             <span>{t("details.contract")}</span>
-            <p>{room.reservation_type}</p>
+            <p>{inventoryText(language, room.reservation_type)}</p>
           </div>
         </div>
         <p>{t(room.bookable ? "live.requestAvailable" : "live.unavailable")}</p>
@@ -448,13 +468,19 @@ function RoomOffer({
         </div>
         {expanded && (
           <div className="room-option-extra">
-            <p className="live-copy">{room.description}</p>
+            <p className="live-copy">
+              {room.description === "60006000"
+                ? t("housing.contact")
+                : inventoryText(language, room.description)}
+            </p>
             <ul>
               {room.details.map((detail) => (
-                <li key={detail}>{detail}</li>
+                <li key={inventoryText(language, detail)}>{inventoryText(language, detail)}</li>
               ))}
             </ul>
-            {room.transport_notes && <p>{room.transport_notes}</p>}
+            {room.transport_notes && room.transport_notes.trim().toLowerCase() !== "test" && (
+              <p>{inventoryText(language, room.transport_notes)}</p>
+            )}
           </div>
         )}
       </div>
@@ -493,15 +519,18 @@ export function LiveResidence({ slug }: { slug: string }) {
   return (
     <main className="residence-page page-container">
       <nav className="residence-breadcrumb" aria-label={t("details.residences")}>
-        <Link to="/">{t("header.home")}</Link> /{" "}
-        <Link to="/accommodations">{t("header.accommodations")}</Link> /{" "}
-        <span>{property.name}</span>
+        <Link to={language === "ar" ? "/ar" : "/"}>{t("header.home")}</Link> /{" "}
+        <Link to={language === "ar" ? "/ar/accommodations" : "/accommodations"}>
+          {t("header.accommodations")}
+        </Link>{" "}
+        / <span>{inventoryText(language, property.name)}</span>
       </nav>
       <div className="residence-overview">
         <div className="residence-overview-copy">
           <div className="residence-title-row">
             <h1>
-              {property.name} · {t("housing.residence")} · {area(property)}
+              {inventoryText(language, property.name)} · {t("housing.residence")} ·{" "}
+              {inventoryText(language, area(property))}
             </h1>
             <TenantFavorite kind="property" id={property.id} />
           </div>
@@ -516,7 +545,7 @@ export function LiveResidence({ slug }: { slug: string }) {
             {t("housing.compare")}
           </a>
         </div>
-        <Gallery photos={property.media} title={property.name} />
+        <Gallery photos={property.media} title={inventoryText(language, property.name)} />
       </div>
       <div className="residence-columns">
         <div className="residence-main">
@@ -524,9 +553,9 @@ export function LiveResidence({ slug }: { slug: string }) {
             <h2>{t("details.facilities")}</h2>
             <div className="residence-facilities">
               {property.facilities.map((f) => (
-                <div key={f}>
+                <div key={inventoryText(language, f)}>
                   <Check size={22} />
-                  <span>{f}</span>
+                  <span>{inventoryText(language, f)}</span>
                 </div>
               ))}
             </div>
@@ -582,8 +611,8 @@ export function LiveResidence({ slug }: { slug: string }) {
           <h2>{t("booking.summary")}</h2>
           {room ? (
             <>
-              <h3>{room.name}</h3>
-              <p>{room.reservation_type}</p>
+              <h3>{inventoryText(language, room.name)}</h3>
+              <p>{inventoryText(language, room.reservation_type)}</p>
               <dl className="booking-definition">
                 <div>
                   <dt>{t("live.contractPrice")}</dt>
@@ -606,7 +635,7 @@ export function LiveResidence({ slug }: { slug: string }) {
           ) : (
             <p>{t("live.chooseRoom")}</p>
           )}
-          <a href="/contact">{t("housing.contact")}</a>
+          <a href={language === "ar" ? "/ar/contact" : "/contact"}>{t("housing.contact")}</a>
           {property.phone && <a href={`tel:${property.phone}`}>{property.phone}</a>}
           {property.email && <a href={`mailto:${property.email}`}>{property.email}</a>}
         </aside>

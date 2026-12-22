@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import ar from "@/locales/ar.json";
 import en from "@/locales/en.json";
 import tr from "@/locales/tr.json";
 import { getUsdTryRate } from "@/lib/exchange-rate.functions";
@@ -14,10 +15,10 @@ import {
 } from "./display-money";
 export type { DisplayCurrency } from "./display-money";
 
-export type Language = "en" | "tr";
+export type Language = "en" | "tr" | "ar";
 export const LANGUAGE_STORAGE_KEY = "edmovinn-language";
 export function translate(language: Language, key: string): string {
-  let value: unknown = language === "tr" ? tr : en;
+  let value: unknown = language === "tr" ? tr : language === "ar" ? ar : en;
   for (const part of key.split(".")) {
     if (typeof value !== "object" || value === null || !(part in value)) return key;
     value = (value as Record<string, unknown>)[part];
@@ -36,13 +37,16 @@ export function formatMoney(
   contract = false,
 ) {
   const converted = convertedMoney(amount, display, rate, source);
-  return new Intl.NumberFormat(language === "tr" ? "tr-TR" : "en-US", {
-    style: "currency",
-    currency: converted.currency,
-    currencyDisplay: "narrowSymbol",
-    minimumFractionDigits: contract ? 2 : 0,
-    maximumFractionDigits: contract ? 2 : 0,
-  }).format(converted.value);
+  return new Intl.NumberFormat(
+    language === "tr" ? "tr-TR" : language === "ar" ? "ar-EG" : "en-US",
+    {
+      style: "currency",
+      currency: converted.currency,
+      currencyDisplay: "narrowSymbol",
+      minimumFractionDigits: contract ? 2 : 0,
+      maximumFractionDigits: contract ? 2 : 0,
+    },
+  ).format(converted.value);
 }
 type Ctx = {
   language: Language;
@@ -78,7 +82,9 @@ export function LanguageProvider({
   useEffect(() => {
     const controller = new AbortController();
     setSettings({});
-    fetch(`${WEBSITE_API_ORIGIN}/api/v1/public/ui/${language}`, { signal: controller.signal })
+    fetch(`${WEBSITE_API_ORIGIN}/api/v1/public/ui/${language === "ar" ? "en" : language}`, {
+      signal: controller.signal,
+    })
       .then((response) => {
         if (!response.ok) throw new Error("Settings unavailable");
         return response.json();
@@ -94,7 +100,10 @@ export function LanguageProvider({
           setSettings(
             Object.fromEntries(
               Object.entries(body.data).filter(
-                (entry): entry is [string, string] => typeof entry[1] === "string",
+                (entry): entry is [string, string] =>
+                  typeof entry[1] === "string" &&
+                  (language !== "ar" ||
+                    /(_visible|_href|_url|_image|_logo|_email|_phone)$/.test(entry[0])),
               ),
             ),
           );
@@ -106,8 +115,9 @@ export function LanguageProvider({
   }, [language]);
   useEffect(() => {
     try {
-      if (!pageLanguage && localStorage.getItem(LANGUAGE_STORAGE_KEY) === "tr")
-        setLanguageState("tr");
+      const saved = localStorage.getItem(LANGUAGE_STORAGE_KEY);
+      if (pageLanguage) localStorage.setItem(LANGUAGE_STORAGE_KEY, pageLanguage);
+      else if (saved === "tr" || saved === "ar") setLanguageState(saved);
     } catch {
       /* Storage can be blocked. */
     }
@@ -184,14 +194,22 @@ export function LanguageProvider({
   }
   useEffect(() => {
     document.documentElement.lang = language;
+    document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
   }, [language]);
   function setLanguage(next: Language) {
-    if (pageLanguage && pageLanguage !== next) {
-      const path = window.location.pathname.replace(/^\/tr\//, "/");
-      window.location.assign(
-        (next === "tr" ? "/tr" : "") + path + window.location.search + window.location.hash,
-      );
-    } else setLanguageState(next);
+    const path = window.location.pathname.replace(/^\/(tr|ar)(?=\/|$)/, "") || "/";
+    const paired = /^\/(faq|about-us|guides\/[^/]+)$/.test(path);
+    const arabicRoute =
+      path === "/" || path === "/contact" || /^\/accommodations(\/[^/]+)?$/.test(path);
+    const target =
+      next === "ar" && (paired || arabicRoute)
+        ? "/ar" + (path === "/" ? "" : path)
+        : next === "tr" && paired
+          ? "/tr" + path
+          : path;
+    if ((paired || arabicRoute) && target !== window.location.pathname)
+      window.location.assign(target + window.location.search + window.location.hash);
+    else setLanguageState(next);
     try {
       localStorage.setItem(LANGUAGE_STORAGE_KEY, next);
     } catch {
@@ -204,7 +222,10 @@ export function LanguageProvider({
         language,
         setLanguage,
         settings,
-        t: (key) => settings[uiKeys[key] ?? ""] || translate(language, key),
+        t: (key) =>
+          language === "ar"
+            ? translate("ar", key)
+            : settings[uiKeys[key] ?? ""] || translate(language, key),
         currency,
         rateStatus,
         setCurrency,
@@ -215,6 +236,16 @@ export function LanguageProvider({
     >
       {children}
     </LanguageContext.Provider>
+  );
+}
+export function inventoryText(language: Language, source: string) {
+  if (language !== "ar") return source;
+  const labels: Record<string, string> = ar.inventory;
+  const value = source.replaceAll("\r", "").trim();
+  if (Object.hasOwn(labels, value)) return labels[value]!;
+  return value.replace(
+    /^(Single|Double|Triple|Quadruple) Room(?= \d+$)/,
+    (name) => labels[name] ?? name,
   );
 }
 export const useLanguage = () => useContext(LanguageContext);

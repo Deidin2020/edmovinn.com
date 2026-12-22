@@ -1,3 +1,4 @@
+import { inventoryText } from "@/lib/localization";
 import { universityLogoUrl } from "@/lib/university-domains";
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
@@ -36,17 +37,20 @@ function UniversityCard({
   university: University;
   image?: string | undefined;
 }) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   return (
     <article className="university-card">
       <UniversityLogo name={university.name} image={image} />
-      <h3>{university.name}</h3>
+      <h3>{inventoryText(language, university.name)}</h3>
       <p className="university-card-city">
         <MapPin size={14} />
         {t("search.cities.istanbul")}
       </p>
       <Button variant="brandOutline" asChild>
-        <Link to="/accommodations" search={{ university: university.name }}>
+        <Link
+          to={language === "ar" ? "/ar/accommodations" : "/accommodations"}
+          search={{ university: university.name }}
+        >
           {t("universities.explore")}
           <ArrowRight />
         </Link>
@@ -65,7 +69,9 @@ export function UniversitiesSection() {
     : allowed.map((name) => ({ name, image: "" }));
   if (!custom.length) return null;
   const matches = custom.filter((item) =>
-    item.name.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()),
+    (item.name + " " + inventoryText(language, item.name))
+      .toLocaleLowerCase()
+      .includes(query.trim().toLocaleLowerCase()),
   );
   return (
     <section

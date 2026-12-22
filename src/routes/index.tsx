@@ -49,7 +49,7 @@ function Index() {
     </LanguageProvider>
   );
 }
-function HomepageContent() {
+export function HomepageContent() {
   const { settings } = useLanguage();
   const visible = (name: string) => settings[name + "_visible"] !== "0";
   return (

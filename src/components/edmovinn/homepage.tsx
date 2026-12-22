@@ -59,10 +59,10 @@ import { useBookingAccount } from "@/lib/booking-account";
 import { ManagedFooterContent } from "./managed-content";
 
 function Logo({ footer = false }: { footer?: boolean }) {
-  const { t, settings } = useLanguage();
+  const { t, settings, language } = useLanguage();
   return (
     <Link
-      to="/"
+      to={language === "ar" ? "/ar" : "/"}
       hash="home"
       className={`brand-logo ${footer ? "footer-logo" : ""}`}
       aria-label={t("common.brand")}
@@ -103,10 +103,13 @@ function LanguageSwitcher({ footer = false }: { footer?: boolean }) {
       <select
         aria-label={t("common.language")}
         value={language}
-        onChange={(e) => setLanguage(e.target.value === "tr" ? "tr" : "en")}
+        onChange={(e) =>
+          setLanguage(e.target.value === "ar" ? "ar" : e.target.value === "tr" ? "tr" : "en")
+        }
       >
         <option value="en">EN</option>
         <option value="tr">TR</option>
+        <option value="ar">عربي</option>
       </select>
       <ChevronDown size={12} />
     </label>
@@ -136,13 +139,26 @@ function Navigation({ onNavigate }: { onNavigate?: () => void }) {
     { key: "accommodations", label: "header.accommodations", path: "/accommodations" },
     { key: "universities", label: "header.universities", path: "/#universities" },
     { key: "how_it_works", label: "header.howItWorks", path: "/#how-it-works" },
-    { key: "about", label: "header.about", path: language === "tr" ? "/tr/about-us" : "/about-us" },
+    {
+      key: "about",
+      label: "header.about",
+      path: language === "en" ? "/about-us" : "/" + language + "/about-us",
+    },
   ];
   return (
     <nav aria-label={t("header.menu")} className="main-navigation">
       {links.map(({ key, label, path }, index) => (
         <Button key={key} variant={index === 0 ? "link" : "ghost"} asChild>
-          <a href={settings[`nav_${key}_href`] || path} onClick={onNavigate}>
+          <a
+            href={
+              language === "ar"
+                ? key === "about"
+                  ? path
+                  : "/ar" + path.replace("/#", "#")
+                : settings[`nav_${key}_href`] || path
+            }
+            onClick={onNavigate}
+          >
             {t(label)}
           </a>
         </Button>
@@ -324,7 +340,7 @@ export function Hero() {
   );
 }
 export function AccommodationSearch() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const navigate = useNavigate();
   const [filters, setFilters] = useState<SearchFilters>(initialFilters);
   const [message, setMessage] = useState<string | null>(null);
@@ -340,7 +356,7 @@ export function AccommodationSearch() {
       return;
     }
     void navigate({
-      to: "/accommodations",
+      to: language === "ar" ? "/ar/accommodations" : "/accommodations",
       search: validateResultsSearch(Object.fromEntries(prepareSearchParams(filters))),
     });
   }
@@ -440,7 +456,7 @@ export function QuickBenefits() {
   );
 }
 export function FeaturedAccommodations() {
-  const { t, settings } = useLanguage();
+  const { t, settings, language } = useLanguage();
   return (
     <section
       id="accommodations"
@@ -450,7 +466,13 @@ export function FeaturedAccommodations() {
       <div className="section-heading">
         <h2 id="featured-title">{t("featured.title")}</h2>
         <Button variant="link" asChild>
-          <a href={settings["featured_href"] || "/accommodations"}>
+          <a
+            href={
+              language === "ar"
+                ? "/ar/accommodations"
+                : settings["featured_href"] || "/accommodations"
+            }
+          >
             {t("featured.viewAll")}
             <ArrowRight />
           </a>
@@ -554,14 +576,14 @@ export function Footer() {
       title: "footer.contact",
       links: [
         { key: "footer.whatsappChat", external: WHATSAPP_URL },
-        { key: "footer.help", page: language === "tr" ? "/tr/faq" : "/faq" },
+        { key: "footer.help", page: language === "en" ? "/faq" : "/" + language + "/faq" },
       ],
     },
     {
       title: "guides.label",
       links: guides.map((slug) => ({
         key: "guides." + slug + ".0",
-        page: (language === "tr" ? "/tr" : "") + "/guides/" + slug,
+        page: (language === "en" ? "" : "/" + language) + "/guides/" + slug,
       })),
     },
     { title: "footer.company", links: [{ key: "footer.about", to: "/about-us" }] },
@@ -570,7 +592,7 @@ export function Footer() {
       links: [
         { key: "footer.privacy", page: "/privacy" },
         { key: "footer.terms", page: "/terms" },
-        { key: "live.contact", page: "/contact" },
+        { key: "live.contact", page: language === "ar" ? "/ar/contact" : "/contact" },
       ],
     },
   ];
@@ -646,8 +668,10 @@ export function Footer() {
                   <Button key={link.key} variant="link" asChild>
                     <a
                       href={
-                        settings["nav_about_href"] ||
-                        (language === "tr" ? "/tr/about-us" : "/about-us")
+                        language === "ar"
+                          ? "/ar/about-us"
+                          : settings["nav_about_href"] ||
+                            (language === "en" ? "/about-us" : "/" + language + "/about-us")
                       }
                     >
                       {t(link.key)}
@@ -657,13 +681,15 @@ export function Footer() {
                   <Button key={link.key} variant="link" asChild>
                     <a
                       href={
-                        settings[
-                          link.key === "header.accommodations"
-                            ? "nav_accommodations_href"
-                            : link.key === "header.universities"
-                              ? "nav_universities_href"
-                              : "nav_how_it_works_href"
-                        ] || "/" + link.href
+                        language === "ar"
+                          ? "/ar" + (link.href.startsWith("#") ? "" : "/") + link.href
+                          : settings[
+                              link.key === "header.accommodations"
+                                ? "nav_accommodations_href"
+                                : link.key === "header.universities"
+                                  ? "nav_universities_href"
+                                  : "nav_how_it_works_href"
+                            ] || "/" + link.href
                       }
                     >
                       {t(link.key)}

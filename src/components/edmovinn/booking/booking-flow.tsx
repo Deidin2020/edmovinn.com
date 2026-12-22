@@ -1,3 +1,4 @@
+import { inventoryText } from "@/lib/localization";
 import { recordStep } from "@/lib/booking-metrics";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
@@ -220,7 +221,9 @@ export function BookingFlow(props: RoomIntent) {
     return (
       <main className="booking-page page-container">
         <h1>{t("live.invalidSelection")}</h1>
-        <Link to="/accommodations">{t("header.accommodations")}</Link>
+        <Link to={language === "ar" ? "/ar/accommodations" : "/accommodations"}>
+          {t("header.accommodations")}
+        </Link>
       </main>
     );
   if (!room.data)
@@ -238,7 +241,9 @@ export function BookingFlow(props: RoomIntent) {
     return (
       <main className="booking-page page-container">
         <h1>{t("live.invalidSelection")}</h1>
-        <Link to="/accommodations">{t("header.accommodations")}</Link>
+        <Link to={language === "ar" ? "/ar/accommodations" : "/accommodations"}>
+          {t("header.accommodations")}
+        </Link>
       </main>
     );
   const terms = publicAsset(offer.housing_terms?.url);
@@ -247,7 +252,7 @@ export function BookingFlow(props: RoomIntent) {
     <dl className="booking-definition">
       <div>
         <dt>{t("booking.contractType")}</dt>
-        <dd>{offer.reservation_type}</dd>
+        <dd>{inventoryText(language, offer.reservation_type)}</dd>
       </div>
       <div>
         <dt>{t("live.total")}</dt>
@@ -488,9 +493,9 @@ export function BookingFlow(props: RoomIntent) {
         </section>
         <aside className="booking-summary">
           <h2>{t("booking.summary")}</h2>
-          <SiteImage src={publicAsset(offer.image)} alt={offer.name} />
+          <SiteImage src={publicAsset(offer.image)} alt={inventoryText(language, offer.name)} />
           <p>{offer.property_name}</p>
-          <h3>{offer.name}</h3>
+          <h3>{inventoryText(language, offer.name)}</h3>
           {totals}
           <p className="booking-note">{t("live.contractNote")}</p>
         </aside>

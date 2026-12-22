@@ -23,10 +23,11 @@ const content = z
   .nullable();
 
 export async function sitemap(signal: AbortSignal) {
-  const paths = new Set(["/"]);
+  const paths = new Set(["/", "/ar"]);
   for (const slug of guides) {
     paths.add("/guides/" + slug);
     paths.add("/tr/guides/" + slug);
+    paths.add("/ar/guides/" + slug);
   }
   const names = ["about", "contact", "privacy", "faq", "terms"];
   const pages = await Promise.all(
@@ -37,16 +38,18 @@ export async function sitemap(signal: AbortSignal) {
       paths.add(names[i] === "about" ? "/about-us" : "/" + names[i]);
   });
   await Promise.all(
-    ["faq", "about"].map(async (name) => {
-      const path = name === "faq" ? "/faq" : "/about-us";
-      if (!paths.has(path)) return;
-      const page = await websiteRequest("/public/pages/" + name + "/tr", { signal });
-      if (
-        z.object({ language: z.literal("tr") }).safeParse(page).success &&
-        indexableContent(content.parse(page))
-      )
-        paths.add("/tr" + path);
-    }),
+    ["tr", "ar"].flatMap((lang) =>
+      (lang === "ar" ? ["faq", "about", "contact"] : ["faq", "about"]).map(async (name) => {
+        const path = name === "about" ? "/about-us" : "/" + name;
+        if (!paths.has(path)) return;
+        const page = await websiteRequest("/public/pages/" + name + "/" + lang, { signal });
+        if (
+          z.object({ language: z.literal(lang) }).safeParse(page).success &&
+          indexableContent(content.parse(page))
+        )
+          paths.add("/" + lang + path);
+      }),
+    ),
   );
   const properties = new Set<string>();
   for (let n = 1; ; n++) {
@@ -62,8 +65,14 @@ export async function sitemap(signal: AbortSignal) {
       break;
     }
   }
-  if (properties.size) paths.add("/accommodations");
-  for (const id of properties) paths.add("/accommodations/" + id);
+  if (properties.size) {
+    paths.add("/accommodations");
+    paths.add("/ar/accommodations");
+  }
+  for (const id of properties) {
+    paths.add("/accommodations/" + id);
+    paths.add("/ar/accommodations/" + id);
+  }
   if (paths.size > 50000) throw Error("Split sitemap required");
   return (
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
@@ -136,7 +145,7 @@ export async function seoResponse(request: Request) {
   if (
     www ||
     (path !== u.pathname &&
-      /^\/(accommodations(\/[a-z0-9-]+)?|tr\/(faq|about-us)|(tr\/)?guides\/[a-z0-9-]+|contact|faq|privacy|terms|about-us|sitemap\.xml)$/.test(
+      /^\/(accommodations(\/[a-z0-9-]+)?|ar|ar\/contact|ar\/accommodations(\/[a-z0-9-]+)?|(ar|tr)\/(faq|about-us)|((tr|ar)\/)?guides\/[a-z0-9-]+|contact|faq|privacy|terms|about-us|sitemap\.xml)$/.test(
         path,
       ))
   )

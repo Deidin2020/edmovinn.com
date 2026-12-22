@@ -111,9 +111,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
-  const tr = useRouterState({ select: (s) => s.location.pathname.startsWith("/tr/") });
+  const lang = useRouterState({
+    select: (s) =>
+      /^\/ar(\/|$)/.test(s.location.pathname)
+        ? "ar"
+        : s.location.pathname.startsWith("/tr/")
+          ? "tr"
+          : "en",
+  });
   return (
-    <html lang={tr ? "tr" : "en"}>
+    <html lang={lang} dir={lang === "ar" ? "rtl" : "ltr"}>
       <head>
         <HeadContent />
       </head>

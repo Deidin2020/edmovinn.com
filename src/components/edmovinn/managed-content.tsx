@@ -33,7 +33,10 @@ export function ManagedContent({ slug }: { slug: ContentPageName }) {
             <h1>{page.title}</h1>
             <p className="live-copy">{page.body}</p>
             {(slug === "about" || slug === "contact") && (
-              <a className="underline" href="/accommodations">
+              <a
+                className="underline"
+                href={language === "ar" ? "/ar/accommodations" : "/accommodations"}
+              >
                 {t("housing.explore")}
               </a>
             )}

@@ -11,7 +11,7 @@ export function guideSlug(slug: string) {
 export function guideHead(slug: string, lang: Language) {
   const key = "guides." + slug + ".";
   return publicHead({
-    path: (lang === "tr" ? "/tr" : "") + "/guides/" + slug,
+    path: (lang === "en" ? "" : "/" + lang) + "/guides/" + slug,
     title:
       (lang === "tr" && slug === guides[1]
         ? translate(lang, "guides.campusTitle")
@@ -23,7 +23,7 @@ export function guideHead(slug: string, lang: Language) {
 export function Guide({ slug, lang }: { slug: (typeof guides)[number]; lang: Language }) {
   const t = (key: string) => translate(lang, "guides." + key);
   const copy = (i: number) => t(slug + "." + i);
-  const prefix = lang === "tr" ? "/tr" : "";
+  const prefix = lang === "en" ? "" : "/" + lang;
   return (
     <LanguageProvider pageLanguage={lang}>
       <Header />
@@ -52,7 +52,10 @@ export function Guide({ slug, lang }: { slug: (typeof guides)[number]; lang: Lan
         ))}
         <a
           className="underline font-semibold"
-          href={"/accommodations" + filters[guides.indexOf(slug)]}
+          href={
+            (lang === "ar" ? "/ar/accommodations" : "/accommodations") +
+            filters[guides.indexOf(slug)]
+          }
         >
           {translate(lang, "housing.explore")}
         </a>

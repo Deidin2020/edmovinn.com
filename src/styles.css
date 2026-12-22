@@ -5033,3 +5033,15 @@ h2 {
     min-height: 2.75rem;
   }
 }
+
+/* Arabic text flow and bidirectional input */
+html[dir="rtl"] body {font-family: Tahoma, Arial, sans-serif;}
+[dir="rtl"] :is(h1,h2,h3,.hero h1){line-height:1.45;letter-spacing:normal;}
+[dir="rtl"] .hero-inner{justify-content:flex-end;}
+[dir="rtl"] :is(.footer-group a,.footer-group button,.text-left,.live-field,.room-option-body,.live-faq summary){text-align:start;}
+[dir="rtl"] :is(input[type="email"],input[type="tel"],input[type="number"],input[autocomplete^="cc-"],.live-source-price bdi){direction:ltr;unicode-bidi:isolate;}
+[dir="rtl"] :is(.lucide-arrow-right,.lucide-chevron-right,.lucide-arrow-left,.lucide-chevron-left,.step-arrow){transform:scaleX(-1);}
+[dir="rtl"] .footer-brand{border-right:0;padding-right:0;}
+[dir="rtl"] :is(.language-switch select,.auth-language select){min-width:3.5em;}
+[dir="rtl"] .live-copy{line-height:1.9;}
+[dir="rtl"] .room-option-facts dd{unicode-bidi:isolate;}

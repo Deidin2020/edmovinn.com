@@ -23,16 +23,27 @@ export function publicHead({
   crumbs,
 }: Page) {
   const url = origin + path;
-  const tr = path.startsWith("/tr/");
-  const enPath = tr ? path.slice(3) : path;
-  const alternate =
+  const lang =
+    path === "/ar" || path.startsWith("/ar/") ? "ar" : path.startsWith("/tr/") ? "tr" : "en";
+  const enPath = lang === "en" ? path : path.slice(3) || "/";
+  const languages =
     ["/about-us", "/faq"].includes(enPath) || enPath.startsWith("/guides/")
-      ? ["en", "tr", "x-default"].map((hrefLang) => ({
-          rel: "alternate",
-          hrefLang,
-          href: origin + (hrefLang === "tr" ? "/tr" : "") + enPath,
-        }))
-      : [];
+      ? ["en", "tr", "ar", "x-default"]
+      : enPath === "/contact" ||
+          enPath === "/" ||
+          enPath === "/accommodations" ||
+          enPath.startsWith("/accommodations/")
+        ? ["en", "ar", "x-default"]
+        : [];
+  const alternate = languages.map((hrefLang) => ({
+    rel: "alternate",
+    hrefLang,
+    href:
+      origin +
+      (hrefLang === "ar" || hrefLang === "tr"
+        ? "/" + hrefLang + (enPath === "/" ? "" : enPath)
+        : enPath),
+  }));
   const photo = image || origin + hero.url;
   const graph: Record<string, unknown>[] = [
     {
@@ -41,7 +52,7 @@ export function publicHead({
       url,
       name: title,
       description,
-      inLanguage: tr ? "tr" : "en",
+      inLanguage: lang,
       isPartOf: { "@id": origin + "/#website" },
       ...(entity ? { mainEntity: entity } : {}),
     },
@@ -108,12 +119,17 @@ export function contentHead(path: string, data: Parameters<typeof indexableConte
     index: indexableContent(data),
     type: path.endsWith("/about-us")
       ? "AboutPage"
-      : path === "/contact"
+      : path.endsWith("/contact")
         ? "ContactPage"
         : "WebPage",
-    title: /edmovinn/i.test(title)
+    title: /edmovinn|إدموف/i.test(title)
       ? title
-      : title + (path.startsWith("/tr/") ? " | Edmovinn" : " | Edmovinn Student Housing"),
+      : title +
+        (path.startsWith("/ar/")
+          ? " | إدموف إن"
+          : path.startsWith("/tr/")
+            ? " | Edmovinn"
+            : " | Edmovinn Student Housing"),
     description:
       data?.seo_description ||
       "Learn about Edmovinn student housing in Istanbul and how to request a room.",
@@ -122,9 +138,9 @@ export function contentHead(path: string, data: Parameters<typeof indexableConte
 export function area(p: PublicProperty) {
   return p.district && p.district !== p.city ? p.district + ", " + p.city : p.city;
 }
-export function residenceHead(p: PublicProperty | undefined) {
+export function residenceHead(p: PublicProperty | undefined, arabic = false) {
   if (!p) return { links: [], meta: [{ name: "robots", content: "noindex, follow" }] };
-  const path = "/accommodations/" + p.slug;
+  const path = (arabic ? "/ar" : "") + "/accommodations/" + p.slug;
   const gender = p.gender === "Male" ? "Men’s " : p.gender === "Female" ? "Women’s " : "";
   const title =
     p.seo_title && p.seo_title !== p.name
@@ -141,8 +157,13 @@ export function residenceHead(p: PublicProperty | undefined) {
   const image = publicAsset(p.image);
   return publicHead({
     path,
-    title,
-    description,
+    title: arabic && !/[ء-ي]/.test(title) ? p.name + " | سكن طلابي في " + area(p) : title,
+    description:
+      arabic && !/[ء-ي]/.test(description)
+        ? "تعرّف على غرف " +
+          p.name +
+          " والمرافق وأسعار العقود ومبالغ التأمين. اختر غرفتك وتاريخ الوصول وأرسل طلب حجزك إلى إدارة السكن."
+        : description,
     image,
     entity: {
       "@type": "Place",
@@ -157,8 +178,8 @@ export function residenceHead(p: PublicProperty | undefined) {
       },
     },
     crumbs: [
-      ["Home", "/"],
-      ["Accommodations", "/accommodations"],
+      arabic ? ["الرئيسية", "/ar"] : ["Home", "/"],
+      arabic ? ["المساكن", "/ar/accommodations"] : ["Accommodations", "/accommodations"],
       [p.name, path],
     ],
   });

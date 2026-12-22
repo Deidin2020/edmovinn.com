@@ -1,3 +1,4 @@
+import { inventoryText } from "@/lib/localization";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { Eye, EyeOff, ArrowRight, X, ChevronDown } from "lucide-react";
 import { getCountries, getCountryCallingCode, type CountryCode } from "libphonenumber-js";
@@ -42,13 +43,13 @@ function SelectedRoom({ intent }: { intent: RoomIntent }) {
   const money = (amount: number) => formatMoney(amount, room.currency);
   return (
     <div className="auth-selected-room" data-room-id={room.id}>
-      <SiteImage src={publicAsset(room.image)} alt={room.name} />
+      <SiteImage src={publicAsset(room.image)} alt={inventoryText(language, room.name)} />
       <div>
         <span>{room.property_name}</span>
-        <strong>{room.name}</strong>
+        <strong>{inventoryText(language, room.name)}</strong>
         <p>
           {room.price !== null ? money(room.price) : t("details.notProvided")} ·{" "}
-          {room.reservation_type} · {t("details.deposit")}{" "}
+          {inventoryText(language, room.reservation_type)} · {t("details.deposit")}{" "}
           {room.deposit !== null ? money(room.deposit) : t("details.notProvided")}
         </p>
       </div>
@@ -262,10 +263,15 @@ export function AuthForm({
           <select
             aria-label={t("common.language")}
             value={language}
-            onChange={(event) => setLanguage(event.target.value === "tr" ? "tr" : "en")}
+            onChange={(event) =>
+              setLanguage(
+                event.target.value === "ar" ? "ar" : event.target.value === "tr" ? "tr" : "en",
+              )
+            }
           >
             <option value="en">EN</option>
             <option value="tr">TR</option>
+            <option value="ar">عربي</option>
           </select>
           <ChevronDown size={14} />
         </label>
