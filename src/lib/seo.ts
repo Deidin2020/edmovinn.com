@@ -11,6 +11,7 @@ export function indexableContent(
 ) {
   return (
     !!page?.published &&
+    !/\bEdmovy\b/i.test(page.seo_description) &&
     !/\b(demo|placeholder)\b/i.test([page.title, page.seo_title, page.seo_description].join(" "))
   );
 }

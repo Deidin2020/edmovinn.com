@@ -39,8 +39,8 @@
     "account": "Account"
   },
   "hero": {
-    "title": "Find Your Student Home in Turkey",
-    "description": "Discover student accommodation, compare options, and find the right place to live near your university."
+    "title": "Find Student Housing in Istanbul",
+    "description": "Compare room types, contract prices and deposits. Choose your check-in date and send a request to the residence."
   },
   "search": {
     "district": "District",
@@ -572,7 +572,7 @@
     "bookingNotFoundText": "This booking is not available in your student account."
   },
   "universities": {
-    "title": "Find Accommodation Near Your University",
+    "title": "Student Housing by University",
     "subtitle": "Choose your university to explore residences listed for it.",
     "searchPlaceholder": "Search your university",
     "campus": "Campus",

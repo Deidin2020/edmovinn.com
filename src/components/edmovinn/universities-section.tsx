@@ -4,12 +4,9 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, GraduationCap, MapPin, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/lib/localization";
-import {
-  featuredUniversities,
-  searchUniversities,
-  universities,
-  type University,
-} from "@/lib/universities";
+import { universities, type University } from "@/lib/universities";
+import { useQuery } from "@tanstack/react-query";
+import { catalogQuery } from "@/lib/public-catalog";
 import { websiteUniversities } from "@/lib/website-settings";
 
 function UniversityLogo({ name, image }: { name: string; image?: string | undefined }) {
@@ -49,7 +46,7 @@ function UniversityCard({
         {t("search.cities.istanbul")}
       </p>
       <Button variant="brandOutline" asChild>
-        <Link to="/accommodations" search={{ city: "istanbul", university: university.name }}>
+        <Link to="/accommodations" search={{ university: university.name }}>
           {t("universities.explore")}
           <ArrowRight />
         </Link>
@@ -58,55 +55,18 @@ function UniversityCard({
   );
 }
 export function UniversitiesSection() {
-  const { t, settings } = useLanguage();
+  const { t, settings, language, currency } = useLanguage();
+  const { data } = useQuery(catalogQuery({}, language, currency, true));
   const [query, setQuery] = useState("");
-  const [all, setAll] = useState(false);
-  const custom = websiteUniversities(settings["university_items"]);
-  if (custom) {
-    const matches = custom.filter((item) =>
-      item.name.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()),
-    );
-    return (
-      <section
-        id="universities"
-        className="page-container universities-section"
-        aria-labelledby="universities-title"
-      >
-        <div className="center-heading">
-          <h2 id="universities-title">{t("universities.title")}</h2>
-          <span className="heading-accent" />
-          <p>{t("universities.subtitle")}</p>
-        </div>
-        <div className="universities-search">
-          <Search size={17} />
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={t("universities.searchPlaceholder")}
-            aria-label={t("universities.searchPlaceholder")}
-          />
-        </div>
-        {matches.length ? (
-          <div className="universities-grid">
-            {matches.map((u, index) => (
-              <UniversityCard
-                key={`${u.name}-${index}`}
-                image={u.image}
-                university={
-                  universities.find((existing) => existing.name === u.name) ??
-                  ({ name: u.name, city: "istanbul", campuses: [] } as University)
-                }
-              />
-            ))}
-          </div>
-        ) : (
-          <p className="universities-empty">{t("universities.noMatch")}</p>
-        )}
-      </section>
-    );
-  }
-  const list = query.trim() ? searchUniversities(query) : all ? universities : featuredUniversities;
+  const allowed = data?.facets["university_name"] ?? [];
+  const configured = websiteUniversities(settings["university_items"]);
+  const custom = configured
+    ? configured.filter((u) => allowed.includes(u.name))
+    : allowed.map((name) => ({ name, image: "" }));
+  if (!custom.length) return null;
+  const matches = custom.filter((item) =>
+    item.name.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()),
+  );
   return (
     <section
       id="universities"
@@ -128,22 +88,21 @@ export function UniversitiesSection() {
           aria-label={t("universities.searchPlaceholder")}
         />
       </div>
-      {list.length ? (
+      {matches.length ? (
         <div className="universities-grid">
-          {list.map((u) => (
-            <UniversityCard key={u.name} university={u} />
+          {matches.map((u, index) => (
+            <UniversityCard
+              key={`${u.name}-${index}`}
+              image={u.image}
+              university={
+                universities.find((existing) => existing.name === u.name) ??
+                ({ name: u.name, city: "istanbul", campuses: [] } as University)
+              }
+            />
           ))}
         </div>
       ) : (
         <p className="universities-empty">{t("universities.noMatch")}</p>
-      )}
-      {!query.trim() && (
-        <div className="universities-more">
-          <Button variant="link" onClick={() => setAll((v) => !v)}>
-            {t(all ? "universities.showFewer" : "universities.viewAll")}
-            <ArrowRight />
-          </Button>
-        </div>
       )}
     </section>
   );

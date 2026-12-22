@@ -39,8 +39,8 @@
     "account": "Hesabım"
   },
   "hero": {
-    "title": "Türkiye’de Öğrenci Yurdunuzu Bulun",
-    "description": "Öğrenci konaklama seçeneklerini keşfedin, karşılaştırın ve üniversitenize yakın, size uygun bir yaşam alanı bulun."
+    "title": "İstanbul’da Öğrenci Yurdu Bulun",
+    "description": "Oda türlerini, sözleşme ücretlerini ve depozitoları karşılaştırın. Giriş tarihinizi seçip yurda başvuru gönderin."
   },
   "search": {
     "district": "İlçe",
@@ -572,7 +572,7 @@
     "bookingNotFoundText": "Bu rezervasyon öğrenci hesabınızda mevcut değil."
   },
   "universities": {
-    "title": "Üniversitene Yakın Konaklama Bul",
+    "title": "Üniversiteye Göre Öğrenci Yurtları",
     "subtitle": "Üniversiteniz için listelenen yurtları keşfetmek üzere üniversitenizi seçin.",
     "searchPlaceholder": "Üniversiteni ara",
     "campus": "Kampüs",
