@@ -12,7 +12,7 @@ import {
   WhyChooseEdmovinn,
 } from "@/components/edmovinn/homepage";
 import { getWebsiteSeo } from "@/lib/website-seo.functions";
-import { canonical } from "@/lib/seo";
+import { publicHead } from "@/lib/public-head";
 import { catalogQuery } from "@/lib/public-catalog";
 import { DEFAULT_DISPLAY_CURRENCY } from "@/lib/display-money";
 export const Route = createFileRoute("/")({
@@ -26,36 +26,15 @@ export const Route = createFileRoute("/")({
     ]);
     return seo;
   },
-  head: ({ loaderData }) => ({
-    links: canonical("/"),
-    meta: [
-      { title: loaderData?.title || "Edmovinn — Find Your Student Home in Turkey" },
-      {
-        name: "description",
-        content:
-          loaderData?.description ||
-          "Discover student accommodation in Turkey, compare housing options, and find the right place to live near your university with Edmovinn.",
-      },
-      {
-        property: "og:title",
-        content: loaderData?.title || "Edmovinn — Find Your Student Home in Turkey",
-      },
-      {
-        property: "og:description",
-        content:
-          loaderData?.description ||
-          "Discover student accommodation and find your place near your university in Turkey.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      ...(loaderData?.image
-        ? [
-            { property: "og:image", content: loaderData.image },
-            { name: "twitter:image", content: loaderData.image },
-          ]
-        : []),
-    ],
-  }),
+  head: ({ loaderData }) =>
+    publicHead({
+      path: "/",
+      title: loaderData?.title || "Student Housing in Turkey | Edmovinn",
+      description:
+        loaderData?.description ||
+        "Find student accommodation in Istanbul. Compare room types, contract prices and facilities, then send a booking request to the residence.",
+      image: loaderData?.image,
+    }),
   component: Index,
 });
 

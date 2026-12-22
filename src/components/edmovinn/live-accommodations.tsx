@@ -25,6 +25,7 @@ import { type ResultsSearch, type ResultsPatch } from "@/lib/accommodation-resul
 import { AccommodationSearchBar } from "./accommodation-results";
 import { TenantFavorite } from "./tenant-favorite";
 import { HousingLabel } from "./housing-label";
+import { area } from "@/lib/public-head";
 import { saveRoomIntent } from "@/lib/auth-ui";
 
 export function RemoteState({
@@ -80,7 +81,10 @@ function PropertyCard({ property }: { property: PublicProperty }) {
     <article className="accommodation-card">
       <div className="accommodation-image">
         <Link to="/accommodations/$slug" params={{ slug: property.slug }}>
-          <SiteImage src={publicAsset(property.image)} alt={property.name} />
+          <SiteImage
+            src={publicAsset(property.image)}
+            alt={[property.name, t("housing.residence"), area(property)].join(" · ")}
+          />
         </Link>
         <span className="card-gender">
           <LiveGender value={property.gender} />
@@ -95,7 +99,7 @@ function PropertyCard({ property }: { property: PublicProperty }) {
         </h3>
         <p className="accommodation-location">
           <MapPin size={14} />
-          {[property.district, property.city].filter(Boolean).join(", ")}
+          {area(property)}
         </p>
         <div className="live-card-prices">
           {property.price_summaries?.length ? (
@@ -158,7 +162,7 @@ export function LiveAccommodationResults({
         <AccommodationSearchBar search={search} update={update} />
         <div className="live-results-heading">
           <div>
-            <h1>{t("header.accommodations")}</h1>
+            <h1>{t("housing.directory")}</h1>
             {page && (
               <p aria-live="polite">
                 {page.total_records} {t("live.residencesFound")}
@@ -226,6 +230,7 @@ export function LiveAccommodationResults({
           />
         ) : (
           <div className="accommodation-grid live-results-grid">
+            <h2 className="sr-only">{t("header.accommodations")}</h2>
             {query.data.accommodations.map((property) => (
               <PropertyCard key={property.id} property={property} />
             ))}
@@ -279,7 +284,12 @@ function Gallery({ photos, title }: { photos: PublicProperty["media"]; title: st
             }}
             aria-label={`${t("details.photos")} ${index + 1}`}
           >
-            <SiteImage src={publicAsset(photo.url)} alt={photo.caption || title} />
+            <SiteImage
+              src={publicAsset(photo.url)}
+              alt={[title, photo.caption, t("housing.photo") + " " + (index + 1)]
+                .filter(Boolean)
+                .join(" · ")}
+            />
           </button>
         ))}
       </div>
@@ -318,7 +328,9 @@ function Gallery({ photos, title }: { photos: PublicProperty["media"]; title: st
           <div className="residence-lightbox-image">
             <SiteImage
               src={publicAsset(photos[active]?.url)}
-              alt={photos[active]?.caption || title}
+              alt={[title, photos[active]?.caption, t("housing.photo") + " " + (active + 1)]
+                .filter(Boolean)
+                .join(" · ")}
             />
           </div>
           <div className="residence-lightbox-controls">
@@ -486,15 +498,21 @@ export function LiveResidence({ slug }: { slug: string }) {
       <div className="residence-overview">
         <div className="residence-overview-copy">
           <div className="residence-title-row">
-            <h1>{property.name}</h1>
+            <h1>
+              {property.name} · {t("housing.residence")} · {area(property)}
+            </h1>
             <TenantFavorite kind="property" id={property.id} />
           </div>
           <p className="residence-address">
             <MapPin />
-            {[property.address, property.district, property.city].filter(Boolean).join(", ")}
+            {property.address || area(property)}
           </p>
           <LiveGender value={property.gender} />
           <p className="live-copy">{property.description}</p>
+          <p className="live-copy">{t("housing.intro")}</p>
+          <a className="underline" href="#residence-rooms">
+            {t("housing.compare")}
+          </a>
         </div>
         <Gallery photos={property.media} title={property.name} />
       </div>
@@ -583,6 +601,7 @@ export function LiveResidence({ slug }: { slug: string }) {
           ) : (
             <p>{t("live.chooseRoom")}</p>
           )}
+          <a href="/contact">{t("housing.contact")}</a>
           {property.phone && <a href={`tel:${property.phone}`}>{property.phone}</a>}
           {property.email && <a href={`mailto:${property.email}`}>{property.email}</a>}
         </aside>

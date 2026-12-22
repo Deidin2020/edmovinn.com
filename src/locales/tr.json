@@ -1,4 +1,13 @@
 {
+  "housing": {
+    "directory": "İstanbul’da öğrenci konaklaması",
+    "residence": "Öğrenci yurdu",
+    "intro": "Oda türlerini, depozitoları ve sözleşme sürelerini karşılaştırın. Başvuruda giriş tarihinizi seçin. Bitiş tarihini yurt yönetimi onaylar.",
+    "compare": "Odaları karşılaştırın",
+    "explore": "İstanbul’daki öğrenci yurtlarını inceleyin",
+    "contact": "Konaklama hakkında bize ulaşın",
+    "photo": "Fotoğraf"
+  },
   "common": {
     "brand": "edmovinn",
     "language": "Dil",

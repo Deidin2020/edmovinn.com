@@ -32,6 +32,11 @@ export function ManagedContent({ slug }: { slug: ContentPageName }) {
           <header>
             <h1>{page.title}</h1>
             <p className="live-copy">{page.body}</p>
+            {(slug === "about" || slug === "contact") && (
+              <a className="underline" href="/accommodations">
+                {t("housing.explore")}
+              </a>
+            )}
           </header>
           {page.sections.map((section, index) => {
             const src = contentImage(section.image),

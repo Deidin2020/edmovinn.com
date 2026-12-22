@@ -1,0 +1,138 @@
+import { origin, canonical, indexableContent } from "./seo";
+import hero from "@/assets/student-istanbul.png.asset.json";
+import { publicAsset, type PublicProperty } from "./public-catalog";
+
+type Page = {
+  path: string;
+  title: string;
+  description: string;
+  image?: string | null | undefined;
+  index?: boolean;
+  type?: string;
+  entity?: Record<string, unknown>;
+  crumbs?: string[][];
+};
+export function publicHead({
+  path,
+  title,
+  description,
+  image,
+  index = true,
+  type = "WebPage",
+  entity,
+  crumbs,
+}: Page) {
+  const url = origin + path;
+  const photo = image || origin + hero.url;
+  const graph: Record<string, unknown>[] = [
+    {
+      "@type": type,
+      "@id": url + "#page",
+      url,
+      name: title,
+      description,
+      inLanguage: "en",
+      isPartOf: { "@id": origin + "/#website" },
+      ...(entity ? { mainEntity: entity } : {}),
+    },
+    {
+      "@type": "WebSite",
+      "@id": origin + "/#website",
+      name: "Edmovinn",
+      url: origin + "/",
+      publisher: { "@id": origin + "/#organization" },
+    },
+    {
+      "@type": "Organization",
+      "@id": origin + "/#organization",
+      name: "Edmovinn",
+      url: origin + "/",
+    },
+  ];
+  if (crumbs)
+    graph.push({
+      "@type": "BreadcrumbList",
+      itemListElement: crumbs.map(([name, href], i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name,
+        item: origin + href,
+      })),
+    });
+  return {
+    links: index ? canonical(path) : [],
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "Edmovinn" },
+      { property: "og:url", content: url },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:image", content: photo },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
+      { name: "twitter:image", content: photo },
+      ...(index
+        ? [{ "script:ld+json": { "@context": "https://schema.org", "@graph": graph } }]
+        : [{ name: "robots", content: "noindex, follow" }]),
+    ],
+  };
+}
+export function contentHead(path: string, data: Parameters<typeof indexableContent>[0]) {
+  const title = data?.seo_title || data?.title || "Edmovinn";
+  return publicHead({
+    path,
+    index: indexableContent(data),
+    type: path === "/about-us" ? "AboutPage" : path === "/contact" ? "ContactPage" : "WebPage",
+    title: /edmovinn/i.test(title) ? title : title + " | Edmovinn Student Housing",
+    description:
+      data?.seo_description ||
+      "Learn about Edmovinn student housing in Istanbul and how to request a room.",
+  });
+}
+export function area(p: PublicProperty) {
+  return p.district && p.district !== p.city ? p.district + ", " + p.city : p.city;
+}
+export function residenceHead(p: PublicProperty | undefined) {
+  if (!p) return { links: [], meta: [{ name: "robots", content: "noindex, follow" }] };
+  const path = "/accommodations/" + p.slug;
+  const gender = p.gender === "Male" ? "Men’s " : p.gender === "Female" ? "Women’s " : "";
+  const title =
+    p.seo_title && p.seo_title !== p.name
+      ? p.seo_title
+      : gender + "Student Residence in " + area(p) + " | " + p.name;
+  const description =
+    p.seo_description && p.seo_description !== "Movinn"
+      ? p.seo_description
+      : "Explore rooms at " +
+        p.name +
+        " in " +
+        area(p) +
+        ". Compare contract prices, deposits and facilities, then choose a room and request your stay.";
+  const image = publicAsset(p.image);
+  return publicHead({
+    path,
+    title,
+    description,
+    image,
+    entity: {
+      "@type": "Place",
+      name: p.name,
+      url: origin + path,
+      ...(image ? { image } : {}),
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: p.address,
+        addressLocality: p.city,
+        addressCountry: p.country,
+      },
+    },
+    crumbs: [
+      ["Home", "/"],
+      ["Accommodations", "/accommodations"],
+      [p.name, path],
+    ],
+  });
+}

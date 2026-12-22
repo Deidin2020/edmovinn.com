@@ -1,4 +1,13 @@
 {
+  "housing": {
+    "directory": "Student accommodation in Istanbul",
+    "residence": "Student residence",
+    "intro": "Compare room types, deposits and contract periods below. Choose a check-in date when you request a room. The residence confirms the end date.",
+    "compare": "Compare rooms",
+    "explore": "Explore student housing in Istanbul",
+    "contact": "Questions about your stay? Contact us",
+    "photo": "Photo"
+  },
   "common": {
     "brand": "edmovinn",
     "language": "Language",

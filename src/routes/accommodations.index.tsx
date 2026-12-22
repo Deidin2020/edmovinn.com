@@ -4,7 +4,7 @@ import { LiveAccommodationResults } from "@/components/edmovinn/live-accommodati
 import { LanguageProvider } from "@/lib/localization";
 import { validateResultsSearch, type ResultsPatch } from "@/lib/accommodation-results";
 
-import { canonical } from "@/lib/seo";
+import { publicHead } from "@/lib/public-head";
 import { catalogQuery } from "@/lib/public-catalog";
 import { DEFAULT_DISPLAY_CURRENCY } from "@/lib/display-money";
 export const Route = createFileRoute("/accommodations/")({
@@ -18,28 +18,15 @@ export const Route = createFileRoute("/accommodations/")({
     });
     return data.accommodations.length > 0;
   },
-  head: ({ loaderData, match }) => ({
-    links: loaderData && !Object.keys(match.search).length ? canonical("/accommodations") : [],
-    meta: [
-      { title: "Student Accommodation Search in Istanbul | Edmovinn" },
-      {
-        name: "description",
-        content:
-          "Explore Edmovinn student housing in Istanbul. Filter by housing gender, room type, monthly USD budget and facilities, then compare matching room options.",
-      },
-      { property: "og:title", content: "Student Accommodation Search in Istanbul | Edmovinn" },
-      {
-        property: "og:description",
-        content:
-          "Compare student accommodation, matching rooms and monthly prices in Istanbul with Edmovinn.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      ...(!loaderData || Object.keys(match.search).length
-        ? [{ name: "robots", content: "noindex, follow" }]
-        : []),
-    ],
-  }),
+  head: ({ loaderData, match }) =>
+    publicHead({
+      path: "/accommodations",
+      type: "CollectionPage",
+      index: !!loaderData && !Object.keys(match.search).length,
+      title: "Student Accommodation in Istanbul | Edmovinn",
+      description:
+        "Explore student residences in Istanbul. Filter by district, university and room type, then compare facilities and contract prices.",
+    }),
   component: ResultsRoute,
 });
 function ResultsRoute() {

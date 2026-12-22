@@ -421,7 +421,7 @@ export function QuickBenefits() {
         <div className="quick-benefit" key={key}>
           <Icon size={31} strokeWidth={1.7} />
           <div>
-            <h3>{t(`quickBenefits.${key}.title`)}</h3>
+            <h2>{t(`quickBenefits.${key}.title`)}</h2>
             <p>{t(`quickBenefits.${key}.description`)}</p>
           </div>
         </div>
@@ -531,7 +531,7 @@ export function Footer() {
     {
       title: "footer.explore",
       links: [
-        { key: "header.accommodations", href: "#accommodations" },
+        { key: "header.accommodations", href: "accommodations" },
         { key: "header.universities", href: "#universities" },
         { key: "header.howItWorks", href: "#how-it-works" },
       ],
@@ -613,7 +613,7 @@ export function Footer() {
           </div>
           {groups.map((group) => (
             <div className="footer-group" key={group.title}>
-              <h3>{t(group.title)}</h3>
+              <h2>{t(group.title)}</h2>
               {group.links.map((link) =>
                 "page" in link && typeof link.page === "string" ? (
                   <Button key={link.key} variant="link" asChild>

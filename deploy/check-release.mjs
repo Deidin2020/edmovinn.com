@@ -87,6 +87,13 @@ for (const path of paths.slice(0, 25)) {
     [...body.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map((m) => m[1]),
     ["https://edmovinn.com" + path],
   );
+  assert.equal((body.match(/<h1[ >]/g) || []).length, 1, path);
+  assert(body.includes('property="og:url" content="https://edmovinn.com' + path + '"'), path);
+  assert.match(body, /<meta property="og:image" content="https:/);
+  assert.match(body, /<meta name="twitter:description" content="[^"]+"/);
+  const schema = body.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert(schema, path);
+  assert.equal(JSON.parse(schema[1])["@graph"][0].url, "https://edmovinn.com" + path);
   assert.doesNotMatch(body, /<meta name="robots"[^>]*noindex/);
   assert.doesNotMatch(r.headers.get("x-robots-tag") || "", /noindex/);
   if (residence && (path === "/" || path === "/accommodations"))

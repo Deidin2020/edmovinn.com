@@ -475,7 +475,7 @@ input {
   color: var(--primary);
   flex-shrink: 0;
 }
-.quick-benefit h3 {
+.quick-benefit h2 {
   font-weight: 750;
   font-size: 12px;
   line-height: 1.4;
@@ -651,7 +651,7 @@ h2 {
   margin-top: 12px;
   line-height: 1.7;
 }
-.footer-group h3 {
+.footer-group h2 {
   font-size: 12px;
   font-weight: 700;
   margin-bottom: 12px;
@@ -1075,7 +1075,7 @@ h2 {
     width: 25px;
     height: 25px;
   }
-  .quick-benefit h3 {
+  .quick-benefit h2 {
     font-size: 11px;
   }
   .quick-benefit p {
@@ -1171,7 +1171,7 @@ h2 {
   .footer-logo {
     width: 110px;
   }
-  .footer-group h3 {
+  .footer-group h2 {
     font-size: 13px;
     margin-bottom: 7px;
   }
