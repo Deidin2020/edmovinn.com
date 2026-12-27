@@ -1,5 +1,35 @@
 {
   "guides": {
+    "istanbul-student-housing-prices": [
+      "İstanbul erkek öğrenci yurdu fiyatları 2027",
+      "İstanbul’da erkek öğrenci yurdu için aylık bütçenizi ve girişte gereken tutarı iki örnekle hesaplayın. Ücrete hangi hizmetlerin dahil olduğunu öğrenin.",
+      "Ücret kişi başına mı, oda başına mı?",
+      "Fotoğrafta dört yatak görmeniz ücreti dörde bölebileceğiniz anlamına gelmez. Bir öğrenci için tam aylık bedeli sözleşmedeki para birimiyle sorun. Elektrik, ısınma ve internetin dahil olup olmadığını yazın.",
+      "İlk gün ne kadar gerekir?",
+      "Aylık ücret 375 dolar, depozito 750 dolar ise ikisi aynı gün ödendiğinde 1.125 dolar gerekir. Aylık 600 dolar ve 1.200 dolar depozito istenen ikinci örnekte toplam 1.800 dolardır. İlk ödeme farkı 675 dolar, aylık fark ise 225 dolardır. Bu örnekler 2027 için kesinleşmiş fiyatlar değildir.",
+      "Hangi giderler farkı azaltır?",
+      "Her teklif için ulaşım, çamaşır ve ücrete dahil olmayan öğünleri hesaplayın. İlk yurtta bu giderler ayda 150 dolar daha fazlaysa tasarruf 75 dolara iner. Tarihli bir teklif ve yazılı depozito iade koşulları isteyin."
+    ],
+    "student-room-types": [
+      "İstanbul’da tek kişilik ve paylaşımlı öğrenci odaları",
+      "Tek, iki ve dört kişilik yurt odalarını çalışma düzeni, depolama alanı, mahremiyet ve kişi başına ücret açısından karşılaştırın.",
+      "Tek kişilik oda kimler için uygun?",
+      "Sabah erkenden staja gidiyor ya da akşam çevrim içi derse katılıyorsanız ışığı ve ses düzeyini kendiniz ayarlamak önemli olabilir. Yan odadan ses gelip gelmediğini ve banyonun ortak olup olmadığını sorun.",
+      "İki kişilik odada saatleriniz uyuşur mu?",
+      "Oda arkadaşınız saat onda uyurken siz gece yarısına kadar çalışıyorsanız ayrı okuma lambaları işinize yarar. Etüt salonunun kapanış saatini, oda arkadaşının nasıl belirlendiğini ve oda değişikliğinin ücretli olup olmadığını öğrenin.",
+      "Dört kişilik odada nelere bakmalı?",
+      "Dolapları ve çalışma alanını gösteren bir fotoğraf isteyin. Aynı anda kullanılabilen sandalye ve prizleri sayın. Dört öğrenciye iki masa düşüyorsa sınav haftasında nerede çalışabilirsiniz? Teklifleri karşılaştırırken kişi başına ücreti ve depozitoyu teyit edin."
+    ],
+    "book-before-arrival": [
+      "Türkiye’ye gelmeden öğrenci yurdu rezervasyonu",
+      "Yurt dışından İstanbul’da oda başvurusu yaparken giriş tarihini seçin, onay durumunu takip edin ve geç varış için anahtar teslimini planlayın.",
+      "Başvurmadan önce",
+      "Yurdun adını, oda tipini ve teklif dönemini kaydedin. Uçağınız saat 23.00’te inerse yurda gece yarısından sonra ulaşabilirsiniz. Hangi giriş tarihini seçmeniz gerektiğini ve sizi kimin karşılayacağını sorun.",
+      "Başvurudan sonra ne olur?",
+      "Başvuruyu göndermek yatağınızın kesinleştiği anlamına gelmez. Yurt yönetimi başvuruyu inceleyip çıkış tarihini belirler. Durumu ve son teklifteki para birimini, depozitoyu, ödeme günlerini ve iptal şartlarını kontrol edin. Durum belirsizse tekrar başvurmadan önce başvuru numaranızla bilgi alın.",
+      "Yurda gönderebileceğiniz mesaj",
+      "“İstanbul’a … tarihinde geleceğim. Saat … civarında yurtta olmayı planlıyorum. … numaralı rezervasyonum görüştüğümüz oda için onaylandı mı? Hangi girişi kullanmalıyım? Mesai dışında kimi arayabilirim? Anahtar teslimi için hangi belgeler gerekiyor?” Yanıtı ve adresi çevrim dışı erişim için kaydedin."
+    ],
     "campusTitle": "Altınbaş Üniversitesi için yurt rehberi",
     "label": "Yurt rehberleri",
     "campus": "Altınbaş Üniversitesi yerleşke adresleri",
@@ -17,7 +47,7 @@
       "Altınbaş Üniversitesi öğrencileri için yurt seçimi",
       "Mahmutbey veya Bakırköy’de derse girecek Altınbaş öğrencileri için kampüs adresi, haftalık ulaşım ve yurt seçeneklerini karşılaştırma rehberi.",
       "Dersleriniz hangi yerleşkede?",
-      "Mahmutbey Teknoloji Yerleşkesi Bağcılar’da, Dilmenler Caddesi üzerinde. Bakırköy Sağlık Yerleşkesi ise farklı bir adreste. Oda aramadan önce bölümünüzün ders programını aşağıdaki resmî yerleşke listesiyle karşılaştırın. Uygulama dersiniz başka bir binadaysa o adresi de ekleyin.",
+      "Rota ararken bina adresini kullanın. Mahmutbey Teknoloji Yerleşkesi Dilmenler Caddesi 26, Gayrettepe Sosyal Bilimler Yerleşkesi Büyükdere Caddesi 147, Bakırköy Sağlık Yerleşkesi ise İncirli Caddesi 11 adresinde. Ders ve laboratuvar programınızı aşağıdaki resmî listeyle karşılaştırın.",
       "Haftalık yol süresini karşılaştırın",
       "Her adres için ilk durağa yürüyüşü, aktarmaları ve son duraktan dersliğe gidişi hesaba katın. En geç biten dersinizden sonra dönüş yoluna bakın. Gidiş dönüş süresini o yerleşkede dersiniz olan gün sayısıyla çarpın. Haftada üç sabah kullandığınız güzergâh seçiminizi değiştirebilir.",
       "Üniversite filtresi neyi gösteriyor?",
@@ -29,7 +59,7 @@
       "Aynı tarihleri esas alın",
       "Geliş tarihinizi ve son sınav gününüzü yazın. İki teklifin de kesin çıkış tarihini sorun. Dönemlik sözleşme ihtiyacınız olan tüm geceleri kapsamayabilir. Ek geceleri hesaba katın ve eksik ay için tam ücret alınıp alınmadığını öğrenin.",
       "Toplam gider ile ilk ödemeyi ayırın",
-      "Dört aylık konaklamada sabit aylık ücreti dörtle çarpıp zorunlu ve iadesiz giderleri ekleyin. Aynı tarihler için dönem ücretini ve ek masrafları toplayarak karşılaştırın. İade edilebilir depozitoyu ayrı yazın. Daha sonra geri alsanız bile giriş gününde bu tutara ihtiyacınız olabilir.",
+      "Örneğin aynı para birimiyle aylık 400 üzerinden dört tam ay ve iadesiz 50 kayıt ücreti toplam 1.650 tutar. Aynı tarihler için masraflar dahil 1.600 olan dönemlik teklif 50 daha ucuzdur. İade edilebilir depozitoyu giriş günü bütçenize ayrı yazın.",
       "Teklifin ayrıntılarını saklayın",
       "Oda adı, kişi sayısı, sözleşmenin para birimi, ödeme tarihleri ve iptal şartlarını kaydedin. Aynı odanın iki teklifinde farklı ödeme dönemleri olabilir. Para göndermeden önce seçtiğiniz dönemi yurt yönetimiyle teyit edin."
     ]

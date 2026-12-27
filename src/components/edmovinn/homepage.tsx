@@ -49,7 +49,7 @@ import {
 } from "@/lib/accommodation-search";
 import { DistrictSelect } from "./district-select";
 import logo from "@/assets/edmovinn-logo.png.asset.json";
-import { guides } from "@/lib/guides";
+import { footerGuides } from "@/lib/guides";
 import hero from "@/assets/student-istanbul.png.asset.json";
 import { FeaturedLiveAccommodations } from "./live-accommodations";
 import { Link, useNavigate } from "@tanstack/react-router";
@@ -581,7 +581,7 @@ export function Footer() {
     },
     {
       title: "guides.label",
-      links: guides.map((slug) => ({
+      links: footerGuides.map((slug) => ({
         key: "guides." + slug + ".0",
         page: (language === "en" ? "" : "/" + language) + "/guides/" + slug,
       })),

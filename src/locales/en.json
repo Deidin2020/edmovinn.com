@@ -1,5 +1,35 @@
 {
   "guides": {
+    "istanbul-student-housing-prices": [
+      "Istanbul student housing prices for 2027",
+      "Estimate your first payment and monthly budget for a men’s student residence in Istanbul. Compare two examples and check what the room rate covers.",
+      "Is the rate per bed or per room?",
+      "A photo of four beds tells you how many people might share a room. It tells you nothing about the billing unit. Ask for the rate for one student for a full month in the contract currency, including a list of utilities covered.",
+      "How much will you need on arrival?",
+      "Suppose rent is $375 and the deposit is $750. If both are due at check-in, you need $1,125. A second offer with $600 rent and a $1,200 deposit requires $1,800 up front. The difference on arrival is $675, but the monthly rent gap is $225. These are worked examples, not confirmed 2027 rates.",
+      "What could change the saving?",
+      "Add travel, laundry and meals excluded from each offer. If those costs are $150 higher each month at the first residence, the saving falls to $75. Request a dated quote and written deposit return conditions before choosing."
+    ],
+    "student-room-types": [
+      "Single, twin or shared student room in Istanbul?",
+      "Compare privacy, desks, storage and the cost per bed in Istanbul student housing. Use your study hours and morning routine to choose a room.",
+      "When is a single worth paying for?",
+      "Early placements and evening video seminars can make control of lights and calls valuable. Ask about noise from adjoining rooms and whether the bathroom is private. A single bedroom can still share facilities with the rest of the floor.",
+      "Could two people keep different hours?",
+      "Picture a roommate who sleeps at ten while you study until midnight. Check for separate reading lamps and ask when the study lounge closes. Find out how roommates are assigned and whether a room change carries a fee.",
+      "What should you check in a four-bed room?",
+      "Ask for a photo showing the storage and work area. Count the chairs and sockets people can use at once. With two desks for four students, where will you study during exams? Confirm the rent and deposit for one bed before comparing offers."
+    ],
+    "book-before-arrival": [
+      "How to book student housing in Türkiye before you travel",
+      "Request an Istanbul student room from abroad, understand when your booking is confirmed and arrange key collection if your flight lands late.",
+      "Before you submit",
+      "Save the residence name, room type and offer period. Choose the date you expect to move in. A flight landing at 11 pm could put you at the residence after midnight. Ask which date to select and who can let you in.",
+      "What happens after a request?",
+      "Submitting a request does not confirm a bed. The residence reviews it and sets the end date. Check the status and final offer, including currency, deposit, payment dates and cancellation terms. If the status is unclear, quote your request number when asking for help before submitting again.",
+      "A message for the front desk",
+      "“I arrive in Istanbul on … and expect to reach the residence at … . Is booking … confirmed for the room we discussed? Which entrance should I use, who can I call after hours and which documents do I need to collect the key?” Save the reply and address offline."
+    ],
     "label": "Student housing guides",
     "campus": "Official Altınbaş campus addresses",
     "kucukcekmece-student-housing": [
@@ -16,7 +46,7 @@
       "Housing for Altınbaş University students",
       "Compare student housing for Altınbaş University by campus. Check the journey from the residence to Mahmutbey, Bakırköy or the address on your timetable.",
       "Which campus will you attend?",
-      "The Mahmutbey Technology Campus is on Dilmenler Caddesi in Bağcılar. The Bakırköy Health Campus is a different destination. Check your department’s timetable against the official campus list below before searching for a room. If you have labs elsewhere, add the second address to your shortlist.",
+      "Use the building address in your journey planner. Mahmutbey Technology is at 26 Dilmenler Caddesi, Gayrettepe Social Sciences at 147 Büyükdere Caddesi and Bakırköy Health at 11 İncirli Caddesi. Match each seminar and lab to the official campus list below.",
       "Test a typical week",
       "For each address, note the walk to the first stop, changes and the walk to class. Check the return journey after your latest lab. Multiply each round trip by the number of days you attend that campus. A short journey twice a week may matter less than a longer one on three mornings.",
       "Read the university filter carefully",
@@ -28,7 +58,7 @@
       "Use the same dates",
       "Start with your arrival date and last exam. Ask for the exact end date on both offers. A semester price may cover fewer nights than you need. Include any extra nights and check whether a partial month is charged in full.",
       "Compare cost and cash due separately",
-      "For a four-month stay, multiply a fixed monthly rent by four and add required non-refundable charges. Compare that with the full semester charge plus its fees for the same dates. Record a refundable deposit separately. It affects the money you need at check-in even if it is returned later.",
+      "For example, four full months at 400 each plus a non-refundable 50 registration fee cost 1,650. A semester offer of 1,600 including fees saves 50 for the same dates in the same currency. Record any refundable deposit separately when budgeting for move-in day.",
       "Keep a record of the offer",
       "Save the room name, occupancy, contract currency, payment dates and cancellation terms. Two offers for the same room can have different payment periods. Confirm the selected period with the residence before sending funds."
     ]

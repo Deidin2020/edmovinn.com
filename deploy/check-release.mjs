@@ -79,7 +79,7 @@ assert.equal(paths.length, new Set(paths).size);
 assert(paths.includes("/"));
 const residence = paths.find((p) => p.startsWith("/accommodations/"));
 if (residence) assert(paths.includes("/accommodations"));
-for (const path of paths.slice(0, 25)) {
+for (const path of new Set([...paths.slice(0, 25), ...paths.filter(p => p.includes("/guides/"))])) {
   const r = await direct(path);
   assert.equal(r.status, 200, path);
   const body = await r.text();
@@ -103,5 +103,5 @@ const filter = await direct("/accommodations?city=istanbul");
 assert.match(await filter.text(), /<meta name="robots"[^>]*noindex/);
 const signup = await direct("/auth/?tab=signup");
 assert.equal(signup.headers.get("location"), "/auth?mode=signup");
-console.log("SEO checks passed for", paths.length, "sitemap URLs (up to 25 checked directly).");
+console.log("SEO checks passed for the first 25 URLs and all guides out of", paths.length);
 console.log(`Website release smoke checks passed (${assets.size} referenced assets).`);
