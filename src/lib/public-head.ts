@@ -9,7 +9,7 @@ type Page = {
   image?: string | null | undefined;
   index?: boolean;
   type?: string;
-  entity?: Record<string, unknown>;
+  entity?: Record<string, unknown> | Record<string, unknown>[];
   crumbs?: string[][];
 };
 export function publicHead({
@@ -108,7 +108,10 @@ export function publicHead({
     ],
   };
 }
-export function contentHead(path: string, data: Parameters<typeof indexableContent>[0]) {
+type ManagedPage = NonNullable<Parameters<typeof indexableContent>[0]> & {
+  sections?: { heading: string; body: string; visible: number }[];
+};
+export function contentHead(path: string, data: ManagedPage | null | undefined) {
   if ((path === "/terms" || path === "/privacy") && !indexableContent(data)) {
     return publicHead({
       path,
@@ -121,14 +124,27 @@ export function contentHead(path: string, data: Parameters<typeof indexableConte
     });
   }
   const title = data?.seo_title || data?.title || "Edmovinn";
+  const questions =
+    path.endsWith("/faq") && indexableContent(data)
+      ? data?.sections
+          ?.filter((s) => s.visible === 1 && s.heading.trim() && s.body.trim())
+          .map((s) => ({
+            "@type": "Question",
+            name: s.heading,
+            acceptedAnswer: { "@type": "Answer", text: s.body },
+          }))
+      : undefined;
   return publicHead({
     path,
     index: indexableContent(data),
-    type: path.endsWith("/about-us")
-      ? "AboutPage"
-      : path.endsWith("/contact")
-        ? "ContactPage"
-        : "WebPage",
+    ...(questions?.length ? { entity: questions } : {}),
+    type: questions?.length
+      ? "FAQPage"
+      : path.endsWith("/about-us")
+        ? "AboutPage"
+        : path.endsWith("/contact")
+          ? "ContactPage"
+          : "WebPage",
     title: /edmovinn|إدموف/i.test(title)
       ? title
       : title +
