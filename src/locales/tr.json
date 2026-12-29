@@ -1,5 +1,35 @@
 {
   "guides": {
+    "istanbul-student-living-costs": [
+      "İstanbul’da öğrenci yaşam maliyetleri 2027",
+      "Kira, yemek ve ulaşım için aylık bütçenizi çıkarın. Faturaları ve ilk ay ödenecek ek giderleri hesaba katarak yurt ücretine bir üst sınır belirleyin.",
+      "Yurda ne kadar ayırabilirsiniz?",
+      "Örnek bir hesapta aylık 30.000 TL bütçeden yemek için 7.000, ulaşım için 2.000, telefon ve çamaşır için 1.000, beklenmedik giderler için 2.000 TL ayırın. Kira ve faturalar için 18.000 TL kalır. Bunlar 2027 piyasa fiyatları değildir. Hesabı kendi harcamalarınızla yenileyin.",
+      "Hangi oda daha ekonomik?",
+      "16.000 TL ücrete 1.500 TL fatura ve ulaşım bütçesini aşan 800 TL eklenirse toplam 18.300 TL olur. Ulaşım bütçenizi aşmayan, faturalar dahil 18.000 TL tutarındaki oda ayda 300 TL kazandırır. Ulaşım giderinin yalnızca ek kısmını hesaba katın.",
+      "İlk ay hangi ödemeler çıkar?",
+      "Depozito, nevresim ve havalimanından ulaşımı ayrı yazın. Kayıt, anahtar ve çıkış temizliği için ücret alınıp alınmadığını sorun. Ödeme tarihlerini ve iade koşullarını kaydedin. İki hafta sonra gerçek harcamalarınızı planla karşılaştırın."
+    ],
+    "residence-or-apartment": [
+      "İstanbul’da öğrenci yurdu mu, paylaşımlı ev mi?",
+      "Yurt ve ev seçeneklerini bir öğretim yılı boyunca ödeyeceğiniz tutar, ortak faturalar ve derse ulaşım açısından karşılaştırın.",
+      "Kaç aylık ödeme yapacaksınız?",
+      "Dokuz ay kalacağınızı varsayın. Aylık 15.000 TL olan dokuz aylık yurt teklifinin toplamı 135.000 TL olur. On iki aylık kira sözleşmesinde payınız ayda 12.000 TL ise faturalar hariç 144.000 TL ödersiniz. Bu örneği kendi teklif sürelerinize göre hesaplayın.",
+      "Ev arkadaşınız ayrılırsa ne olur?",
+      "Sabit faturaların nasıl paylaşılacağını önceden konuşun. 600 TL internet faturasını üç kişi yerine iki kişi paylaşırsanız payınız 200 TL’den 300 TL’ye çıkar. Yurtta da odadaki kişi sayısı değiştiğinde hizmet ücretinin değişip değişmediğini sorun.",
+      "Yerinde neleri kontrol etmelisiniz?",
+      "Ders saatinde kampüse giden yolu deneyin. Yemek, çamaşır ve sessiz çalışma alanlarına bakın. Her gün yemek yapıyorsanız mutfağı ve dolapları görün. Geç biten dersler için dönüş seferlerini ve binaya giriş saatlerini kontrol edin."
+    ],
+    "international-student-housing": [
+      "İstanbul’da öğrenci yurdu nasıl seçilir?",
+      "Yurt dışından İstanbul’a gelecek öğrenciler için ilk mesajdan oda onayına kadar yurt seçimi, kampüse ulaşım ve teklif kontrolü.",
+      "İlk mesajda ne yazmalısınız?",
+      "“Merhaba, … kampüsünde okuyacağım. … tarihinde giriş yapmak istiyorum. … kişilik odada kişi başı ücret nedir? Faturalar dahil mi?” Mesajınıza kalacağınız odanın fotoğraflarını ve bir öğrenci için yazılı fiyat teklifini istediğinizi ekleyin.",
+      "Seçenekleri nasıl azaltabilirsiniz?",
+      "Vazgeçemeyeceğiniz iki koşul belirleyin. Örneğin sabah sekizde laboratuvarda olmanız ve akşam ondan sonra ders çalışmanız gerekebilir. En yakın durağın adını ve etüt salonunun saatlerini öğrenip ders programınızla karşılaştırın.",
+      "Oda ne zaman kesinleşir?",
+      "Yurt yönetimi onay verene kadar başvuruyu takip edin. Oda adını, giriş ve çıkış tarihlerini, para birimini ve depozitoyu son teklifle karşılaştırın. Seyahat tarihiniz değişirse yeni bir onay isteyin. Açık adresi ve sizi karşılayacak kişinin adını kaydedin."
+    ],
     "istanbul-student-housing-prices": [
       "İstanbul erkek öğrenci yurdu fiyatları 2027",
       "İstanbul’da erkek öğrenci yurdu için aylık bütçenizi ve girişte gereken tutarı iki örnekle hesaplayın. Ücrete hangi hizmetlerin dahil olduğunu öğrenin.",

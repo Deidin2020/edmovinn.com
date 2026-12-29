@@ -1,5 +1,35 @@
 {
   "guides": {
+    "istanbul-student-living-costs": [
+      "Istanbul student living costs for 2027",
+      "Build a monthly budget for rent, food and travel in Istanbul. Work out how much you can spend on a room and which move-in expenses to track separately.",
+      "How much rent can you afford?",
+      "Try this exercise in Turkish lira. From a monthly budget of 30,000, set aside 7,000 for food, 2,000 for transport, 1,000 for phone and laundry and 2,000 for emergencies. That leaves 18,000 for rent and utilities. These are sample allocations, not market prices for 2027. Replace each figure with your own spending or quotes.",
+      "Which room costs less overall?",
+      "A 16,000 room with 1,500 in bills and an extra 800 in commuting costs comes to 18,300. A room at 18,000 including bills within your normal travel budget saves 300 per month. Count only the extra fare above your existing transport allowance.",
+      "What changes in the first month?",
+      "List the deposit, bedding and airport transfer separately. Ask about registration, key and final cleaning charges. Record when each payment is due and which amounts can be returned. After two weeks, check your actual spending against the plan."
+    ],
+    "residence-or-apartment": [
+      "Student residence or shared apartment in Istanbul?",
+      "Compare a full academic year of housing payments, split bills and the trip to class before choosing a residence or renting a flat with friends.",
+      "How many months will you pay for?",
+      "Suppose you need nine months of housing. A residence charging 15,000 lira per month for nine months costs 135,000. A share of rent at 12,000 per month on a twelve-month lease costs 144,000 before bills. These figures illustrate the calculation. Use the full term quoted for each option.",
+      "What if a flatmate leaves?",
+      "Ask how fixed bills will be shared during an absence. Splitting a 600 lira internet bill between two people instead of three raises your share from 200 to 300. Ask the residence whether service charges change if the number of occupants changes.",
+      "What should you check in person?",
+      "Test the trip to your lecture hall at class time. Check where you can cook, wash clothes and study quietly at night. If you cook daily, ask to see the kitchen and storage space. For late classes, check evening transport and building access."
+    ],
+    "international-student-housing": [
+      "Istanbul housing for international students",
+      "From your first enquiry abroad to a confirmed room in Istanbul, use a short Turkish message and a practical checklist to narrow down your options.",
+      "What should your first message include?",
+      "Send your campus name, arrival date and preferred room size. Ask for a written quote for one student and photos of the exact room. Try “Kişi başı ücret nedir? Faturalar dahil mi?” to ask for the rate per person and whether bills are included.",
+      "How do you shortlist residences?",
+      "Choose two essential conditions. For example, you might need to reach a lab by 8 am and study after 10 pm. Ask for the nearest stop and study room hours. Check both against your timetable before comparing prices.",
+      "When is your room confirmed?",
+      "Track the request until the residence confirms it. Match the room name, move-in and departure dates, currency and deposit to the final offer. If travel plans change, request an updated confirmation. Keep a copy of the street address and the name of your arrival contact."
+    ],
     "istanbul-student-housing-prices": [
       "Istanbul student housing prices for 2027",
       "Estimate your first payment and monthly budget for a men’s student residence in Istanbul. Compare two examples and check what the room rate covers.",

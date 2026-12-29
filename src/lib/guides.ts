@@ -8,10 +8,16 @@ export const guides = [
   "istanbul-student-housing-prices",
   "student-room-types",
   "book-before-arrival",
+  "istanbul-student-living-costs",
+  "residence-or-apartment",
+  "international-student-housing",
 ] as const;
 export const filters = [
   "?district=K%C3%BC%C3%A7%C3%BCk%C3%A7ekmece",
   "?university=Altinbas+University",
+  "",
+  "",
+  "",
   "",
   "",
   "",

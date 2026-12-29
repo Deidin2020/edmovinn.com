@@ -59,7 +59,7 @@ describe("SEO routing", () => {
       };
     });
     const xml = await (await get("/sitemap.xml"))?.text();
-    expect(xml?.match(/<loc>/g)).toHaveLength(27);
+    expect(xml?.match(/<loc>/g)).toHaveLength(36);
     expect(xml).toContain("/ar/guides/istanbul-student-housing-prices");
     expect(xml).toContain("/tr/guides/monthly-or-semester");
     expect(xml).toContain("inn-2");
