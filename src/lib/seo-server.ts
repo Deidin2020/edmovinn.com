@@ -98,6 +98,12 @@ export async function seoResponse(request: Request) {
   const www =
     u.hostname === "www.edmovinn.com" || request.headers.get("host") === "www.edmovinn.com";
   const path = u.pathname.replace(/\/+$/, "") || "/";
+  // Old relative image URLs resolve on the public catalog API, not the web app.
+  if (/^\/api\/v1\/public\/media\/[1-9][0-9]*$/.test(path))
+    return redirect("https://api.edmovinn.com" + path);
+  // A router template was once crawled as a guide. It never identified a real article.
+  if (/^\/(?:(?:ar|tr)\/)?guides\/(?:\$|%24)slug$/.test(path))
+    return new Response(null, { status: 410, headers: { "X-Robots-Tag": "noindex" } });
   const prefix = www ? origin : "";
   const room = path.match(/^\/rooms\/([a-z0-9]+(?:-[a-z0-9]+)*)$/)?.[1];
   const propertyId = u.searchParams.get("property_id");
