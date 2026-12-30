@@ -7,11 +7,11 @@ import { useLanguage } from "@/lib/localization";
 import { useBookingAccount } from "@/lib/booking-account";
 import { getMyBookings } from "@/lib/booking.functions";
 import { getResidence } from "@/lib/residences";
-import { WHATSAPP_URL } from "@/lib/contact";
+import { whatsappLink } from "@/lib/contact";
 import { WhatsAppIcon } from "../favorite-button";
 import { HousingLabel } from "../housing-label";
 export function MyBookings() {
-  const { t, money: displayMoney, settings } = useLanguage();
+  const { t, language, money: displayMoney, settings } = useLanguage();
   const account = useBookingAccount();
   const fetchBookings = useServerFn(getMyBookings);
   const bookings = useQuery({
@@ -30,7 +30,7 @@ export function MyBookings() {
         </div>
         <Button variant="brandOutline" asChild>
           <a
-            href={settings["whatsapp_url"] || WHATSAPP_URL}
+            href={whatsappLink(settings["whatsapp_url"], language, "booking")}
             target="_blank"
             rel="noopener noreferrer"
           >

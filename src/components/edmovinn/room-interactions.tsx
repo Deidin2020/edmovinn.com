@@ -12,7 +12,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/lib/localization";
 import { prepareRoomSelection, type Residence, type Room } from "@/lib/residences";
-import { WHATSAPP_URL } from "@/lib/contact";
+import { whatsappLink } from "@/lib/contact";
 import { HousingLabel } from "./housing-label";
 import { WhatsAppIcon } from "./favorite-button";
 import { useNavigate } from "@tanstack/react-router";
@@ -291,7 +291,7 @@ export function RoomBookingSidebar({
       </Button>
       <Button variant="brandOutline" className="residence-booking-action" asChild>
         <a
-          href={settings["whatsapp_url"] || WHATSAPP_URL}
+          href={whatsappLink(settings["whatsapp_url"], language, "rooms")}
           target="_blank"
           rel="noopener noreferrer"
         >

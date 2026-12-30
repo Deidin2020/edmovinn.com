@@ -17,7 +17,7 @@ import {
 } from "@/lib/auth-ui";
 import { publicAsset, roomQuery } from "@/lib/public-catalog";
 import { SiteImage } from "./live-accommodations";
-import { WHATSAPP_URL } from "@/lib/contact";
+import { whatsappLink } from "@/lib/contact";
 import logo from "@/assets/edmovinn-logo.png.asset.json";
 import { WhatsAppIcon } from "./favorite-button";
 import { Link, useHydrated, useNavigate } from "@tanstack/react-router";
@@ -469,7 +469,7 @@ export function AuthForm({
       <div className="auth-support">
         <Button variant="link" asChild>
           <a
-            href={settings["whatsapp_url"] || WHATSAPP_URL}
+            href={whatsappLink(settings["whatsapp_url"], language, "account")}
             target="_blank"
             rel="noopener noreferrer"
           >

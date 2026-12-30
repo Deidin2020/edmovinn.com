@@ -3,7 +3,7 @@ import {
   CONTACT_EMAIL as DEFAULT_EMAIL,
   CONTACT_PHONE as DEFAULT_PHONE,
   CONTACT_PHONE_DISPLAY as DEFAULT_PHONE_DISPLAY,
-  LIST_PROPERTY_URL as DEFAULT_LIST_URL,
+  whatsappLink,
   WHATSAPP_URL as DEFAULT_WHATSAPP,
 } from "@/lib/contact";
 import { useEffect, useRef, useState, type FormEvent } from "react";
@@ -79,19 +79,15 @@ function Logo({ footer = false }: { footer?: boolean }) {
   );
 }
 function useContact() {
-  const { settings } = useLanguage();
+  const { settings, language } = useLanguage();
   const whatsapp = settings["whatsapp_url"] || DEFAULT_WHATSAPP;
   return {
     CONTACT_EMAIL: settings["contact_email"] || DEFAULT_EMAIL,
     CONTACT_PHONE: settings["contact_phone"] || DEFAULT_PHONE,
     CONTACT_PHONE_DISPLAY: settings["contact_phone"] || DEFAULT_PHONE_DISPLAY,
     CONTACT_ADDRESS: settings["contact_address"] || DEFAULT_ADDRESS,
-    WHATSAPP_URL: whatsapp,
-    LIST_PROPERTY_URL:
-      settings["nav_list_property_href"] ||
-      (settings["whatsapp_url"]
-        ? `${whatsapp}${whatsapp.includes("?") ? "&" : "?"}text=${encodeURIComponent("Hello Edmovinn, I would like to list my property.")}`
-        : DEFAULT_LIST_URL),
+    WHATSAPP_URL: whatsappLink(whatsapp, language, "rooms"),
+    LIST_PROPERTY_URL: whatsappLink(settings["nav_list_property_href"] || whatsapp, language, "listing"),
   };
 }
 function LanguageSwitcher({ footer = false }: { footer?: boolean }) {
