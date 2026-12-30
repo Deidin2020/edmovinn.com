@@ -53,6 +53,7 @@ import { footerGuides } from "@/lib/guides";
 import hero from "@/assets/student-istanbul.png.asset.json";
 import { FeaturedLiveAccommodations } from "./live-accommodations";
 import { Link, useNavigate } from "@tanstack/react-router";
+import { WhatsAppContact } from "./whatsapp-contact";
 import { validateResultsSearch } from "@/lib/accommodation-results";
 import { AuthenticationModal } from "./authentication";
 import { useBookingAccount } from "@/lib/booking-account";
@@ -593,6 +594,8 @@ export function Footer() {
     },
   ];
   return (
+    <>
+    <WhatsAppContact />
     <footer className="site-footer">
       <div className="page-container">
         <div className="footer-top">
@@ -707,5 +710,6 @@ export function Footer() {
         </div>
       </div>
     </footer>
+    </>
   );
 }

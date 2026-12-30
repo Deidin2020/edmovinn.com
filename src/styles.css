@@ -5045,3 +5045,55 @@ html[dir="rtl"] body {font-family: Tahoma, Arial, sans-serif;}
 [dir="rtl"] :is(.language-switch select,.auth-language select){min-width:3.5em;}
 [dir="rtl"] .live-copy{line-height:1.9;}
 [dir="rtl"] .room-option-facts dd{unicode-bidi:isolate;}
+
+/* Direct contact stays below dialogs, drawers and the mobile navigation. */
+a.inn-wa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 16px;
+  min-height: 48px;
+  border: 2px solid white;
+  border-radius: 999px;
+  background: #08794b;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.inn-wa svg { width: 31px; height: 31px; flex: none; }
+a.inn-wa:hover { background: #05603c; color: white; }
+a.inn-wa:focus-visible { outline: 3px solid #153b73; outline-offset: 3px; }
+.inn-wa-float {
+  position: fixed;
+  inset-inline-start: 18px;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 30;
+  box-shadow: 0 3px 14px rgba(0,45,30,.24);
+}
+a.inn-wa-inline { min-height: 44px; margin-block: 12px; }
+.inn-wa-inline svg { height: 25px; width: 25px; }
+@media (max-width: 767px), (max-height: 520px) {
+  a.inn-wa-float {
+    width: 54px;
+    height: 54px;
+    padding: 0;
+    inset-inline-start: 12px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  }
+  .inn-wa-float span { display: none; }
+  .inn-wa-float svg { width: 35px; height: 35px; }
+}
+@media (max-width: 767px) {
+  /* Leave a tap target clear as the main actions pass behind the floating link. */
+  .search-submit, .residence-booking-action {
+    width: calc(100% - 42px);
+    margin-inline-start: 42px;
+  }
+  .live-form > button { justify-self: center; }
+  .site-footer .footer-bottom { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+}
+@media print { a.inn-wa { display: none; } }

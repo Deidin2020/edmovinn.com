@@ -10,6 +10,7 @@ import {
 } from "@/lib/website-content";
 import { websiteRequest } from "@/lib/student-api";
 import { RemoteState, SiteImage } from "./live-accommodations";
+import { WhatsAppContact } from "./whatsapp-contact";
 
 export function ManagedContent({ slug }: { slug: ContentPageName }) {
   const { language, t } = useLanguage();
@@ -84,7 +85,12 @@ export function ManagedContent({ slug }: { slug: ContentPageName }) {
           {slug !== "contact" && <p>{t("live.contentUnavailable")}</p>}
         </>
       )}
-      {slug === "contact" && <ResidenceContactForm />}
+      {slug === "contact" && (
+        <>
+          <WhatsAppContact inline />
+          <ResidenceContactForm />
+        </>
+      )}
     </main>
   );
 }
