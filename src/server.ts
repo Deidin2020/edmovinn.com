@@ -1,4 +1,5 @@
 import "./lib/error-capture";
+import record from "./lib/wa-record.cjs";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
@@ -51,6 +52,16 @@ function isH3SwallowedErrorBody(body: string): boolean {
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      if (new URL(request.url).pathname === "/wa-events") {
+        const headers = { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" };
+        const length = Number(request.headers.get("content-length"));
+        let status: number;
+        if (request.method !== "POST") status = 405;
+        else if (!(length > 0 && length <= 1500)) status = 413;
+        else if (request.headers.get("content-type") !== "application/json") status = 415;
+        else status = await record("edmovinn.com", request.headers.get("origin") || "", await request.text()).catch(() => 503);
+        return new Response(null, { status, headers });
+      }
       const seo = await seoResponse(request);
       if (seo) return seo;
       const handler = await getServerEntry();

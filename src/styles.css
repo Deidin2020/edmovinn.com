@@ -5067,33 +5067,74 @@ a.inn-wa {
 .inn-wa svg { width: 31px; height: 31px; flex: none; }
 a.inn-wa:hover { background: #05603c; color: white; }
 a.inn-wa:focus-visible { outline: 3px solid #153b73; outline-offset: 3px; }
-.inn-wa-float {
-  position: fixed;
-  inset-inline-start: 18px;
-  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
-  z-index: 30;
-  box-shadow: 0 3px 14px rgba(0,45,30,.24);
-}
 a.inn-wa-inline { min-height: 44px; margin-block: 12px; }
 .inn-wa-inline svg { height: 25px; width: 25px; }
-@media (max-width: 767px), (max-height: 520px) {
-  a.inn-wa-float {
-    width: 54px;
-    height: 54px;
-    padding: 0;
-    inset-inline-start: 12px;
-    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
-  }
-  .inn-wa-float span { display: none; }
-  .inn-wa-float svg { width: 35px; height: 35px; }
-}
+
 @media (max-width: 767px) {
   /* Leave a tap target clear as the main actions pass behind the floating link. */
   .search-submit, .residence-booking-action {
-    width: calc(100% - 42px);
-    margin-inline-start: 42px;
+    width: calc(100% - 46px);
+    margin-inline-end: 46px;
   }
   .live-form > button { justify-self: center; }
   .site-footer .footer-bottom { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
 }
 @media print { a.inn-wa { display: none; } }
+
+/* The floating action uses the Mdares consultant button's logical end alignment. */
+a[data-whatsapp="floating"] {
+  z-index: 39;
+  position: fixed;
+  inset-inline-end: 16px;
+  bottom: calc(32px + env(safe-area-inset-bottom, 0px));
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  padding: 0;
+  border-radius: 50%;
+  color: white;
+  background: #25d366;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / .1), 0 4px 6px -4px rgb(0 0 0 / .1);
+}
+a[data-whatsapp="floating"] svg { width: 28px; height: 28px; z-index: 1; }
+a[data-whatsapp="floating"]:hover { background: #25d366; color: white; filter: brightness(1.05); }
+a[data-whatsapp="floating"]:focus-visible { outline: 3px solid #153b73; outline-offset: 3px; }
+@media (min-width: 768px) {
+  a[data-whatsapp="floating"] { width: 56px; height: 56px; }
+  a[data-whatsapp="floating"] svg { width: 32px; height: 32px; }
+}
+@media(max-width:991px){ .dashboard-student a[data-whatsapp="floating"] {bottom:calc(88px + env(safe-area-inset-bottom, 0px))} }
+a[data-whatsapp="floating"].wa-offer::before {
+  content: '1'; position: absolute; top: -2px; inset-inline-end: 0; z-index: 2;
+  width: 18px; height: 18px; display:grid; place-items:center; border-radius:50%;
+  font: bold 10px Arial; color:white; background:#ef4444; box-shadow:0 0 0 2px white;
+}
+.wa-help {
+  box-sizing:border-box; position:fixed; z-index:40; inset-inline-end:16px; bottom:calc(96px + env(safe-area-inset-bottom,0px));
+  width:min(280px, calc(100vw - 32px)); border-radius:16px; padding:12px; background:white;
+  box-shadow:0 20px 25px -5px #0002,0 8px 10px -6px #0001,0 0 0 1px #dfe5ed;
+  text-align:start; color:#172334; font-size:14px; line-height:1.55;
+}
+.wa-help::after {content:'';position:absolute;bottom:-6px;inset-inline-end:22px;width:12px;height:12px;background:white;transform:rotate(45deg);border-radius:2px;box-shadow:1px 1px 0 #dfe5ed}
+.wa-help strong,.wa-help a {display:flex;gap:10px;align-items:center;font-weight:600}
+.wa-help strong {padding-inline-end:20px;font-size:14px}
+.wa-help strong svg {box-sizing:content-box;padding:10px; background:#25d366; color:white;border-radius:50%;width:16px;height:16px;flex:none}
+.wa-help p {margin:8px 0 12px;color:#546174;font-size:12px;line-height:1.65}
+.wa-help a {justify-content:center; background:#25d366;color:white;border-radius:999px;min-height:36px;font-size:13px;text-decoration:none}
+.wa-help a svg {width:15px;height:15px}
+.wa-help button {position:absolute;inset-inline-end:5px;top:5px;font:20px/28px Arial;color:#667687;border:0;border-radius:50%;background:transparent;width:30px;padding:0;cursor:pointer}
+.wa-help button:hover {background:#f1f5f9}
+@media(min-width:768px){.wa-help{width:320px;bottom:calc(100px + env(safe-area-inset-bottom,0px))}}
+@media(prefers-reduced-motion:no-preference){
+  a[data-whatsapp="floating"] {animation:wa-enter .6s ease-out backwards;transition:transform .2s,filter .2s}
+  a[data-whatsapp="floating"]:hover {transform:translateY(-2px)}
+  a[data-whatsapp="floating"].wa-offer::after {content:'';position:absolute;inset:0;border-radius:50%;background:#25d366;pointer-events:none;animation:wa-ring 2s ease-out infinite}
+  .wa-help {animation:wa-show .22s ease-out}
+}
+@keyframes wa-enter {from{opacity:0;transform:scale(.8)}}
+@keyframes wa-ring {0%{transform:scale(1);opacity:.55}70%,100%{transform:scale(1.6);opacity:0}}
+@keyframes wa-show {from{opacity:0;transform:translateY(8px)}}
+@media print {a[data-whatsapp="floating"],.wa-help {display:none}}

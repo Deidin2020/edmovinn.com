@@ -126,6 +126,7 @@ function RootShell({ children }: { children: ReactNode }) {
       </head>
       <body>
         {children}
+        <script defer src="/wa-housing-v1.js" />
         <Scripts />
       </body>
     </html>
