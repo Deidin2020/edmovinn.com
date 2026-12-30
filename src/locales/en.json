@@ -1,5 +1,161 @@
 {
   "guides": {
+    "sourceReview": "Sources checked on 29 December 2026",
+    "sources": {
+      "istanbul-aydin-housing": [
+        "Florya campus address",
+        "Beşyol and the campus map (PDF)"
+      ],
+      "sabahattin-zaim-housing": [
+        "İZÜ directions to Halkalı"
+      ],
+      "gelisim-university-housing": [
+        "Fine Arts faculty address",
+        "Gelişim transport and shuttle information"
+      ],
+      "beykent-university-housing": [
+        "Beykent campus transport guide (PDF)"
+      ],
+      "istanbul-kultur-housing": [
+        "İKÜ campus and transport guide"
+      ],
+      "istanbul-arel-housing": [
+        "Arel’s campus and transport guide"
+      ],
+      "medipol-university-housing": [
+        "Medipol campus directory",
+        "Medipol directions to Kavacık"
+      ],
+      "european-istanbul-housing": [
+        "İETT journey planner and timetables"
+      ],
+      "public-or-private-dorm": [
+        "Ministry guidance on dormitory applications"
+      ],
+      "student-housing-verification": [
+        "FTC guidance on fake rental adverts"
+      ]
+    },
+    "public-or-private-dorm": [
+      "Public or private student housing in Türkiye?",
+      "Compare a government dormitory application with a private room offer. Track the deadlines, registration steps and costs for your own intake.",
+      "How does public placement work?",
+      "The Ministry of Youth and Sports describes applications through e-Devlet for students placed through ÖSYM. If you are an exchange or international student, ask the university which announcement covers you. Check the date for completing registration after placement and the required steps on the ministry site.",
+      "What can you confirm with a private residence?",
+      "Ask the residence to identify the room type, occupancy, contract period and services included in the quote. Find out the last date to accept the offer and what happens to each payment if you later take a public place. Keep the written terms.",
+      "What if the deadlines overlap?",
+      "Put your arrival, the public result date and the private offer expiry on one calendar. If the private offer expires first, ask for an extension and price a temporary stay. Compare the cost of that stay with any non-refundable amount you would risk by reserving early."
+    ],
+    "student-housing-deposit": [
+      "Student housing deposit or rent? Read your offer",
+      "Separate recurring rent, refundable deposits and one-off charges. Use a worked example to check what is due when you move in and when you leave.",
+      "Which line pays for your stay?",
+      "Ask for each amount in the contract currency. Label the period that each rent payment covers. For the deposit, ask what it secures, who holds it and how to request its return. Check whether the residence allows any of it to cover rent.",
+      "How much cash do you need at the start?",
+      "Consider a sample offer in Turkish lira. A first instalment of 14,000, a deposit of 7,000 and a registration charge of 500 require 21,500 at check-in if all three are due then. Only count the 14,000 as monthly rent if the contract says that instalment covers one month.",
+      "What should you keep until checkout?",
+      "Save the itemised receipts. At handover, record existing damage with the manager and keep a copy of the inventory. Ask when the room will be inspected, when any balance is due back and how to request an explanation of deductions."
+    ],
+    "student-housing-verification": [
+      "How to check a student housing listing before paying",
+      "Verify the residence, compare the room with the advert and ask for a document checklist before sharing personal information or paying a deposit.",
+      "Could the listing be a copy?",
+      "Search the street address separately. If the same photographs appear under different names, call the residence using contact details you found independently. Ask a trusted person to visit if you are abroad. A photo of a real room does not prove the sender can rent it.",
+      "Which documents should you prepare?",
+      "Ask whether the operator needs proof of enrolment, an admission letter or identification, and which documents must be shown in person. Ask which secure channel they use. Keep a list of what you submitted. Do not post identity documents in a housing group or send them to an unverified contact.",
+      "What if someone changes the payment details?",
+      "Pause the transaction. Call the verified office and read back the room, booking reference and intended recipient. Pressure to act immediately or to pay by gift card or cryptocurrency is a warning sign. Save the listing and correspondence and report suspicious requests to the platform."
+    ],
+    "arabic-speaking-students-istanbul": [
+      "Moving to Istanbul as an Arabic-speaking student",
+      "Prepare a Turkish message for the front desk, pack for the first night and check your room with the manager when you arrive in Istanbul.",
+      "Can I ask for help in Arabic?",
+      "Try “Arapça konuşan bir görevli var mı? Giriş için hangi belgeler gerekiyor?” This asks whether someone speaks Arabic and which documents to bring. If nobody is available, request written directions in Turkish and translate them before you set off. Save the entrance and a contact number offline.",
+      "What should I pack for the first night?",
+      "Check whether sheets, a pillow, a towel and a locker key are provided. Keep your room confirmation, the documents requested by the residence, a charger and a change of clothes in your hand luggage. Ask about kitchen rules before buying appliances.",
+      "What should I check when collecting the key?",
+      "Compare the room number with the offer. Check your bed, cupboard and key with a staff member. Ask “Bir sorun olursa kime haber vermeliyim?” to find out whom to contact about a problem. Save the answer and report any missing items on the day you arrive."
+    ],
+    "istanbul-aydin-housing": [
+      "Housing for Istanbul Aydın University students",
+      "Use the Florya campus gate and Beşyol Metrobus stop to compare two student rooms. Check the walk to your building before paying a deposit.",
+      "Find the right Florya entrance",
+      "If your timetable says Halit Aydın, start with the Florya campus on İnönü Caddesi in Beşyol. Ask your department which block you will use. A route to the neighbourhood centre can end on the wrong side of the main road.",
+      "Trace the walk from Beşyol",
+      "The student handbook marks Beşyol Metrobus on the campus map. From each residence, plan the trip to that stop and walk the route from the correct exit to your building. If you need step-free access, check the crossings and lifts on both journeys.",
+      "When is the closer room worth it?",
+      "Suppose you visit campus four days a week. Saving one change each way removes eight transfers a week. Try both trips with your usual bag, then compare that saving with what the two rooms cost including bills."
+    ],
+    "sabahattin-zaim-housing": [
+      "Student housing for İstanbul Sabahattin Zaim University",
+      "Compare Halkalı rooms with options on the Marmaray and Metrobus corridors. Include the transfer to Halkalı Meydanı in your trip to campus.",
+      "Which Halkalı address do you need?",
+      "Save the main campus at Halkalı Caddesi 281 in Küçükçekmece. Check the entrance for your classes. A room advertised beside Halkalı station still needs a separate route to the university.",
+      "Compare two ways to campus",
+      "İZÜ lists buses and minibuses via Halkalı Meydanı from Sefaköy Metrobus and from Halkalı or Küçükçekmece Marmaray. Check the direction with the driver and note the stop closest to your gate. Try the return connection after an evening class.",
+      "Allow for the wait",
+      "Give each shortlisted room a test day. Record the time you leave, the wait for the connection and when you reach the gate. A room on a direct bus route can save time even if the train journey from another room looks shorter."
+    ],
+    "gelisim-university-housing": [
+      "Housing for İstanbul Gelişim University in Avcılar",
+      "Compare routes to your faculty in Avcılar. Find out how the university shuttle fits your timetable and plan a second way back to your room.",
+      "Use the block on your timetable",
+      "A room listing may give directions to the main entrance. For a studio class, check the address with your faculty instead. For example, the Fine Arts faculty lists Gelişim Tower on Petrol Ofisi Caddesi in Cihangir, Avcılar. Put that destination into your route planner if your class meets there.",
+      "Will the shuttle work for you?",
+      "The university describes a shuttle between the Metrobus and faculty buildings. Ask for the stop, the direction and the current term’s departure list. Check the last trip from your block. A timetable for an open day may differ from a teaching week.",
+      "Plan for a late finish",
+      "Imagine leaving a workshop with a large model after the shuttle stops. Find a second route, count the crossings and check whether the residence allows entry at that hour. Tour the room with storage for project materials in mind."
+    ],
+    "beykent-university-housing": [
+      "Choosing a room for İstanbul Beykent University",
+      "A commute to Ayazağa differs from one to Beylikdüzü or Taksim. Compare the campus on your timetable with the transport near each residence.",
+      "Check which campus your room search assumes",
+      "Write down the campus beside every class. If three days are in Ayazağa and one is in Taksim, start with the Ayazağa trip. Ask whether your language course or next semester uses a different building before you sign for the full year.",
+      "Compare the right connections",
+      "For Ayazağa–Maslak, check the connection from the M2 corridor and the onward bus or minibus. For Beylikdüzü, test the Metrobus route. For Taksim, follow the university directions from the square along Sıraselviler. A single pin for Beykent will miss these differences.",
+      "Calculate a real week",
+      "For each room, multiply the return travel time to each campus by the number of days there, then add the results. If you change campuses during the day, measure that journey separately. A convenient trip home cannot fix a tight gap between lectures."
+    ],
+    "istanbul-kultur-housing": [
+      "Student housing for İstanbul Kültür University",
+      "Locate your İKÜ building before comparing rooms. A route to Ataköy or Bahçelievler may not work for classes at Basın Ekspres.",
+      "Read the building name",
+      "Bakırköy includes both the Ataköy and İncirli buildings. Look for that second name on the timetable. If your programme lists Basın Ekspres in Halkalı instead, save that address separately and check whether you will attend more than one site.",
+      "Test the station exit",
+      "For Bahçelievler the university lists Ataköy–Şirinevler on the Metrobus and M1 metro. Check the exit and the pedestrian route to your own building. Ask which side of the road the return stop is on before following a listing’s directions.",
+      "Price the second trip",
+      "If you attend a morning language class at one site and a club at another, check the connecting shuttle for that day. Compare the fare and wait for public transport if you miss it. Ask about evening building access at the residence before choosing a room."
+    ],
+    "istanbul-arel-housing": [
+      "Housing for İstanbul Arel University students",
+      "Check whether your Arel classes meet at Tepekent or Cevizlibağ. Compare the final connection from TÜYAP with a bus to the Arel Üniversitesi stop.",
+      "Start with the campus on your timetable",
+      "Arel lists Cevizlibağ and Tepekent Kemal Gözükara separately. If your letter says Kemal Gözükara, search in Büyükçekmece. Ask where any language classes or lab sessions meet before you choose a room based on one pin.",
+      "What happens after TÜYAP?",
+      "For Tepekent, the university describes a transfer from the TÜYAP Metrobus terminus to a green minibus numbered 2 or 3 towards Büyükçekmece. It also lists the Arel Üniversitesi bus stop. Check the current routes and try the trip from each room at your normal departure time.",
+      "Can you use the shuttle?",
+      "Arel describes a shuttle from its student houses. Before budgeting for a room elsewhere, ask which residents may board and where it stops. If you cannot use it, calculate your return fare for a full week and add it to your room comparison."
+    ],
+    "medipol-university-housing": [
+      "Where to live for İstanbul Medipol University",
+      "Kavacık and Haliç are on opposite sides of Istanbul. Check the campus, the entrance and how often your route crosses the Bosphorus.",
+      "Which side of Istanbul?",
+      "Medipol’s North and South Kavacık campuses are in Beykoz on the Asian side. Haliç is on the historic peninsula on the European side. Confirm the campus name, including North or South, and ask where any placement days will start.",
+      "Try a route to Kavacık",
+      "Medipol’s travel directions include taking the Metrobus to Ayvansaray and changing to the 500T for Kavacık Köprüsü. Check current departures and how to reach your gate from that stop. For classes at Haliç, plan a separate journey to the address given by the university.",
+      "Compare rooms on both sides",
+      "If most classes meet in Kavacık, include a room in Beykoz in your shortlist. Compare it with the European-side room at the busiest time you expect to cross. Check a second route home if a late seminar runs past your usual connection."
+    ],
+    "european-istanbul-housing": [
+      "Student housing on Istanbul’s European side",
+      "Compare Beşyol, Halkalı and Avcılar by the route to your classes, the last bus home and the extra cost of changing lines.",
+      "Which neighbourhood should you test first?",
+      "For classes at İstanbul Aydın’s Florya campus, start with the Beşyol Metrobus stop. For the Sabahattin Zaim campus, try Halkalı Meydanı. For Gelişim in Avcılar, use your faculty building and check the shuttle. Start your housing search from the destination you use most.",
+      "How do you check a bus connection?",
+      "In the İETT journey planner, enter the residence entrance and your teaching building. Open the line in the direction you will travel and check the timetable for a class day. Repeat for the return journey. Save the stop names in Turkish so you can recognise them on the bus.",
+      "What does an extra transfer cost?",
+      "Suppose one room requires an additional paid connection each way, four days per week. Over four weeks that is 32 extra boardings. Multiply by the fare you actually pay after any transfer discount. Compare this amount and the waiting time with the difference in rent."
+    ],
     "istanbul-student-living-costs": [
       "Istanbul student living costs for 2027",
       "Build a monthly budget for rent, food and travel in Istanbul. Work out how much you can spend on a room and which move-in expenses to track separately.",
@@ -63,14 +219,14 @@
     "label": "Student housing guides",
     "campus": "Official Altınbaş campus addresses",
     "kucukcekmece-student-housing": [
-      "Student housing in Küçükçekmece, Istanbul",
+      "Men’s student housing in Küçükçekmece, Istanbul",
       "Compare men’s student housing in Mehmet Akif, Küçükçekmece. Check the address, room occupancy and move-in costs before requesting a stay.",
       "Start with the street address",
       "Edmovinn’s men’s residence is on 4. Can Sokak, No. 36–38, in Mehmet Akif Mahallesi. Use Küçükçekmece and the street number when searching a map. Save the entrance and your faculty building, then compare the trip at the time of your first class and after your last lecture.",
       "Compare the room you would actually share",
       "Open the room photos and check how many beds and desks you can see. Ask whether the price covers one bed or the whole room, whether the bathroom is shared and where you can store a suitcase. If you study late, ask about quiet hours and access to a study room.",
-      "Plan your first payment",
-      "Write down the deposit, first instalment and any separate charges in the contract currency. Ask which charges are refundable and whether the room can be occupied on your arrival date. Keep the written reply with the offer you selected."
+      "How do you request a room?",
+      "Open the men’s housing results below. Check which rooms have an active offer and ask what proof of student status the residence accepts. Compare the deposit, first instalment and refundable charges in the contract currency. Choose a room and your arrival date, then follow your request until the residence confirms your stay."
     ],
     "altinbas-university-housing": [
       "Housing for Altınbaş University students",

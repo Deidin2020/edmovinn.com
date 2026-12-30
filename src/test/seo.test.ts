@@ -1,5 +1,6 @@
 import { afterEach, describe, it, expect, vi } from "vitest";
 import { seoResponse } from "@/lib/seo-server";
+import { guides } from "@/lib/guides";
 import { websiteRequest, WebsiteApiError } from "@/lib/student-api";
 vi.mock("@/lib/student-api", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/student-api")>()),
@@ -59,7 +60,10 @@ describe("SEO routing", () => {
       };
     });
     const xml = await (await get("/sitemap.xml"))?.text();
-    expect(xml?.match(/<loc>/g)).toHaveLength(36);
+    expect(xml?.match(/<loc>/g)).toHaveLength(9 + 3 * guides.length);
+    for (const slug of guides)
+      for (const prefix of ["", "/tr", "/ar"])
+        expect(xml).toContain(`<loc>https://edmovinn.com${prefix}/guides/${slug}</loc>`);
     expect(xml).toContain("/ar/guides/istanbul-student-housing-prices");
     expect(xml).toContain("/tr/guides/monthly-or-semester");
     expect(xml).toContain("inn-2");

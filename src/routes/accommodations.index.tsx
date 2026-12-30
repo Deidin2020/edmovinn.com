@@ -23,9 +23,9 @@ export const Route = createFileRoute("/accommodations/")({
       path: "/accommodations",
       type: "CollectionPage",
       index: !!loaderData && !Object.keys(match.search).length,
-      title: "Student Accommodation in Istanbul | Edmovinn",
+      title: "Istanbul Student Housing | Rooms and Prices | Edmovinn",
       description:
-        "Explore student residences in Istanbul. Filter by district, university and room type, then compare facilities and contract prices.",
+        "Find student rooms in Istanbul by district, university or room type. Check photos, facilities, contract prices and deposits before requesting a stay.",
     }),
   component: ResultsRoute,
 });

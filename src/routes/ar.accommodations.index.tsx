@@ -23,9 +23,9 @@ export const Route = createFileRoute("/ar/accommodations/")({
       path: "/ar/accommodations",
       type: "CollectionPage",
       index: !!loaderData && !Object.keys(match.search).length,
-      title: "دليل مساكن الطلاب في إسطنبول | إدموف إن",
+      title: "سكن طلابي في إسطنبول | الغرف والأسعار | إدموف إن",
       description:
-        "اعرض مساكن الطلاب المتاحة في إسطنبول. اختر المنطقة والجامعة ونوع الغرفة وقارن الخدمات والأسعار وتفاصيل التعاقد قبل الحجز.",
+        "ابحث عن سكن طلابي في إسطنبول حسب المنطقة أو الجامعة ونوع الغرفة. قارن الصور والخدمات وأسعار العقود ومبالغ التأمين قبل إرسال طلب الحجز.",
     }),
   component: ResultsRoute,
 });

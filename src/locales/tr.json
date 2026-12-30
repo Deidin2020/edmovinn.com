@@ -1,5 +1,161 @@
 {
   "guides": {
+    "sourceReview": "Kaynaklar 29 Aralık 2026 tarihinde kontrol edildi",
+    "sources": {
+      "istanbul-aydin-housing": [
+        "Florya Yerleşkesi adresi",
+        "Beşyol ve yerleşke krokisi (PDF)"
+      ],
+      "sabahattin-zaim-housing": [
+        "İZÜ Halkalı Kampüsü ulaşım bilgileri"
+      ],
+      "gelisim-university-housing": [
+        "Güzel Sanatlar Fakültesi adresi",
+        "İGÜ ulaşım ve ring bilgileri"
+      ],
+      "beykent-university-housing": [
+        "Beykent yerleşkelerine ulaşım (PDF)"
+      ],
+      "istanbul-kultur-housing": [
+        "İKÜ yerleşkeleri ve ulaşım bilgileri"
+      ],
+      "istanbul-arel-housing": [
+        "Arel yerleşkeleri ve ulaşım hizmetleri"
+      ],
+      "medipol-university-housing": [
+        "Medipol yerleşkeleri",
+        "Medipol’ün Kavacık ulaşım tarifi"
+      ],
+      "european-istanbul-housing": [
+        "İETT güzergâh planlama ve sefer saatleri"
+      ],
+      "public-or-private-dorm": [
+        "GSB yurt başvuru ve kayıt bilgileri"
+      ],
+      "student-housing-verification": [
+        "FTC’nin sahte kiralık ilanları rehberi"
+      ]
+    },
+    "public-or-private-dorm": [
+      "Türkiye’de devlet yurdu mu özel yurt mu?",
+      "Devlet yurdu başvurusu ile özel yurttan gelen teklifi kayıt tarihleri, oda koşulları ve ilk ödeme üzerinden karşılaştırın.",
+      "Devlet yurduna başvuru nasıl ilerler?",
+      "Gençlik ve Spor Bakanlığı, ÖSYM ile yerleşen öğrenciler için e-Devlet üzerinden başvuru sürecini açıklıyor. Değişim programıyla veya yurt dışından geliyorsanız hangi duyuruyu takip edeceğinizi üniversiteye sorun. Yerleştiğinizde son kayıt tarihini ve tamamlamanız gereken adımları Bakanlığın sayfasından kontrol edin.",
+      "Özel yurttan ne istemeli?",
+      "Oda tipini, kişi sayısını, sözleşme dönemini ve ücrete dahil hizmetleri yazılı isteyin. Teklifi hangi tarihe kadar kabul edebileceğinizi öğrenin. Daha sonra devlet yurdu çıkarsa hangi ödemeleri geri alabileceğinizi önceden sorun ve yanıtı saklayın.",
+      "Tarihler çakışırsa ne yapmalı?",
+      "Şehre geliş gününüzü, devlet yurdu sonuç tarihini ve özel yurdun son karar gününü takvime işleyin. Teklif önce sona eriyorsa ek süre isteyin ve geçici konaklama fiyatı alın. Bu tutarı erken rezervasyonda iade edilmeyebilecek bedelle karşılaştırın."
+    ],
+    "student-housing-deposit": [
+      "Yurt depozitosu ile konaklama ücreti arasındaki fark",
+      "Yurt teklifindeki taksiti, depozitoyu ve tek seferlik masrafları ayırın. Örnek bir hesapla girişte ödemeniz gereken tutarı bulun.",
+      "Hangi ödeme hangi dönemi karşılıyor?",
+      "Tüm tutarları sözleşmedeki para birimiyle isteyin. Her taksitin hangi tarihleri kapsadığını yazın. Depozitonun neye karşılık alındığını, kimde kalacağını ve nasıl geri isteneceğini sorun. Kiraya sayılıp sayılamayacağını ayrıca teyit edin.",
+      "Girişte ne kadar para gerekir?",
+      "Örnek bir teklifte ilk taksit 14.000 TL, depozito 7.000 TL ve kayıt bedeli 500 TL olsun. Üçü de girişte istenirse 21.500 TL gerekir. İlk taksiti ancak sözleşmede bir ayı karşıladığı yazıyorsa aylık oda bedeli olarak değerlendirin.",
+      "Çıkışa kadar neleri saklamalı?",
+      "Kalemlerin ayrı göründüğü makbuzları saklayın. Odayı teslim alırken mevcut hasarı yönetimle birlikte kaydedin ve eşya listesinin bir kopyasını alın. Çıkış kontrolünün gününü, kalan tutarın ne zaman iade edileceğini ve kesintilerin dökümünü nasıl alacağınızı sorun."
+    ],
+    "student-housing-verification": [
+      "Yurt ilanı ödeme öncesinde nasıl doğrulanır?",
+      "Kapora göndermeden önce yurdu ve oda fotoğraflarını kontrol edin. Kişisel bilgilerinizi paylaşmadan önce istenen belgeleri ve teslim kanalını öğrenin.",
+      "İlan başka bir yerden kopyalanmış olabilir mi?",
+      "Açık adresi ayrıca aratın. Aynı fotoğraflar farklı adlarla yayımlanmışsa yurdun numarasını bağımsız bir kaynaktan bulup arayın. Şehir dışındaysanız güvendiğiniz birinden odayı görmesini isteyin. Gerçek bir fotoğraf, gönderen kişinin odayı kiralama yetkisini kanıtlamaz.",
+      "Hangi belgeler hazırlanmalı?",
+      "Yönetimden öğrenci belgesi, kabul yazısı veya kimlik gerekip gerekmediğini ve hangi belgeleri yüz yüze göstereceğinizi öğrenin. Güvenli teslim kanalını sorun. Verdiğiniz belgelerin listesini tutun. Kimlik görsellerini yurt gruplarında paylaşmayın ve tanımadığınız kişilere göndermeyin.",
+      "Ödeme bilgileri değişirse ne yapmalı?",
+      "İşlemi durdurun. Doğruladığınız numaradan yönetimi arayıp odayı, başvuru numarasını ve ödemeyi alacak kişiyi teyit edin. Hemen ödeme baskısı, hediye kartı veya kripto para talebi şüphe uyandırmalıdır. İlanı ve yazışmaları saklayıp şüpheli talebi platforma bildirin."
+    ],
+    "arabic-speaking-students-istanbul": [
+      "Arapça konuşan öğrenciler için İstanbul’da yurda giriş",
+      "İstanbul’a gelmeden önce yurda Türkçe mesaj yazın, ilk gece için çantanızı hazırlayın ve anahtarı alırken görevliyle odanızı kontrol edin.",
+      "Arapça destek isteyebilir miyim?",
+      "“Arapça konuşan bir görevli var mı? Giriş için hangi belgeler gerekiyor?” diye yazabilirsiniz. O saatte Arapça konuşan biri yoksa Türkçe yol tarifini yazılı isteyip yola çıkmadan önce çevirin. Yurdun girişini ve iletişim numarasını internetsiz de açabileceğiniz şekilde kaydedin.",
+      "İlk gece için ne götürmeliyim?",
+      "Çarşaf, yastık, havlu ve dolap anahtarı verilip verilmediğini sorun. Yurt onayını, istenen belgeleri, şarj cihazını ve bir takım kıyafeti el çantanıza koyun. Elektrikli mutfak aleti satın almadan önce kullanım kurallarını öğrenin.",
+      "Anahtarı alırken nelere bakmalıyım?",
+      "Oda numarasını teklifle karşılaştırın. Görevliyle birlikte yatağınızı, dolabınızı ve anahtarınızı kontrol edin. “Bir sorun olursa kime haber vermeliyim?” diye sorun. İletişim bilgisini kaydedin ve eksik eşyaları giriş yaptığınız gün bildirin."
+    ],
+    "istanbul-aydin-housing": [
+      "İstanbul Aydın Üniversitesi öğrencileri için yurt seçimi",
+      "Florya Yerleşkesi’ne giderken Beşyol metrobüsünden dersliğe kadar yürüyeceğiniz yolu hesaba katın. İki yurt seçeneğini ders programınızla karşılaştırın.",
+      "Florya’da hangi kapıyı kullanacaksınız?",
+      "Programınızda Halit Aydın yazıyorsa Beşyol Mahallesi, İnönü Caddesi’ndeki Florya Yerleşkesi’ni haritada açın. Bölümünüze derslerin hangi blokta olduğunu sorun. Semt merkezini işaretlemek sizi ana yolun öteki tarafına götürebilir.",
+      "Beşyol durağından dersliğe",
+      "Öğrenci el kitabındaki krokide Beşyol metrobüs durağını bulun. Her yurttan durağa gidişi ve doğru çıkıştan binanıza yürüyüşü ayrı ayrı deneyin. Basamaksız bir güzergâh gerekiyorsa gidişte ve dönüşte geçitleri ve asansörleri kontrol edin.",
+      "Yakın odaya daha fazla ödemeye değer mi?",
+      "Haftada dört gün okula gidiyorsanız her yönde bir aktarma azaltmak haftada sekiz aktarmadan kurtarır. İki güzergâhı da okul çantanızla deneyin. Kazandığınız zamanı faturalar dahil oda ücretleri arasındaki farkla birlikte değerlendirin."
+    ],
+    "sabahattin-zaim-housing": [
+      "İstanbul Sabahattin Zaim Üniversitesi için yurt seçimi",
+      "Halkalı’daki yurtları Marmaray ve metrobüs güzergâhındaki seçeneklerle karşılaştırırken Halkalı Meydanı bağlantısına da zaman ayırın.",
+      "Halkalı’da hangi adresi kaydetmeli?",
+      "Küçükçekmece’deki merkez kampüsün adresi Halkalı Caddesi No. 281. Dersleriniz için hangi kapıyı kullanacağınızı öğrenin. İlanda Halkalı istasyonuna yakın yazması, yurttan üniversiteye nasıl ulaşacağınızı açıklamaz.",
+      "İki farklı güzergâh deneyin",
+      "İZÜ, Sefaköy metrobüs durağından ya da Halkalı veya Küçükçekmece Marmaray istasyonundan Halkalı Meydanı’na giden otobüs ve minibüsleri öneriyor. Yönü ve girişe en uygun durağı şoföre sorun. Akşam dersinden sonraki bağlantıyı da deneyin.",
+      "Beklemeyi de süreye ekleyin",
+      "İki yurda da birer deneme günü ayırın. Çıkış saatinizi, aktarmada ne kadar beklediğinizi ve kapıya ne zaman vardığınızı yazın. Bir yurttan tek otobüsle gitmek diğerinden kısa bir tren yolculuğu yapıp aktarma beklemekten daha hızlı olabilir."
+    ],
+    "gelisim-university-housing": [
+      "İstanbul Gelişim Üniversitesi için Avcılar’da yurt seçimi",
+      "Avcılar’daki fakültenize ulaşımı yurt seçerken değerlendirin. Ring saatlerini ders çıkışınızla karşılaştırın ve akşam için ikinci bir yol belirleyin.",
+      "Ders programındaki bloktan başlayın",
+      "İlanda rektörlüğe giden yol tarif edilmiş olabilir. Atölyenizin adresini fakülteden öğrenin. Örneğin Güzel Sanatlar Fakültesi, Avcılar Cihangir Mahallesi’nde Petrol Ofisi Caddesi üzerindeki Gelişim Tower adresini veriyor. Dersiniz oradaysa rotanızı o binaya göre çıkarın.",
+      "Ring saatleri size uyuyor mu?",
+      "Üniversite, metrobüs ile fakülte binaları arasında ring olduğunu belirtiyor. Güncel dönem için biniş noktasını, yönü ve sefer listesini isteyin. Kendi bloğunuzdan son dönüş saatine bakın. Tanıtım günlerindeki tarife ders haftasında farklı olabilir.",
+      "Atölye geç biterse",
+      "Elinizde büyük bir maketle son ringi kaçırdığınızı düşünün. İkinci yolu çizin, geçitleri sayın ve o saatte yurda girip giremeyeceğinizi sorun. Odayı gezerken proje malzemelerinizi nereye koyabileceğinize de bakın."
+    ],
+    "beykent-university-housing": [
+      "İstanbul Beykent Üniversitesi için nerede kalmalı?",
+      "Ayazağa, Beylikdüzü ve Taksim’e ulaşım seçenekleri farklı. Yurdun konumunu haftalık programınızda yer alan yerleşkelere göre değerlendirin.",
+      "Dersleriniz hangi yerleşkede?",
+      "Her dersin yanına yerleşke adını yazın. Üç gün Ayazağa’ya, bir gün Taksim’e gidiyorsanız önce Ayazağa yolunu inceleyin. Yıllık sözleşmeden önce hazırlıkta veya gelecek dönem bina değişip değişmeyeceğini bölüme sorun.",
+      "Doğru bağlantıları karşılaştırın",
+      "Ayazağa–Maslak için M2 hattından sonraki otobüs veya minibüs bağlantısını araştırın. Beylikdüzü için metrobüs güzergâhını deneyin. Taksim’de üniversitenin meydandan Sıraselviler’e uzanan tarifine bakın. Haritada yalnızca Beykent aratmak bu ayrımı gizleyebilir.",
+      "Bir haftayı hesaplayın",
+      "Her yurttan her yerleşkeye gidiş dönüş süresini o yerleşkeye gittiğiniz gün sayısıyla çarpın ve sonuçları toplayın. Aynı gün yerleşke değiştiriyorsanız o yolu ayrıca ölçün. Yurda dönüşünüz kolay olsa da iki derse arka arkaya yetişemeyebilirsiniz."
+    ],
+    "istanbul-kultur-housing": [
+      "İstanbul Kültür Üniversitesi öğrencileri için yurt rehberi",
+      "İKÜ’de ders göreceğiniz binayı belirleyin. Ataköy veya Bahçelievler’e uygun bir yol Basın Ekspres’teki dersleriniz için farklı aktarmalar gerektirebilir.",
+      "Programdaki bina adına bakın",
+      "Bakırköy Yerleşkesi’nde Ataköy ve İncirli binaları var. Programınızda hangisinin yazdığını kontrol edin. Halkalı’daki Basın Ekspres adresi de görünüyorsa o konumu ayrıca kaydedin ve haftada kaç kez gideceğinizi öğrenin.",
+      "İstasyon çıkışını deneyin",
+      "Üniversite, Bahçelievler Yerleşkesi için metrobüs ve M1 metrosunun Ataköy–Şirinevler durağını öneriyor. Çıkışı ve binanıza kadar olan yaya yolunu kontrol edin. Yurt ilanındaki tarifi izlerken dönüş durağının yolun hangi tarafında olduğunu da öğrenin.",
+      "İkinci yolculuğun maliyetini ekleyin",
+      "Sabah dil dersiniz bir binada, akşam kulüp etkinliğiniz başka bir binadaysa o günkü servis saatlerine bakın. Servisi kaçırırsanız toplu taşımadaki ücreti ve beklemeyi hesaba katın. Odayı tutmadan önce akşam yurda giriş saatini sorun."
+    ],
+    "istanbul-arel-housing": [
+      "İstanbul Arel Üniversitesi öğrencileri için yurt rehberi",
+      "Dersleriniz Tepekent’te mi Cevizlibağ’da mı? TÜYAP’taki minibüs bağlantısını ve Arel Üniversitesi durağından geçen otobüsleri karşılaştırın.",
+      "Programdaki yerleşkeyi bulun",
+      "Arel, Cevizlibağ ve Tepekent Kemal Gözükara yerleşkelerini ayrı ayrı tanıtıyor. Belgenizde Kemal Gözükara yazıyorsa Büyükçekmece’deki adresi arayın. Yurt seçmeden önce dil dersleriyle laboratuvar çalışmalarının hangi binada yapılacağını da sorun.",
+      "TÜYAP’tan sonra nasıl gidilir?",
+      "Üniversite, Tepekent’e ulaşmak için TÜYAP metrobüs son durağından Büyükçekmece yönüne giden 2 ve 3 numaralı yeşil minibüsleri öneriyor. Otobüs için Arel Üniversitesi durağını da inceleyin. Güncel hatları kontrol edip iki yurttan da derse gideceğiniz saatte yola çıkın.",
+      "Ringi kimler kullanabilir?",
+      "Arel’in ulaşım sayfasında öğrenci evlerinden kalkan ringler var. Başka bir yurtta kalacaksanız servise kimlerin binebildiğini ve duraklarını sorun. Bu imkânınız yoksa bir haftalık gidiş dönüş ücretini oda karşılaştırmanıza ekleyin."
+    ],
+    "medipol-university-housing": [
+      "İstanbul Medipol Üniversitesi için hangi yakada kalmalı?",
+      "Kavacık ile Haliç farklı yakalarda. Yurt bakarken kampüs kapınızı belirleyin ve haftada kaç kez Boğaz’ı geçeceğinizi hesaplayın.",
+      "Hangi yerleşkeye gideceksiniz?",
+      "Medipol’ün Kavacık Kuzey ve Güney yerleşkeleri Anadolu Yakası’nda Beykoz’da. Haliç Yerleşkesi ise Avrupa Yakası’nda Suriçi’nde. Dersliğinizin Kuzey’de mi Güney’de mi olduğunu ve varsa staj günlerinde nereye gideceğinizi bölümünüze sorun.",
+      "Kavacık yolunu deneyin",
+      "Medipol’ün tariflerinden biri metrobüsle Ayvansaray’a gelip 500T ile Kavacık Köprüsü durağına geçmek. Güncel seferleri ve duraktan kendi kapınıza nasıl gideceğinizi kontrol edin. Haliç’teki dersler için üniversitenin verdiği adrese ayrı bir güzergâh çıkarın.",
+      "İki yakadaki odaları karşılaştırın",
+      "Derslerin çoğu Kavacık’taysa listenize Beykoz’dan da bir oda ekleyin. Karşı yakadaki yurttan en yoğun saatte yapacağınız yolculukla kıyaslayın. Akşam semineri uzar ve her gün kullandığınız araca yetişemezseniz nasıl döneceğinizi önceden araştırın."
+    ],
+    "european-istanbul-housing": [
+      "İstanbul Avrupa Yakası’nda öğrenci yurdu seçimi",
+      "Beşyol, Halkalı ve Avcılar’daki yurtları dersliğe gidiş, son dönüş seferi ve aktarma maliyetine göre karşılaştırın.",
+      "Önce hangi semte bakmalı?",
+      "İstanbul Aydın Üniversitesi Florya Yerleşkesi için Beşyol metrobüs durağını, Sabahattin Zaim Üniversitesi için Halkalı Meydanı’nı başlangıç noktası olarak düşünün. Avcılar’da Gelişim’e gidiyorsanız fakülte binanızı ve ringi kontrol edin. Haftada en çok gittiğiniz yeri önceleyin.",
+      "Otobüs bağlantısı nasıl kontrol edilir?",
+      "İETT’nin Nasıl Giderim ekranında yurdun girişini ve ders binasını seçin. Hattı gideceğiniz yönde açıp ders gününün seferlerine bakın. Akşam dönüşü için işlemi tekrarlayın. İnerken takip edebilmek için durak adlarını telefonunuza kaydedin.",
+      "Fazladan bir aktarma kaça gelir?",
+      "Diyelim ki odalardan biri için haftada dört gün gidişte ve dönüşte birer ücretli aktarma gerekiyor. Dört haftada 32 kez daha araca binersiniz. Bu sayıyı varsa aktarma indirimi sonrası ödediğiniz ücretle çarpın. Tutarı ve bekleme süresini kiradaki farkla karşılaştırın."
+    ],
     "istanbul-student-living-costs": [
       "İstanbul’da öğrenci yaşam maliyetleri 2027",
       "Kira, yemek ve ulaşım için aylık bütçenizi çıkarın. Faturaları ve ilk ay ödenecek ek giderleri hesaba katarak yurt ücretine bir üst sınır belirleyin.",
@@ -64,14 +220,14 @@
     "label": "Yurt rehberleri",
     "campus": "Altınbaş Üniversitesi yerleşke adresleri",
     "kucukcekmece-student-housing": [
-      "Küçükçekmece’de erkek öğrenci yurdu",
+      "Küçükçekmece’de özel erkek öğrenci yurdu",
       "Mehmet Akif Mahallesi’ndeki erkek öğrenci yurdunun konumunu, oda kapasitesini ve girişte ödenecek tutarları başvurmadan önce inceleyin.",
       "Yolculuğu açık adresten hesaplayın",
       "Edmovinn erkek öğrenci yurdu Mehmet Akif Mahallesi, 4. Can Sokak, No. 36–38, Küçükçekmece adresinde bulunuyor. Haritada ilçe ve kapı numarasını kontrol edin. Yurt girişi ile fakülte binanızı kaydedip hem ilk ders saatinde hem de son ders çıkışında güzergâhı karşılaştırın.",
       "Oda paylaşımını netleştirin",
       "Fotoğraflarda yatak ve çalışma masası sayısına bakın. Ücretin kişi başı mı yoksa oda için mi olduğunu, banyonun kaç kişiyle paylaşıldığını ve valizlerin nerede saklanabileceğini sorun. Geç saatlerde çalışıyorsanız etüt odasının kullanım saatlerini öğrenin.",
-      "İlk ödemeyi planlayın",
-      "Depozito, ilk taksit ve ek giderleri sözleşmenin para birimiyle ayrı ayrı yazın. Hangi bedellerin iade edildiğini ve varış gününüzde odaya girebileceğinizi yazılı olarak teyit edin. Yanıtı seçtiğiniz teklifle birlikte saklayın."
+      "Oda başvurusu nasıl yapılır?",
+      "Aşağıdaki erkek yurdu sonuçlarından güncel teklif bulunan odalara bakın. Öğrenciliğinizi hangi belgeyle gösterebileceğinizi yönetime sorun. Depozitoyu, ilk taksiti ve iade koşullarını sözleşmenin para birimi üzerinden karşılaştırın. Odanızı ve giriş tarihinizi seçip talebinizi iletin. Yurt yönetimi onay verene kadar başvurunuzu takip edin."
     ],
     "altinbas-university-housing": [
       "Altınbaş Üniversitesi öğrencileri için yurt seçimi",
